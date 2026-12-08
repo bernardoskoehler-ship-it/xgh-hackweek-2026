@@ -1,0 +1,57 @@
+# X.G.H Solutions — Hack Week +Devs2Blu 2026
+
+Projeto da equipe **X.G.H Solutions (EQ12)** para a **Hack Week +Devs2Blu 2026 — 6ª Edição**, realizada de **07/12/2026 a 11/12/2026**.
+
+## 🎯 Desafio
+
+**Desafio #12 — Plataforma corporativa de cultura, gestão de pessoas e capacitação interna**
+**Empresa proponente:** Premiersoft
+
+### O problema
+
+Informações sobre valores, políticas, estrutura organizacional e capacitação costumam ficar espalhadas em e-mails, pastas, apresentações e planilhas. Isso gera:
+
+- Integração lenta de novos colaboradores, que não sabem onde buscar informações ou a quem recorrer;
+- Pouca clareza sobre a estrutura da empresa e os caminhos de carreira;
+- Oportunidades de capacitação com baixa visibilidade;
+- Falta de canais simples para ouvir os colaboradores;
+- Gestão de pessoas e treinamentos em planilhas desconectadas.
+
+### A nossa ideia
+
+Um **MVP de plataforma interna** que conecta **cultura, comunicação, gestão de pessoas e capacitação** em um só lugar, atendendo três perfis:
+
+| Perfil | O que faz na plataforma |
+|---|---|
+| **Colaborador** | Consulta valores, políticas e onboarding, lê notícias, registra humor, envia feedbacks, faz trilhas de capacitação e vê sua posição e caminho de carreira |
+| **Gestor** | Tudo do colaborador + acompanha a evolução e o clima do seu time |
+| **RH (Admin)** | Cadastra colaboradores, times, cargos, conteúdos, notícias, pesquisas e trilhas, e acompanha indicadores |
+
+### Funcionalidades planejadas
+
+- 📚 **Cultura e onboarding** — valores, políticas, guias de onboarding e materiais de apoio centralizados
+- 📰 **Notícias internas** — publicação e feed de comunicados
+- 😊 **Pesquisas de humor e clima** — termômetro diário de humor e pesquisas de clima
+- 💬 **Sugestões e feedbacks** — canal com opção de envio anônimo
+- 👥 **Colaboradores e times** — cadastro de pessoas e vinculação aos times
+- 🌳 **Organograma** — composição e visualização da estrutura da empresa
+- 🎓 **Trilhas de capacitação** — criação de trilhas e acompanhamento da evolução de cada colaborador
+- 🚀 **Carreira** — posição de cada pessoa na organização e seu caminho de desenvolvimento profissional
+
+> Escopo e stack ainda em definição — este README será atualizado ao longo da semana.
+
+## 👥 Equipe
+
+| Integrante | Trilha | Papel no projeto |
+|---|---|---|
+| **Bernardo Schmidt Koehler** ⭐ | Java — SENAI | Líder da equipe, arquitetura e desenvolvimento full stack |
+| **Carlos Eduardo Land** | Java — SENAI | Desenvolvimento back-end |
+| **Fernando Robson Romero Rosado Viana da Costa** | Flutter — SENAC | Desenvolvimento front-end / mobile |
+| **Gabriel Deeke Schwarz** | C# — PROWAY | Requisitos, regras de negócio, documentação e pitch |
+| **Carimo Armando Jorge** | DevOps — SENAC | Infraestrutura, versionamento, containers, CI/CD e deploy |
+
+## 🌿 Fluxo de trabalho
+
+- `main` — versão estável, usada para entregas e apresentação
+- `develop` — integração das funcionalidades em desenvolvimento
+- Cada funcionalidade é desenvolvida em uma branch própria (`feature/nome-da-feature`) criada a partir da `develop` e integrada via **Pull Request**
