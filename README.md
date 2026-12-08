@@ -31,6 +31,8 @@ Um **MVP de plataforma interna** que conecta **cultura, comunicação, gestão d
 
 ### Funcionalidades planejadas
 
+> 📋 Requisitos priorizados para a entrega do hackathon (P1, P2 e P3): [`docs/requisitos-hackathon.md`](docs/requisitos-hackathon.md)
+
 - 📚 **Cultura e onboarding** — valores, políticas, guias de onboarding e materiais de apoio centralizados
 - 📰 **Notícias internas** — publicação e feed de comunicados
 - 😊 **Pesquisas de humor e clima** — termômetro diário de humor e pesquisas de clima

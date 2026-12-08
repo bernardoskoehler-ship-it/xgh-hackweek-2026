@@ -112,7 +112,22 @@
     .fichas td:first-child { font-weight: 600; font-size: 15px; }
     .fichas td:first-child::before { content: none; }
   }
+  /* Etiquetas de prioridade e marcos do cronograma */
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap;
+         border: 1px solid var(--line); background: var(--tint); }
+  .tag.p1 { border-color: #16a34a; color: #16a34a; }
+  .tag.p2 { border-color: #d97706; color: #d97706; }
+  .tag.p3 { border-color: var(--quiet); color: var(--quiet); }
+  .nota { padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+
   @media print {
+    /* Impressão sempre com as cores claras, mesmo se a tela estiver no modo escuro */
+    :root, :root[data-theme="dark"] {
+      --bg: #ffffff; --panel: #ffffff; --ink: #1f2937; --quiet: #6b7280; --line: #e5e7eb;
+      --accent: #2563eb; --accent-soft: #eff6ff; --tint: #f3f4f6;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] .ico, :root[data-theme="dark"] .indice .ico { background: var(--t); color: var(--c); }
     nav { display: none; } .layout { display: block; } .aba { display: block !important; break-before: page; }
   }
 </style>
@@ -267,64 +282,73 @@
 
     <section class="aba" id="aba-analise">
       <h1><span class="ico" style="--c:#d97706;--t:#fffbeb" aria-hidden="true"><svg><use href="#i-analise"/></svg></span>Análise do problema e visão para a solução</h1>
-      <p class="lead">Na Premiersoft, as informações sobre cultura, pessoas e capacitação estão espalhadas em vários lugares. Por isso, o novo colaborador demora para se integrar e o RH gerencia tudo em planilhas desconectadas. Vamos resolver isso com uma plataforma web única, para uso no computador, que junta cultura, comunicação, gestão de pessoas e capacitação.</p>
-      <p><b>Desafio:</b> #12, plataforma corporativa de cultura, gestão de pessoas e capacitação interna. Empresa proponente: Premiersoft.</p>
-
-      <h2>O problema hoje</h2>
-      <p>Valores, políticas, estrutura organizacional e materiais de capacitação ficam em e-mails, pastas, apresentações e planilhas. Isso causa cinco dores:</p>
-      <div class="tabela fichas">
-        <table>
-          <thead><tr><th>Dor</th><th>O que acontece na prática</th></tr></thead>
-          <tbody>
-            <tr><td>Integração lenta</td><td data-r="Na prática">O novo colaborador não sabe onde buscar informação nem a quem recorrer</td></tr>
-            <tr><td>Estrutura pouco clara</td><td data-r="Na prática">Ninguém enxerga direito os times, os cargos e os caminhos de carreira</td></tr>
-            <tr><td>Capacitação invisível</td><td data-r="Na prática">Os cursos e as trilhas existem, mas pouca gente fica sabendo</td></tr>
-            <tr><td>Colaborador sem voz</td><td data-r="Na prática">Faltam canais simples para medir o humor e receber sugestões</td></tr>
-            <tr><td>Gestão desconectada</td><td data-r="Na prática">Pessoas e treinamentos são controlados em planilhas soltas</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2>Quem é afetado</h2>
-      <div class="tabela fichas">
-        <table>
-          <thead><tr><th>Perfil</th><th>Dor principal</th><th>O que precisa da plataforma</th></tr></thead>
-          <tbody>
-            <tr><td>Colaborador (inclui o novo colaborador)</td><td data-r="Dor principal">Não acha as informações e não vê o próprio caminho de carreira</td><td data-r="Precisa de">Onboarding, notícias, trilhas, carreira e um canal para dar opinião</td></tr>
-            <tr><td>Gestor</td><td data-r="Dor principal">Não acompanha a evolução nem o clima do seu time</td><td data-r="Precisa de">Visão do time: humor, progresso nas trilhas e feedbacks</td></tr>
-            <tr><td>RH (administrador)</td><td data-r="Dor principal">Cadastra e controla tudo à mão, em planilhas</td><td data-r="Precisa de">Um painel único para cadastrar pessoas, times, cargos, conteúdos e trilhas e ver os indicadores</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2>Como vamos resolver</h2>
-      <p>Um MVP de plataforma interna web, com login e três perfis de acesso: Colaborador, Gestor e RH. O MVP tem oito módulos:</p>
-      <ol>
-        <li><b>Cultura e onboarding:</b> valores, políticas, guias e materiais de apoio em um só lugar.</li>
-        <li><b>Notícias internas:</b> o RH publica e os colaboradores leem os comunicados em um feed.</li>
-        <li><b>Humor e clima:</b> termômetro diário de humor e pesquisas de clima.</li>
-        <li><b>Sugestões e feedbacks:</b> um canal com opção de envio anônimo.</li>
-        <li><b>Colaboradores e times:</b> cadastro de pessoas e a ligação de cada uma com seu time.</li>
-        <li><b>Organograma:</b> visualização da estrutura da empresa.</li>
-        <li><b>Trilhas de capacitação:</b> criação de trilhas e acompanhamento do progresso de cada pessoa.</li>
-        <li><b>Carreira:</b> a posição de cada pessoa e o seu próximo passo.</li>
-      </ol>
-      <p>Focamos no computador, em vez de um aplicativo mobile, porque é onde os colaboradores trabalham no dia a dia.</p>
+      <p class="meta">Rascunho para validação da equipe</p>
+      <p class="lead">Na Premiersoft, o que um colaborador precisa saber para trabalhar bem e crescer está espalhado. Sem um lugar único, o RH perde tempo, os gestores ficam sem visão do time e o colaborador não sabe onde buscar nem para onde ir.</p>
       <p><b>Tecnologias:</b> back-end em Java e front-end em Flutter.</p>
 
-      <h2>Impacto esperado</h2>
+      <h2>O problema</h2>
+      <p>Hoje, valores, políticas, estrutura da empresa e capacitação ficam em e-mails, pastas, apresentações e planilhas. Colaboradores, RH e gestores consultam várias fontes para achar uma orientação ou acompanhar o desenvolvimento de alguém. Isso causa:</p>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Dor</th><th>Quem sente</th><th>Como a plataforma resolve</th></tr></thead>
+          <tbody>
+            <tr><td>Integração lenta: o novato não sabe onde buscar informação nem a quem recorrer</td><td data-r="Quem sente">Colaborador novo</td><td data-r="Resolve">Trilha de onboarding atribuída no cadastro, que apresenta a empresa e a própria plataforma</td></tr>
+            <tr><td>Pouca clareza sobre a estrutura e os caminhos de carreira</td><td data-r="Quem sente">Colaborador</td><td data-r="Resolve">Organograma navegável, com responsabilidades de cada pessoa, e caminho de carreira com o próximo passo</td></tr>
+            <tr><td>Capacitações com pouca visibilidade</td><td data-r="Quem sente">Colaborador e RH</td><td data-r="Resolve">Catálogo de trilhas com inscrição livre e trilhas obrigatórias com prazo</td></tr>
+            <tr><td>Falta de canais simples para ouvir as pessoas</td><td data-r="Quem sente">RH e gestores</td><td data-r="Resolve">Humor diário, pesquisa de clima e sugestões com opção de anonimato</td></tr>
+            <tr><td>Pessoas e treinamentos em planilhas desconectadas</td><td data-r="Quem sente">RH</td><td data-r="Resolve">Cadastro único de pessoas, times e cargos, ligado ao progresso das trilhas</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Princípios da solução</h2>
       <ul>
-        <li>O novo colaborador encontra tudo o que precisa sozinho, desde o primeiro dia.</li>
-        <li>Cada pessoa vê o organograma, o próprio cargo e o caminho de carreira.</li>
-        <li>Mais gente participa das trilhas, porque elas ficam visíveis e com progresso acompanhado.</li>
-        <li>O RH e os gestores têm dados de humor e clima para agir antes que os problemas cresçam.</li>
-        <li>O RH deixa as planilhas e gerencia pessoas e treinamentos em um só sistema.</li>
+        <li><b>Um lugar só.</b> Tudo o que a pessoa precisa sobre a empresa está a no máximo dois cliques da página inicial.</li>
+        <li><b>A página inicial mostra o que é preciso fazer.</b> Cursos pendentes, prazos, notícias novas e pesquisas abertas aparecem primeiro.</li>
+        <li><b>Cada perfil vê o que lhe cabe.</b> O colaborador vê o próprio progresso completo; o gestor imediato vê o progresso do seu time; o RH vê o status (concluído, em andamento, atrasado).</li>
+        <li><b>Escuta com anonimato de verdade.</b> Respostas anônimas não ficam ligadas a quem respondeu, e resultados de grupos pequenos não são mostrados, para ninguém ser identificado.</li>
+        <li><b>Organograma que serve a empresas pequenas.</b> A hierarquia vem de "quem é o gestor direto de quem", definido pelo RH, e o gestor descreve as responsabilidades de cada um (ex.: no Jurídico, uma pessoa cuida de contratos e outra de litígio).</li>
       </ul>
 
-      <h2>Perguntas em aberto</h2>
-      <ul>
-        <li>Quais módulos são obrigatórios no edital e quais são extras? A equipe vai decidir isso na reunião sobre as funcionalidades.</li>
-      </ul>
+      <h2>Regras de negócio principais</h2>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Tema</th><th>Regra</th></tr></thead>
+          <tbody>
+            <tr><td>Cadastro</td><td data-r="Regra">Só o RH cadastra pessoas; não existe autocadastro. O e-mail corporativo é único.</td></tr>
+            <tr><td>Desligamento</td><td data-r="Regra">A pessoa é inativada, nunca excluída: perde o acesso na hora e o histórico fica guardado.</td></tr>
+            <tr><td>Hierarquia</td><td data-r="Regra">Cada pessoa tem no máximo um gestor direto, e a hierarquia não pode ter ciclos.</td></tr>
+            <tr><td>Perfil</td><td data-r="Regra">Dados corporativos (cargo, time, gestor, responsabilidades) são visíveis a todos. Formação e experiências anteriores só aparecem se a pessoa quiser.</td></tr>
+            <tr><td>Onboarding</td><td data-r="Regra">A trilha de onboarding é obrigatória, atribuída no cadastro e tem prazo.</td></tr>
+            <tr><td>Trilhas</td><td data-r="Regra">Trilha obrigatória atrasada avisa o colaborador e o gestor. Trilhas que a pessoa escolhe sozinha não têm prazo nem cobrança.</td></tr>
+            <tr><td>Conclusão</td><td data-r="Regra">Um curso só é concluído com todos os módulos vistos e a nota mínima na avaliação.</td></tr>
+            <tr><td>Humor</td><td data-r="Regra">Um registro por dia por pessoa. O gestor vê só a média do time, e só a partir de um mínimo de respostas.</td></tr>
+            <tr><td>Sugestões</td><td data-r="Regra">Podem ser anônimas; nesse caso nem o RH consegue saber quem enviou.</td></tr>
+            <tr><td>Notícias</td><td data-r="Regra">Só o RH publica, e cada notícia aparece apenas para o público escolhido (empresa toda ou um time).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>O que entra na entrega do hackathon</h2>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Módulo</th><th>Prioridade</th><th>O que mostrar na demonstração</th></tr></thead>
+          <tbody>
+            <tr><td>Login e perfis</td><td data-r="Prioridade"><span class="tag p1">Essencial</span></td><td data-r="Demonstração">Entrar como colaborador, gestor e RH e ver telas diferentes</td></tr>
+            <tr><td>Pessoas e times</td><td data-r="Prioridade"><span class="tag p1">Essencial</span></td><td data-r="Demonstração">RH cadastra uma pessoa nova, com cargo, time e gestor</td></tr>
+            <tr><td>Organograma</td><td data-r="Prioridade"><span class="tag p1">Essencial</span></td><td data-r="Demonstração">Navegar pela estrutura e abrir o perfil de alguém</td></tr>
+            <tr><td>Trilhas</td><td data-r="Prioridade"><span class="tag p1">Essencial</span></td><td data-r="Demonstração">A pessoa nova recebe o onboarding, conclui um curso, e o gestor vê o progresso</td></tr>
+            <tr><td>Cultura</td><td data-r="Prioridade"><span class="tag p2">Simplificado</span></td><td data-r="Demonstração">Página de valores e políticas, com documentos para baixar</td></tr>
+            <tr><td>Notícias</td><td data-r="Prioridade"><span class="tag p2">Simplificado</span></td><td data-r="Demonstração">RH publica uma notícia que aparece na página inicial</td></tr>
+            <tr><td>Humor e clima</td><td data-r="Prioridade"><span class="tag p2">Simplificado</span></td><td data-r="Demonstração">Registrar o humor do dia; gestor vê a média do time</td></tr>
+            <tr><td>Feedbacks</td><td data-r="Prioridade"><span class="tag p2">Simplificado</span></td><td data-r="Demonstração">Enviar uma sugestão anônima; RH responde</td></tr>
+            <tr><td>Carreira</td><td data-r="Prioridade"><span class="tag p3">Se der tempo</span></td><td data-r="Demonstração">Ver o cargo atual, o próximo cargo e as trilhas que faltam</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Depois do hackathon</h2>
+      <p>A plataforma foi pensada para crescer: uma instalação separada por empresa, para nenhum dado se misturar entre clientes; cursos externos com envio de certificado; validade e reciclagem de certificações; ausências com indicação de substituto; e ciência obrigatória de políticas.</p>
     </section>
 
     <section class="aba" id="aba-visual">
@@ -334,7 +358,32 @@
 
     <section class="aba" id="aba-cronograma">
       <h1><span class="ico" style="--c:#16a34a;--t:#f0fdf4" aria-hidden="true"><svg><use href="#i-cronograma"/></svg></span>Cronograma da implementação</h1>
-      <p class="vazio">Em construção, será preenchida no Dia 03.</p>
+      <p class="meta">Rascunho para validação da equipe · os responsáveis de cada coluna ainda serão confirmados com base na aba de cargos</p>
+      <p class="lead">Do planejamento à apresentação, em blocos de meio dia. O objetivo de cada dia é terminar com algo funcionando de ponta a ponta, publicado no ambiente de demonstração.</p>
+
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Quando</th><th>Back-end</th><th>Telas</th><th>DevOps</th><th>Produto e documentação</th></tr></thead>
+          <tbody>
+            <tr><td>07 e 08/12 · Planejamento</td><td data-r="Back-end">Modelo de dados e contratos da API</td><td data-r="Telas">Padrão visual e esboço das telas principais</td><td data-r="DevOps">Repositório, containers e pipeline de CI</td><td data-r="Produto">Requisitos, regras de negócio e priorização dos módulos</td></tr>
+            <tr><td>09/12 · manhã</td><td data-r="Back-end">Login, perfis de acesso, pessoas, times e cargos</td><td data-r="Telas">Estrutura do app, login e navegação por perfil</td><td data-r="DevOps">Ambiente de demonstração no ar com deploy automático</td><td data-r="Produto">Dados de exemplo da empresa (pessoas, times, organograma)</td></tr>
+            <tr><td>09/12 · tarde</td><td data-r="Back-end">Hierarquia (gestor direto, sem ciclos) e perfil</td><td data-r="Telas">Cadastro de pessoas, organograma e perfil</td><td data-r="DevOps">Banco com dados de exemplo carregados no deploy</td><td data-r="Produto">Conteúdo das trilhas de exemplo, incluindo o onboarding</td></tr>
+            <tr><td>10/12 · manhã</td><td data-r="Back-end">Trilhas, cursos, avaliação e progresso</td><td data-r="Telas">Catálogo, tela do curso e progresso</td><td data-r="DevOps">Apoio à integração e correção do pipeline</td><td data-r="Produto">Testes dos fluxos de pessoas e organograma</td></tr>
+            <tr><td>10/12 · tarde</td><td data-r="Back-end">Notícias, humor e sugestões</td><td data-r="Telas">Página inicial, notícias, humor, sugestões e cultura</td><td data-r="DevOps">Monitorar o ambiente e fazer backup do banco de demonstração</td><td data-r="Produto">Testes das trilhas e primeira versão do roteiro da apresentação</td></tr>
+            <tr><td>11/12 · manhã</td><td data-r="Back-end">Carreira, se der tempo, e correções</td><td data-r="Telas">Painéis de gestor e RH e ajustes visuais</td><td data-r="DevOps">Versão final congelada e publicada até o meio-dia</td><td data-r="Produto">Slides, roteiro final e README do repositório</td></tr>
+            <tr><td>11/12 · tarde</td><td colspan="4" data-r="Todos">Ensaio da demonstração com a versão congelada e apresentação</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Marcos</h2>
+      <ul>
+        <li><b>09/12, fim do dia:</b> entrar no sistema e navegar pelo organograma com dados de exemplo, já no ambiente publicado.</li>
+        <li><b>10/12, fim do dia:</b> o fluxo completo da demonstração funciona, mesmo com telas simples.</li>
+        <li><b>11/12, meio-dia:</b> código congelado. Daqui em diante, só correção de erro que apareça no ensaio.</li>
+      </ul>
+
+      <p class="nota">Se um bloco atrasar, cortamos na ordem inversa das prioridades da aba de análise: primeiro Carreira, depois os módulos simplificados. Os módulos essenciais não podem ficar de fora da demonstração.</p>
     </section>
 
     <section class="aba" id="aba-fluxograma">
