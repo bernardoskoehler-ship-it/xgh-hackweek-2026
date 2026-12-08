@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X.G.H Solutions — Planejamento do Projeto (Desafio #12)</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #1f2937; --quiet: #6b7280; --line: #e5e7eb;
+    --accent: #2563eb; --accent-soft: #eff6ff; --tint: #f3f4f6;
+    --side: 280px;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1115; --panel: #171a21; --ink: #e6e8ec; --quiet: #9aa1ad; --line: #2a2f3a;
+    --accent: #60a5fa; --accent-soft: #1b2a44; --tint: #20242d;
+    color-scheme: dark;
+  }
+  :root[data-theme="dark"] .ico { background: color-mix(in srgb, var(--c) 20%, transparent); color: color-mix(in srgb, var(--c) 65%, white); }
+  :root[data-theme="dark"] .indice .ico { color: color-mix(in srgb, var(--c) 65%, white); }
+  /* Botão de tema */
+  .tema { display: flex; align-items: center; gap: 8px; width: calc(100% - 16px); margin: 0 8px 20px; padding: 8px 10px;
+          font: inherit; font-size: 14px; color: var(--ink); background: var(--tint); border: 1px solid var(--line);
+          border-radius: 8px; cursor: pointer; }
+  .tema:hover { border-color: var(--quiet); }
+  .tema svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tema .sol { display: none; }
+  :root[data-theme="dark"] .tema .lua { display: none; }
+  :root[data-theme="dark"] .tema .sol { display: inline; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Navegação: lateral no computador, barra rolável no celular */
+  .layout { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: 100vh; }
+  nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 16px;
+        background: var(--panel); border-right: 1px solid var(--line); }
+  .brand { font-weight: 700; font-size: 17px; margin: 0 8px 4px; }
+  .brand-sub { color: var(--quiet); font-size: 13px; margin: 0 8px 20px; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  nav a { display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; border-radius: 8px;
+          color: var(--ink); text-decoration: none; font-size: 15px; line-height: 1.35; }
+  nav a:hover { background: var(--tint); }
+  nav a[aria-current="page"] { background: var(--tint); color: var(--ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--c, var(--accent)); }
+  .ico { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px;
+         background: var(--t); color: var(--c); }
+  .ico svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  nav a { align-items: center; }
+  h1 .ico { width: 40px; height: 40px; border-radius: 10px; vertical-align: -6px; margin-right: 10px; }
+  h1 .ico svg { width: 22px; height: 22px; }
+  .indice .ico { color: var(--c); width: 36px; height: 36px; border-radius: 10px; margin-bottom: 10px; }
+  .indice .ico svg { width: 20px; height: 20px; }
+
+  main { padding: 40px clamp(16px, 5vw, 56px) 80px; max-width: 1000px; width: 100%; }
+  .aba { display: none; }
+  .aba.ativa { display: block; }
+  h1 { font-size: clamp(26px, 4vw, 32px); line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 21px; margin: 36px 0 12px; }
+  .meta { color: var(--quiet); font-size: 14px; margin: 0 0 24px; }
+  .lead { font-size: 18px; max-width: 70ch; }
+  .vazio { color: var(--quiet); font-style: italic; padding: 20px; border: 1px dashed var(--line);
+           border-radius: 12px; background: var(--panel); }
+
+  .tabela { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  th { background: var(--tint); font-size: 14px; color: var(--quiet); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+
+  .indice { list-style: none; padding: 0; display: grid; gap: 10px;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .indice a { display: block; height: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px;
+              background: var(--panel); text-decoration: none; color: var(--ink); }
+  .indice a:hover { border-color: var(--accent); }
+  .indice b { display: block; margin-bottom: 2px; }
+  .indice a { display: flex; flex-direction: column; }
+  .indice span { color: var(--quiet); font-size: 14px; }
+
+  figure { margin: 16px 0 24px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  figure svg { display: block; width: 100%; height: auto; }
+
+  /* Celular e tablet: a navegação vira uma barra no topo */
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { position: sticky; top: 0; z-index: 10; height: auto; padding: 10px 12px; border-right: 0;
+          border-bottom: 1px solid var(--line); }
+    .brand, .brand-sub { display: none; }
+    nav { display: flex; align-items: center; gap: 8px; }
+    nav ul { flex: 1; min-width: 0; }
+    .tema { order: 2; flex: none; width: auto; margin: 0; padding: 7px; border-radius: 999px; }
+    .tema .txt { display: none; }
+    nav ul { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    nav ul::-webkit-scrollbar { display: none; }
+    nav a { white-space: nowrap; padding: 5px 12px 5px 5px; font-size: 14px; border: 1px solid var(--line); border-radius: 999px; }
+    nav a[aria-current="page"] { box-shadow: none; border-color: var(--c); }
+    nav .ico { width: 24px; height: 24px; border-radius: 999px; }
+    nav .ico svg { width: 14px; height: 14px; }
+    main { padding-top: 24px; }
+    th, td { padding: 10px; font-size: 14px; }
+  }
+  /* Celular pequeno: tabelas viram fichas, uma por linha */
+  @media (max-width: 560px) {
+    .fichas table, .fichas thead, .fichas tbody, .fichas tr, .fichas td { display: block; }
+    .fichas thead { display: none; }
+    .fichas tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .fichas tr:last-child { border-bottom: 0; }
+    .fichas td { border: 0; padding: 3px 0; }
+    .fichas td::before { content: attr(data-r) ": "; color: var(--quiet); font-size: 13px; }
+    .fichas td:first-child { font-weight: 600; font-size: 15px; }
+    .fichas td:first-child::before { content: none; }
+  }
+  @media print {
+    nav { display: none; } .layout { display: block; } .aba { display: block !important; break-before: page; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></symbol><symbol id="i-equipe" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol><symbol id="i-cargos" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></symbol><symbol id="i-analise" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/><path d="M11 8v3l2 2"/></symbol><symbol id="i-visual" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 21 9.8C21 6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol><symbol id="i-cronograma" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3M8 17h6"/></symbol></svg>
+<div class="layout">
+  <nav aria-label="Abas do documento">
+    <p class="brand">X.G.H Solutions</p>
+    <p class="brand-sub">Planejamento do Projeto · Desafio #12</p>
+    <button type="button" class="tema" id="tema" aria-label="Trocar entre modo claro e escuro">
+      <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span class="txt"></span>
+    </button>
+    <ul>
+      <li><a href="#inicio" style="--c:#2563eb"><span class="ico" style="--c:#2563eb;--t:#eff6ff" aria-hidden="true"><svg><use href="#i-inicio"/></svg></span><span>Início e visão da plataforma</span></a></li>
+      <li><a href="#equipe" style="--c:#0d9488"><span class="ico" style="--c:#0d9488;--t:#f0fdfa" aria-hidden="true"><svg><use href="#i-equipe"/></svg></span><span>Introdução da equipe</span></a></li>
+      <li><a href="#cargos" style="--c:#7c3aed"><span class="ico" style="--c:#7c3aed;--t:#f5f3ff" aria-hidden="true"><svg><use href="#i-cargos"/></svg></span><span>Cargos de cada integrante</span></a></li>
+      <li><a href="#analise" style="--c:#d97706"><span class="ico" style="--c:#d97706;--t:#fffbeb" aria-hidden="true"><svg><use href="#i-analise"/></svg></span><span>Análise do problema e visão para a solução</span></a></li>
+      <li><a href="#visual" style="--c:#db2777"><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span><span>Padrão visual</span></a></li>
+      <li><a href="#cronograma" style="--c:#16a34a"><span class="ico" style="--c:#16a34a;--t:#f0fdf4" aria-hidden="true"><svg><use href="#i-cronograma"/></svg></span><span>Cronograma da implementação</span></a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Início -->
+    <section class="aba" id="aba-inicio">
+      <h1><span class="ico" style="--c:#2563eb;--t:#eff6ff" aria-hidden="true"><svg><use href="#i-inicio"/></svg></span>X.G.H Solutions — Planejamento do Projeto (Desafio #12)</h1>
+      <p class="meta">Atualizado em 08/12/2026 · Bernardo Schmidt Koehler</p>
+      <p class="lead">Este é o planejamento da X.G.H Solutions para o Desafio #12 da Hack Week +Devs2Blu 2026 (07 a 11/12/2026): uma plataforma interna que reúne cultura, comunicação, gestão de pessoas e capacitação para a Premiersoft.</p>
+
+      <h2>Abas deste documento</h2>
+      <ul class="indice">
+        <li><a href="#equipe"><span class="ico" style="--c:#0d9488;--t:#f0fdfa" aria-hidden="true"><svg><use href="#i-equipe"/></svg></span><b>Introdução da equipe</b><span>Quem somos e a trilha de cada integrante.</span></a></li>
+        <li><a href="#cargos"><span class="ico" style="--c:#7c3aed;--t:#f5f3ff" aria-hidden="true"><svg><use href="#i-cargos"/></svg></span><b>Cargos de cada integrante</b><span>O papel e as responsabilidades de cada um no projeto.</span></a></li>
+        <li><a href="#analise"><span class="ico" style="--c:#d97706;--t:#fffbeb" aria-hidden="true"><svg><use href="#i-analise"/></svg></span><b>Análise do problema e visão para a solução</b><span>O problema da Premiersoft e como vamos resolvê-lo.</span></a></li>
+        <li><a href="#visual"><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span><b>Padrão visual</b><span>As cores, as fontes e o layout que o site vai seguir.</span></a></li>
+        <li><a href="#cronograma"><span class="ico" style="--c:#16a34a;--t:#f0fdf4" aria-hidden="true"><svg><use href="#i-cronograma"/></svg></span><b>Cronograma da implementação</b><span>As etapas e as tarefas até a apresentação.</span></a></li>
+      </ul>
+
+      <h2>Visão da plataforma</h2>
+      <p>Hoje, valores, políticas, organograma e treinamentos ficam espalhados em e-mails, pastas e planilhas. A nossa plataforma junta tudo em um só lugar, na web, para uso no computador.</p>
+
+      <figure>
+        <svg viewBox="0 0 760 424" role="img" aria-label="Três perfis usam uma só plataforma com oito módulos" font-size="13" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+          <defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--quiet)"/></marker></defs>
+          <text x="24" y="32" font-size="15" font-weight="600" fill="var(--ink)">Três perfis usam uma só plataforma com oito módulos</text>
+          <g>
+            <rect x="24" y="56" width="224" height="72" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="36" y="80" font-weight="600" fill="var(--ink)">Colaborador</text>
+            <text x="36" y="98" font-size="11.5" fill="var(--ink)">Onboarding, notícias, humor,</text>
+            <text x="36" y="114" font-size="11.5" fill="var(--ink)">trilhas e carreira</text>
+            <rect x="268" y="56" width="224" height="72" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="280" y="80" font-weight="600" fill="var(--ink)">Gestor</text>
+            <text x="280" y="98" font-size="11.5" fill="var(--ink)">Tudo do colaborador, mais</text>
+            <text x="280" y="114" font-size="11.5" fill="var(--ink)">o humor e a evolução do time</text>
+            <rect x="512" y="56" width="224" height="72" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="524" y="80" font-weight="600" fill="var(--ink)">RH (administrador)</text>
+            <text x="524" y="98" font-size="11.5" fill="var(--ink)">Cadastra pessoas, conteúdos</text>
+            <text x="524" y="114" font-size="11.5" fill="var(--ink)">e trilhas; vê os indicadores</text>
+          </g>
+          <g fill="none" stroke="var(--quiet)" stroke-width="1.25">
+            <path d="M136 128V164" marker-end="url(#seta)"/>
+            <path d="M380 128V164" marker-end="url(#seta)"/>
+            <path d="M624 128V164" marker-end="url(#seta)"/>
+          </g>
+          <rect x="24" y="164" width="712" height="196" rx="8" fill="none" stroke="var(--quiet)" stroke-width="1.25" stroke-dasharray="5 5"/>
+          <text x="40" y="188" font-weight="600" fill="var(--ink)">Plataforma web (uso no computador)</text>
+          <g fill="none" stroke="var(--quiet)" stroke-width="1.25">
+            <rect x="40" y="200" width="158" height="56" rx="8"/><rect x="214" y="200" width="158" height="56" rx="8"/>
+            <rect x="388" y="200" width="158" height="56" rx="8"/><rect x="562" y="200" width="158" height="56" rx="8"/>
+            <rect x="40" y="272" width="158" height="56" rx="8"/><rect x="214" y="272" width="158" height="56" rx="8"/>
+            <rect x="388" y="272" width="158" height="56" rx="8"/><rect x="562" y="272" width="158" height="56" rx="8"/>
+          </g>
+          <g fill="var(--ink)" font-weight="600">
+            <text x="52" y="224">Cultura</text><text x="226" y="224">Notícias</text>
+            <text x="400" y="224">Humor e clima</text><text x="574" y="224">Feedbacks</text>
+            <text x="52" y="296">Pessoas e times</text><text x="226" y="296">Organograma</text>
+            <text x="400" y="296">Trilhas</text><text x="574" y="296">Carreira</text>
+          </g>
+          <g fill="var(--quiet)" font-size="11.5">
+            <text x="52" y="242">valores e onboarding</text><text x="226" y="242">feed de comunicados</text>
+            <text x="400" y="242">humor diário e clima</text><text x="574" y="242">com envio anônimo</text>
+            <text x="52" y="314">cadastro e vínculos</text><text x="226" y="314">estrutura da empresa</text>
+            <text x="400" y="314">cursos e progresso</text><text x="574" y="314">cargo e próximo passo</text>
+          </g>
+          <rect x="24" y="376" width="712" height="40" rx="8" fill="var(--tint)" stroke="var(--quiet)" stroke-width="1.25"/>
+          <text x="380" y="400" text-anchor="middle" fill="var(--ink)">Base: login e perfis · API · banco de dados · containers e CI</text>
+        </svg>
+      </figure>
+
+      <p>Cada pessoa entra com o seu perfil e vê os módulos que lhe cabem:</p>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Perfil</th><th>O que faz na plataforma</th></tr></thead>
+          <tbody>
+            <tr><td>Colaborador</td><td data-r="Faz">Consulta valores, políticas e onboarding, lê notícias, registra o humor, envia feedbacks, faz trilhas e vê seu caminho de carreira</td></tr>
+            <tr><td>Gestor</td><td data-r="Faz">Tudo o que o colaborador faz, mais o acompanhamento do humor e da evolução do seu time</td></tr>
+            <tr><td>RH (administrador)</td><td data-r="Faz">Cadastra pessoas, times, cargos, conteúdos, notícias e trilhas, e acompanha os indicadores</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Os módulos ainda podem mudar depois da reunião em que a equipe vai priorizar as funcionalidades.</p>
+    </section>
+
+    <!-- Introdução da equipe -->
+    <section class="aba" id="aba-equipe">
+      <h1><span class="ico" style="--c:#0d9488;--t:#f0fdfa" aria-hidden="true"><svg><use href="#i-equipe"/></svg></span>Introdução da equipe</h1>
+      <p class="lead">Somos a <b>X.G.H Solutions</b>, uma equipe de cinco pessoas de três instituições (SENAI, SENAC e PROWAY) e quatro trilhas: Java, Flutter, C# e DevOps. Participamos da Hack Week +Devs2Blu 2026, 6ª edição, de 07 a 11/12/2026, com o Desafio #12 da Premiersoft.</p>
+
+      <h2>Integrantes</h2>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Integrante</th><th>Trilha</th><th>Instituição</th><th>Experiência</th><th>GitHub</th></tr></thead>
+          <tbody>
+            <tr><td>Bernardo Schmidt Koehler (líder)</td><td data-r="Trilha">Java</td><td data-r="Instituição">SENAI</td><td data-r="Experiência">Desenvolvimento full stack</td><td data-r="GitHub"><a href="https://github.com/bernardoskoehler-ship-it">bernardoskoehler-ship-it</a></td></tr>
+            <tr><td>Carlos Eduardo Land</td><td data-r="Trilha">Java</td><td data-r="Instituição">SENAI</td><td data-r="Experiência">Suporte de TI e infraestrutura</td><td data-r="GitHub"><a href="https://github.com/Kadu222">Kadu222</a></td></tr>
+            <tr><td>Fernando Robson Romero Rosado Viana da Costa</td><td data-r="Trilha">Flutter</td><td data-r="Instituição">SENAC</td><td data-r="Experiência">Apps em Flutter e Dart, com noções de C#, banco de dados e APIs</td><td data-r="GitHub"><a href="https://github.com/FernandoRRRosadoVCosta">FernandoRRRosadoVCosta</a></td></tr>
+            <tr><td>Gabriel Deeke Schwarz</td><td data-r="Trilha">C#</td><td data-r="Instituição">PROWAY</td><td data-r="Experiência">Regras de negócio, requisitos e documentação</td><td data-r="GitHub"><a href="https://github.com/De-k-i">De-k-i</a></td></tr>
+            <tr><td>Carimo Armando Jorge</td><td data-r="Trilha">DevOps</td><td data-r="Instituição">SENAC</td><td data-r="Experiência">Versionamento, containers, CI/CD e deploy</td><td data-r="GitHub"><a href="https://github.com/CarimoArmandoJorge">CarimoArmandoJorge</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>O nosso ponto forte</h2>
+      <p>A equipe cobre o projeto de ponta a ponta: back-end com Java, telas com Flutter, regras de negócio e documentação com C#, e a publicação com DevOps.</p>
+
+      <h2>Onde acompanhar</h2>
+      <ul><li>Repositório do projeto: <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026">github.com/bernardoskoehler-ship-it/xgh-hackweek-2026</a></li></ul>
+    </section>
+
+    <section class="aba" id="aba-cargos">
+      <h1><span class="ico" style="--c:#7c3aed;--t:#f5f3ff" aria-hidden="true"><svg><use href="#i-cargos"/></svg></span>Cargos de cada integrante</h1>
+      <p class="vazio">Em construção, será preenchida no Dia 03.</p>
+    </section>
+
+    <section class="aba" id="aba-analise">
+      <h1><span class="ico" style="--c:#d97706;--t:#fffbeb" aria-hidden="true"><svg><use href="#i-analise"/></svg></span>Análise do problema e visão para a solução</h1>
+      <p class="lead">Na Premiersoft, as informações sobre cultura, pessoas e capacitação estão espalhadas em vários lugares. Por isso, o novo colaborador demora para se integrar e o RH gerencia tudo em planilhas desconectadas. Vamos resolver isso com uma plataforma web única, para uso no computador, que junta cultura, comunicação, gestão de pessoas e capacitação.</p>
+      <p><b>Desafio:</b> #12, plataforma corporativa de cultura, gestão de pessoas e capacitação interna. Empresa proponente: Premiersoft.</p>
+
+      <h2>O problema hoje</h2>
+      <p>Valores, políticas, estrutura organizacional e materiais de capacitação ficam em e-mails, pastas, apresentações e planilhas. Isso causa cinco dores:</p>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Dor</th><th>O que acontece na prática</th></tr></thead>
+          <tbody>
+            <tr><td>Integração lenta</td><td data-r="Na prática">O novo colaborador não sabe onde buscar informação nem a quem recorrer</td></tr>
+            <tr><td>Estrutura pouco clara</td><td data-r="Na prática">Ninguém enxerga direito os times, os cargos e os caminhos de carreira</td></tr>
+            <tr><td>Capacitação invisível</td><td data-r="Na prática">Os cursos e as trilhas existem, mas pouca gente fica sabendo</td></tr>
+            <tr><td>Colaborador sem voz</td><td data-r="Na prática">Faltam canais simples para medir o humor e receber sugestões</td></tr>
+            <tr><td>Gestão desconectada</td><td data-r="Na prática">Pessoas e treinamentos são controlados em planilhas soltas</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Quem é afetado</h2>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Perfil</th><th>Dor principal</th><th>O que precisa da plataforma</th></tr></thead>
+          <tbody>
+            <tr><td>Colaborador (inclui o novo colaborador)</td><td data-r="Dor principal">Não acha as informações e não vê o próprio caminho de carreira</td><td data-r="Precisa de">Onboarding, notícias, trilhas, carreira e um canal para dar opinião</td></tr>
+            <tr><td>Gestor</td><td data-r="Dor principal">Não acompanha a evolução nem o clima do seu time</td><td data-r="Precisa de">Visão do time: humor, progresso nas trilhas e feedbacks</td></tr>
+            <tr><td>RH (administrador)</td><td data-r="Dor principal">Cadastra e controla tudo à mão, em planilhas</td><td data-r="Precisa de">Um painel único para cadastrar pessoas, times, cargos, conteúdos e trilhas e ver os indicadores</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Como vamos resolver</h2>
+      <p>Um MVP de plataforma interna web, com login e três perfis de acesso: Colaborador, Gestor e RH. O MVP tem oito módulos:</p>
+      <ol>
+        <li><b>Cultura e onboarding:</b> valores, políticas, guias e materiais de apoio em um só lugar.</li>
+        <li><b>Notícias internas:</b> o RH publica e os colaboradores leem os comunicados em um feed.</li>
+        <li><b>Humor e clima:</b> termômetro diário de humor e pesquisas de clima.</li>
+        <li><b>Sugestões e feedbacks:</b> um canal com opção de envio anônimo.</li>
+        <li><b>Colaboradores e times:</b> cadastro de pessoas e a ligação de cada uma com seu time.</li>
+        <li><b>Organograma:</b> visualização da estrutura da empresa.</li>
+        <li><b>Trilhas de capacitação:</b> criação de trilhas e acompanhamento do progresso de cada pessoa.</li>
+        <li><b>Carreira:</b> a posição de cada pessoa e o seu próximo passo.</li>
+      </ol>
+      <p>Focamos no computador, em vez de um aplicativo mobile, porque é onde os colaboradores trabalham no dia a dia.</p>
+
+      <h2>Impacto esperado</h2>
+      <ul>
+        <li>O novo colaborador encontra tudo o que precisa sozinho, desde o primeiro dia.</li>
+        <li>Cada pessoa vê o organograma, o próprio cargo e o caminho de carreira.</li>
+        <li>Mais gente participa das trilhas, porque elas ficam visíveis e com progresso acompanhado.</li>
+        <li>O RH e os gestores têm dados de humor e clima para agir antes que os problemas cresçam.</li>
+        <li>O RH deixa as planilhas e gerencia pessoas e treinamentos em um só sistema.</li>
+      </ul>
+
+      <h2>Perguntas em aberto</h2>
+      <ul>
+        <li>Quais módulos são obrigatórios no edital e quais são extras? A equipe vai decidir isso na reunião sobre as funcionalidades.</li>
+      </ul>
+    </section>
+
+    <section class="aba" id="aba-visual">
+      <h1><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span>Padrão visual</h1>
+      <p class="vazio">Em construção, será preenchida no Dia 03.</p>
+    </section>
+
+    <section class="aba" id="aba-cronograma">
+      <h1><span class="ico" style="--c:#16a34a;--t:#f0fdf4" aria-hidden="true"><svg><use href="#i-cronograma"/></svg></span>Cronograma da implementação</h1>
+      <p class="vazio">Em construção, será preenchida no Dia 03.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+  // Mostra só a aba escolhida; o endereço (#aba) permite mandar o link de uma aba específica.
+  const abas = [...document.querySelectorAll('.aba')];
+  const links = [...document.querySelectorAll('nav a')];
+  function mostrar() {
+    const id = (location.hash || '#inicio').slice(1);
+    const alvo = abas.find(a => a.id === "aba-" + id) || abas[0];
+    abas.forEach(a => a.classList.toggle('ativa', a === alvo));
+    links.forEach(l => {
+      const atual = l.getAttribute('href') === "#" + alvo.id.slice(4);
+      if (atual) {
+        l.setAttribute('aria-current', 'page');
+        const lista = l.closest('ul');
+        if (lista.scrollWidth > lista.clientWidth) lista.scrollLeft = l.offsetLeft - (lista.clientWidth - l.offsetWidth) / 2;
+      }
+      else l.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', mostrar);
+  mostrar();
+
+  // Tema: escuro por padrão; a escolha fica salva neste navegador.
+  const raiz = document.documentElement, botao = document.getElementById('tema');
+  function aplicarTema(t) {
+    raiz.dataset.theme = t;
+    botao.querySelector('.txt').textContent = t === 'dark' ? 'Mudar para o modo claro' : 'Mudar para o modo escuro';
+    botao.setAttribute('aria-label', t === 'dark' ? 'Mudar para o modo claro' : 'Mudar para o modo escuro');
+  }
+  let salvo = null; try { salvo = localStorage.getItem('xgh-tema'); } catch (e) {}
+  aplicarTema(salvo === 'light' ? 'light' : 'dark');
+  botao.addEventListener('click', () => {
+    const novo = raiz.dataset.theme === 'dark' ? 'light' : 'dark';
+    aplicarTema(novo);
+    try { localStorage.setItem('xgh-tema', novo); } catch (e) {}
+  });
+</script>
+</body>
+</html>
