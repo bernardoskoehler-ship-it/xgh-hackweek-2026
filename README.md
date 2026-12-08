@@ -54,4 +54,6 @@ Um **MVP de plataforma interna** que conecta **cultura, comunicação, gestão d
 
 - `main` — versão estável, usada para entregas e apresentação
 - `develop` — integração das funcionalidades em desenvolvimento
-- Cada funcionalidade é desenvolvida em uma branch própria (`feature/nome-da-feature`) criada a partir da `develop` e integrada via **Pull Request**
+- Cada funcionalidade é desenvolvida em uma branch própria (`feature/nome-da-feature`) criada a partir da `develop` e integrada via **Pull Request** para a `develop`
+- Todo PR para a `develop` precisa da aprovação do líder (Bernardo)
+- A `main` não aceita push direto: só recebe a `develop`, por PR, e o merge é feito pelo líder
