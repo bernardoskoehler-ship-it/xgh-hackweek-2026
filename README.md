@@ -57,7 +57,7 @@ Um **MVP de plataforma interna** que conecta **cultura, comunicação, gestão d
 | **Carlos Eduardo Land** | Java — SENAI | Apoio ao front-end |
 | **Fernando Robson Romero Rosado Viana da Costa** | Flutter — SENAC | Front-end e padrão visual |
 | **Gabriel Deeke Schwarz** | C# — PROWAY | Back-end |
-| **Carimo Armando Jorge** | DevOps — SENAC | Integração do projeto (junta o front-end e o back-end) |
+| **Carimo Armando Jorge** | DevOps — SENAC | Integração e testes (conecta todo o projeto e faz os testes) |
 
 ## 🌿 Fluxo de trabalho
 
