@@ -40,7 +40,14 @@ Um **MVP de plataforma interna** que conecta **cultura, comunicação, gestão d
 - 🎓 **Trilhas de capacitação** — criação de trilhas e acompanhamento da evolução de cada colaborador
 - 🚀 **Carreira** — posição de cada pessoa na organização e seu caminho de desenvolvimento profissional
 
-> Escopo e stack ainda em definição — este README será atualizado ao longo da semana.
+### Tecnologias
+
+| Parte | Tecnologia |
+|---|---|
+| Back-end | Java |
+| Front-end | Flutter |
+
+> Escopo ainda em definição — este README será atualizado ao longo da semana.
 
 ## 👥 Equipe
 
