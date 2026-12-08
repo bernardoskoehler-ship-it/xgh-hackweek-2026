@@ -47,10 +47,10 @@ Um **MVP de plataforma interna** que conecta **cultura, comunicação, gestão d
 | Integrante | Trilha | Papel no projeto |
 |---|---|---|
 | **Bernardo Schmidt Koehler** ⭐ | Java — SENAI | Líder da equipe, arquitetura e desenvolvimento full stack |
-| **Carlos Eduardo Land** | Java — SENAI | Desenvolvimento back-end |
-| **Fernando Robson Romero Rosado Viana da Costa** | Flutter — SENAC | Desenvolvimento front-end / mobile |
-| **Gabriel Deeke Schwarz** | C# — PROWAY | Requisitos, regras de negócio, documentação e pitch |
-| **Carimo Armando Jorge** | DevOps — SENAC | Infraestrutura, versionamento, containers, CI/CD e deploy |
+| **Carlos Eduardo Land** | Java — SENAI | Apoio ao front-end |
+| **Fernando Robson Romero Rosado Viana da Costa** | Flutter — SENAC | Front-end e padrão visual |
+| **Gabriel Deeke Schwarz** | C# — PROWAY | Back-end |
+| **Carimo Armando Jorge** | DevOps — SENAC | Integração do projeto (junta o front-end e o back-end) |
 
 ## 🌿 Fluxo de trabalho
 
