@@ -2,6 +2,8 @@
 
 Projeto da equipe **X.G.H Solutions (EQ12)** para a **Hack Week +Devs2Blu 2026 — 6ª Edição**, realizada de **07/12/2026 a 11/12/2026**.
 
+> 🌐 **Site de planejamento:** [bernardoskoehler-ship-it.github.io/xgh-hackweek-2026](https://bernardoskoehler-ship-it.github.io/xgh-hackweek-2026/) — visão da plataforma, equipe, análise do problema, cargos, padrão visual e cronograma.
+
 ## 🎯 Desafio
 
 **Desafio #12 — Plataforma corporativa de cultura, gestão de pessoas e capacitação interna**
