@@ -40,17 +40,24 @@ Um **MVP de plataforma interna** que conecta **cultura, comunicação, gestão d
 - 🎓 **Trilhas de capacitação** — criação de trilhas e acompanhamento da evolução de cada colaborador
 - 🚀 **Carreira** — posição de cada pessoa na organização e seu caminho de desenvolvimento profissional
 
-> Escopo e stack ainda em definição — este README será atualizado ao longo da semana.
+### Tecnologias
+
+| Parte | Tecnologia |
+|---|---|
+| Back-end | Java |
+| Front-end | Flutter |
+
+> Escopo ainda em definição — este README será atualizado ao longo da semana.
 
 ## 👥 Equipe
 
 | Integrante | Trilha | Papel no projeto |
 |---|---|---|
 | **Bernardo Schmidt Koehler** ⭐ | Java — SENAI | Líder da equipe, arquitetura e desenvolvimento full stack |
-| **Carlos Eduardo Land** | Java — SENAI | Desenvolvimento back-end |
-| **Fernando Robson Romero Rosado Viana da Costa** | Flutter — SENAC | Desenvolvimento front-end / mobile |
-| **Gabriel Deeke Schwarz** | C# — PROWAY | Requisitos, regras de negócio, documentação e pitch |
-| **Carimo Armando Jorge** | DevOps — SENAC | Infraestrutura, versionamento, containers, CI/CD e deploy |
+| **Carlos Eduardo Land** | Java — SENAI | Apoio ao front-end |
+| **Fernando Robson Romero Rosado Viana da Costa** | Flutter — SENAC | Front-end e padrão visual |
+| **Gabriel Deeke Schwarz** | C# — PROWAY | Back-end |
+| **Carimo Armando Jorge** | DevOps — SENAC | Integração e testes (conecta todo o projeto e faz os testes) |
 
 ## 🌿 Fluxo de trabalho
 
