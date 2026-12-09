@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus — Plano do Programa</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #1f2937; --quiet: #6b7280; --line: #e5e7eb;
+    --accent: #2563eb; --accent-soft: #eff6ff; --tint: #f3f4f6;
+    --side: 280px;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1115; --panel: #171a21; --ink: #e6e8ec; --quiet: #9aa1ad; --line: #2a2f3a;
+    --accent: #60a5fa; --accent-soft: #1b2a44; --tint: #20242d;
+    color-scheme: dark;
+  }
+  :root[data-theme="dark"] .ico { background: color-mix(in srgb, var(--c) 20%, transparent); color: color-mix(in srgb, var(--c) 65%, white); }
+  :root[data-theme="dark"] .indice .ico { color: color-mix(in srgb, var(--c) 65%, white); }
+  /* Botão de tema */
+  .tema { display: flex; align-items: center; gap: 8px; width: calc(100% - 16px); margin: 0 8px 20px; padding: 8px 10px;
+          font: inherit; font-size: 14px; color: var(--ink); background: var(--tint); border: 1px solid var(--line);
+          border-radius: 8px; cursor: pointer; }
+  .tema:hover { border-color: var(--quiet); }
+  .tema svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tema .sol { display: none; }
+  :root[data-theme="dark"] .tema .lua { display: none; }
+  :root[data-theme="dark"] .tema .sol { display: inline; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Navegação: lateral no computador, barra rolável no celular */
+  .layout { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: 100vh; }
+  nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 16px;
+        background: var(--panel); border-right: 1px solid var(--line); }
+  .brand { font-weight: 700; font-size: 17px; margin: 0 8px 4px; }
+  .brand-sub { color: var(--quiet); font-size: 13px; margin: 0 8px 20px; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  nav a { display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; border-radius: 8px;
+          color: var(--ink); text-decoration: none; font-size: 15px; line-height: 1.35; }
+  nav a:hover { background: var(--tint); }
+  nav a[aria-current="page"] { background: var(--tint); color: var(--ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--c, var(--accent)); }
+  .ico { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px;
+         background: var(--t); color: var(--c); }
+  .ico svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  nav a { align-items: center; }
+  h1 .ico { width: 40px; height: 40px; border-radius: 10px; vertical-align: -6px; margin-right: 10px; }
+  h1 .ico svg { width: 22px; height: 22px; }
+  .indice .ico { color: var(--c); width: 36px; height: 36px; border-radius: 10px; margin-bottom: 10px; }
+  .indice .ico svg { width: 20px; height: 20px; }
+
+  main { padding: 40px clamp(16px, 5vw, 56px) 80px; max-width: 1000px; width: 100%; }
+  .aba { display: none; }
+  .aba.ativa { display: block; }
+  h1 { font-size: clamp(26px, 4vw, 32px); line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 21px; margin: 36px 0 12px; }
+  .meta { color: var(--quiet); font-size: 14px; margin: 0 0 24px; }
+  .lead { font-size: 18px; max-width: 70ch; }
+  .vazio { color: var(--quiet); font-style: italic; padding: 20px; border: 1px dashed var(--line);
+           border-radius: 12px; background: var(--panel); }
+
+  .tabela { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  th { background: var(--tint); font-size: 14px; color: var(--quiet); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+
+  .indice { list-style: none; padding: 0; display: grid; gap: 10px;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .indice a { display: block; height: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px;
+              background: var(--panel); text-decoration: none; color: var(--ink); }
+  .indice a:hover { border-color: var(--accent); }
+  .indice b { display: block; margin-bottom: 2px; }
+  .indice a { display: flex; flex-direction: column; }
+  .indice span { color: var(--quiet); font-size: 14px; }
+
+  figure { margin: 16px 0 24px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  figure svg { display: block; width: 100%; height: auto; }
+
+  /* Celular e tablet: a navegação vira uma barra no topo */
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { position: sticky; top: 0; z-index: 10; height: auto; padding: 10px 12px; border-right: 0;
+          border-bottom: 1px solid var(--line); }
+    .brand, .brand-sub { display: none; }
+    nav { display: flex; align-items: center; gap: 8px; }
+    nav ul { flex: 1; min-width: 0; }
+    .tema { order: 2; flex: none; width: auto; margin: 0; padding: 7px; border-radius: 999px; }
+    .tema .txt { display: none; }
+    nav ul { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    nav ul::-webkit-scrollbar { display: none; }
+    nav a { white-space: nowrap; padding: 5px 12px 5px 5px; font-size: 14px; border: 1px solid var(--line); border-radius: 999px; }
+    nav a[aria-current="page"] { box-shadow: none; border-color: var(--c); }
+    nav .ico { width: 24px; height: 24px; border-radius: 999px; }
+    nav .ico svg { width: 14px; height: 14px; }
+    main { padding-top: 24px; }
+    th, td { padding: 10px; font-size: 14px; }
+  }
+  /* Celular pequeno: tabelas viram fichas, uma por linha */
+  @media (max-width: 560px) {
+    .fichas table, .fichas thead, .fichas tbody, .fichas tr, .fichas td { display: block; }
+    .fichas thead { display: none; }
+    .fichas tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .fichas tr:last-child { border-bottom: 0; }
+    .fichas td { border: 0; padding: 3px 0; }
+    .fichas td::before { content: attr(data-r) ": "; color: var(--quiet); font-size: 13px; }
+    .fichas td:first-child { font-weight: 600; font-size: 15px; }
+    .fichas td:first-child::before { content: none; }
+  }
+  /* Etiquetas de prioridade e marcos do cronograma */
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap;
+         border: 1px solid var(--line); background: var(--tint); }
+  .tag.p1 { border-color: #16a34a; color: #16a34a; }
+  .tag.p2 { border-color: #d97706; color: #d97706; }
+  .tag.p3 { border-color: var(--quiet); color: var(--quiet); }
+  .nota { padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+
+  @media print {
+    /* Impressão sempre com as cores claras, mesmo se a tela estiver no modo escuro */
+    :root, :root[data-theme="dark"] {
+      --bg: #ffffff; --panel: #ffffff; --ink: #1f2937; --quiet: #6b7280; --line: #e5e7eb;
+      --accent: #2563eb; --accent-soft: #eff6ff; --tint: #f3f4f6;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] .ico, :root[data-theme="dark"] .indice .ico { background: var(--t); color: var(--c); }
+    nav { display: none; } .layout { display: block; } .aba { display: block !important; break-before: page; }
+  }
+
+  pre { overflow-x: auto; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-size: 13px; line-height: 1.5; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+  td code { white-space: nowrap; }
+  .passos { padding-left: 22px; } .passos li { margin-bottom: 6px; }
+  .voltar { color: var(--quiet); }
+  h1 small { font-size: 14px; }
+  .tarefas td { font-size: 14px; }
+  /* Ficha de cada tela */
+  .ficha { display: grid; grid-template-columns: 130px 1fr; gap: 6px 16px; margin: 0 0 12px; font-size: 15px; }
+  .ficha dt { color: var(--quiet); font-weight: 600; } .ficha dd { margin: 0; }
+  @media (max-width: 560px) { .ficha { grid-template-columns: 1fr; } .ficha dd { margin-bottom: 8px; } }
+  /* Esboços das telas: sempre nas cores do padrão visual do Nexus */
+  .wf { display: grid; grid-template-columns: 150px 1fr; margin: 12px 0 16px; border: 1px solid var(--line); border-radius: 12px;
+        overflow: hidden; background: #f8fafc; color: #0f172a; font-size: 12px; line-height: 1.4; }
+  .wf.sem-menu { grid-template-columns: 1fr; }
+  .wf-side { display: flex; flex-direction: column; gap: 2px; padding: 14px 10px; background: #fff; border-right: 1px solid #e2e8f0; }
+  .wf-side b { color: #4f46e5; font-size: 15px; margin: 0 8px 10px; }
+  .wf-side span { padding: 5px 8px; border-radius: 6px; color: #475569; }
+  .wf-side span.on { background: #eef2ff; color: #4f46e5; font-weight: 600; }
+  .wf-side span.sep { color: #94a3b8; font-size: 10px; font-weight: 700; letter-spacing: .06em; margin-top: 6px; }
+  .wf-main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-content: start; padding: 14px; min-width: 0; }
+  .wf-top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; }
+  .wf-top small { color: #64748b; font-size: 12px; font-weight: 500; margin-left: 6px; }
+  .wf-c { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 10px 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; }
+  .wf-c h5 { margin: 0 0 2px; font-size: 12.5px; }
+  .wf-c p { margin: 0; color: #64748b; font-size: 11.5px; }
+  .wf small { color: #64748b; font-size: 11px; }
+  .w2 { grid-column: span 2; } .w3 { grid-column: 1 / -1; }
+  .bar { display: block; height: 6px; background: #e2e8f0; border-radius: 3px; } .bar i { display: block; height: 100%; background: #0d9488; border-radius: 3px; }
+  .bar.curta { width: 90px; flex: none; }
+  .btn { align-self: flex-start; padding: 5px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 600; border: 1px solid #4f46e5; }
+  .btn.cheio { background: #4f46e5; color: #fff; } .btn.out { background: #fff; color: #4f46e5; }
+  .inp { padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #94a3b8; font-size: 11.5px; }
+  .inp.curto { width: 180px; font-size: 12px; font-weight: 400; }
+  .lbl { font-size: 11px; font-weight: 600; color: #334155; margin-top: 2px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; }
+  .row.cab { color: #64748b; font-weight: 600; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+  .row > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row.tab { display: grid; grid-template-columns: 1.3fr 1fr 1fr 64px; } .row.tab > span:last-child { justify-self: end; }
+  .row.prog { display: grid; grid-template-columns: 1fr 90px 92px; } .row.prog > span:last-child { justify-self: end; }
+  .st { flex: none; padding: 0 7px; border-radius: 999px; border: 1px solid #cbd5e1; color: #475569; font-size: 10.5px; white-space: nowrap; }
+  .st.ok { border-color: #16a34a; color: #16a34a; } .st.and { border-color: #2563eb; color: #2563eb; }
+  .st.prox { border-color: #d97706; color: #d97706; } .st.atr { border-color: #dc2626; color: #dc2626; }
+  .av { display: inline-block; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #c7d2fe; }
+  .av.p { width: 16px; height: 16px; vertical-align: -4px; margin-right: 6px; } .av.g { width: 52px; height: 52px; }
+  .humor .emojis { display: flex; gap: 8px; } .humor .emojis span { padding: 4px 12px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 16px; }
+  .wf-centro { display: grid; place-items: center; padding: 36px 16px; min-height: 300px; background: linear-gradient(135deg, #eef2ff, #f8fafc); }
+  .wf-login { width: min(100%, 300px); padding: 22px; gap: 6px; }
+  .wf-logo { color: #4f46e5; font-size: 22px; }
+  .erro { color: #dc2626 !important; }
+  .perfil { flex-direction: row; align-items: center; gap: 14px; }
+  .org .arvore { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 8px 0; }
+  .org .nivel { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-top: 14px; border-top: 1px solid #cbd5e1; }
+  .org .no { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 110px; padding: 8px 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; }
+  .org .no .av.p { margin: 0 0 2px; width: 24px; height: 24px; }
+  .modulos .feito { color: #16a34a; } .modulos .atual { color: #4f46e5; font-weight: 600; }
+  .conteudo .video { display: grid; place-items: center; height: 110px; background: #0f172a; color: #e2e8f0; border-radius: 6px; font-size: 12px; }
+  .grande { font-size: 24px !important; color: #0f172a !important; font-weight: 600; }
+  @media (max-width: 700px) {
+    .wf { grid-template-columns: 1fr; } .wf-side { display: none; }
+    .wf-main { grid-template-columns: 1fr; } .w2, .w3 { grid-column: auto; }
+    .row { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></symbol><symbol id="i-equipe" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol><symbol id="i-cargos" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></symbol><symbol id="i-analise" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/><path d="M11 8v3l2 2"/></symbol><symbol id="i-visual" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 21 9.8C21 6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol><symbol id="i-cronograma" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3M8 17h6"/></symbol><symbol id="i-fluxo" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="16" width="7" height="5" rx="1.5"/><path d="M6.5 8v4.5a2 2 0 0 0 2 2h7.5"/><path d="m13.5 12 2.5 2.5-2.5 2.5"/></symbol><symbol id="i-api" viewBox="0 0 24 24"><path d="M8 7 3 12l5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></symbol><symbol id="i-codigo" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-voltar" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></symbol></svg>
+<div class="layout">
+  <nav aria-label="Abas do plano">
+    <p class="brand">Nexus · Plano do Programa</p>
+    <p class="brand-sub">X.G.H Solutions · Desafio #12</p>
+    <button type="button" class="tema" id="tema" aria-label="Trocar entre modo claro e escuro">
+      <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span class="txt"></span>
+    </button>
+    <ul>
+      <li><a href="#visao" style="--c:#4f46e5"><span class="ico" style="--c:#4f46e5;--t:#eef2ff" aria-hidden="true"><svg><use href="#i-inicio"/></svg></span><span>Visão geral</span></a></li>
+      <li><a href="#telas" style="--c:#db2777"><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span><span>Telas</span></a></li>
+      <li><a href="#api" style="--c:#d97706"><span class="ico" style="--c:#d97706;--t:#fffbeb" aria-hidden="true"><svg><use href="#i-api"/></svg></span><span>API e dados</span></a></li>
+      <li><a href="#codigo" style="--c:#0d9488"><span class="ico" style="--c:#0d9488;--t:#f0fdfa" aria-hidden="true"><svg><use href="#i-codigo"/></svg></span><span>Organização do código</span></a></li>
+      <li><a href="#tarefas" style="--c:#16a34a"><span class="ico" style="--c:#16a34a;--t:#f0fdf4" aria-hidden="true"><svg><use href="#i-cronograma"/></svg></span><span>Tarefas por pessoa</span></a></li>
+      <li><a href="#regras" style="--c:#7c3aed"><span class="ico" style="--c:#7c3aed;--t:#f5f3ff" aria-hidden="true"><svg><use href="#i-cargos"/></svg></span><span>Como trabalhamos</span></a></li>
+      <li><a href="index.html" class="voltar" style="--c:#6b7280"><span class="ico" style="--c:#6b7280;--t:#f3f4f6" aria-hidden="true"><svg><use href="#i-voltar"/></svg></span><span>Site de planejamento</span></a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Visão geral -->
+    <section class="aba" id="aba-visao">
+      <h1><span class="ico" style="--c:#4f46e5;--t:#eef2ff" aria-hidden="true"><svg><use href="#i-inicio"/></svg></span>Plano do programa Nexus</h1>
+      <p class="meta">Atualizado em 08/12/2026 · Bernardo Schmidt Koehler · vale para toda a equipe</p>
+      <p class="lead">Este é o guia de construção do Nexus: o que vamos construir, quais telas existem, quais rotas da API cada tela usa, como o código fica organizado e o que cada pessoa faz em cada bloco do cronograma. Na dúvida, o que está aqui vale. Se algo precisar mudar, a mudança vem para cá num PR.</p>
+
+      <h2>Abas deste plano</h2>
+      <ul class="indice">
+        <li><a href="#telas"><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span><b>Telas</b><span>As 16 telas, o menu de cada perfil e os esboços das principais.</span></a></li>
+        <li><a href="#api"><span class="ico" style="--c:#d97706;--t:#fffbeb" aria-hidden="true"><svg><use href="#i-api"/></svg></span><b>API e dados</b><span>Padrões da API, todas as rotas e as tabelas do banco.</span></a></li>
+        <li><a href="#codigo"><span class="ico" style="--c:#0d9488;--t:#f0fdfa" aria-hidden="true"><svg><use href="#i-codigo"/></svg></span><b>Organização do código</b><span>Pastas do repositório, do back-end e do Flutter, e como rodar.</span></a></li>
+        <li><a href="#tarefas"><span class="ico" style="--c:#16a34a;--t:#f0fdf4" aria-hidden="true"><svg><use href="#i-cronograma"/></svg></span><b>Tarefas por pessoa</b><span>O que cada integrante entrega em cada bloco, até a apresentação.</span></a></li>
+        <li><a href="#regras"><span class="ico" style="--c:#7c3aed;--t:#f5f3ff" aria-hidden="true"><svg><use href="#i-cargos"/></svg></span><b>Como trabalhamos</b><span>Branches, PRs, commits e quando algo está pronto.</span></a></li>
+      </ul>
+
+      <h2>Arquitetura</h2>
+      <figure>
+        <svg viewBox="0 0 760 250" role="img" aria-label="Arquitetura: app Flutter web chama a API Java, que usa o PostgreSQL; tudo sobe com Docker Compose" font-size="13" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+          <defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--quiet)"/></marker></defs>
+          <rect x="16" y="16" width="728" height="218" rx="10" fill="none" stroke="var(--quiet)" stroke-dasharray="5 5" stroke-width="1.25"/>
+          <text x="32" y="40" font-weight="600" fill="var(--ink)">docker compose up · ambiente local e de demonstração (Carimo)</text>
+          <g fill="var(--panel)" stroke="var(--accent)" stroke-width="1.75">
+            <rect x="40" y="70" width="200" height="130" rx="8"/><rect x="290" y="70" width="200" height="130" rx="8"/><rect x="540" y="70" width="180" height="130" rx="8"/>
+          </g>
+          <g fill="var(--ink)" font-weight="600"><text x="56" y="96">App web</text><text x="306" y="96">API</text><text x="556" y="96">Banco de dados</text></g>
+          <g fill="var(--quiet)" font-size="12">
+            <text x="56" y="118">Flutter 3 (web)</text><text x="56" y="136">go_router · http · provider</text><text x="56" y="154">porta 8081</text><text x="56" y="182">Fernando e Carlos</text>
+            <text x="306" y="118">Java 21 · Spring Boot 3</text><text x="306" y="136">Security + JWT · JPA · Flyway</text><text x="306" y="154">porta 8080 · Swagger</text><text x="306" y="182">Gabriel</text>
+            <text x="556" y="118">PostgreSQL 16</text><text x="556" y="136">migrações + dados</text><text x="556" y="154">de exemplo (Flyway)</text><text x="556" y="182">porta 5432</text>
+          </g>
+          <g fill="none" stroke="var(--quiet)" stroke-width="1.25">
+            <path d="M240 128H288" marker-end="url(#seta)"/><path d="M490 128H538" marker-end="url(#seta)"/>
+          </g>
+          <g fill="var(--quiet)" font-size="11" text-anchor="middle"><text x="264" y="120">JSON</text><text x="264" y="146">JWT</text><text x="514" y="120">SQL</text></g>
+        </svg>
+      </figure>
+
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Parte</th><th>Tecnologias</th><th>Por quê</th></tr></thead>
+          <tbody>
+            <tr><td>Back-end</td><td data-r="Tecnologias">Java 21, Spring Boot 3 (Web, Security, Data JPA, Validation), JWT, Flyway, springdoc-openapi, JUnit 5</td><td data-r="Por quê">Padrão de mercado em Java, com login, banco e documentação da API prontos para usar</td></tr>
+            <tr><td>Front-end</td><td data-r="Tecnologias">Flutter 3 para web, go_router (rotas), http (chamadas), provider (estado), google_fonts (Inter)</td><td data-r="Por quê">Pacotes simples e conhecidos; nada de arquitetura pesada para três dias</td></tr>
+            <tr><td>Banco</td><td data-r="Tecnologias">PostgreSQL 16</td><td data-r="Por quê">Roda em container e o Flyway cria as tabelas e os dados de exemplo sozinho</td></tr>
+            <tr><td>Infra</td><td data-r="Tecnologias">Docker Compose e GitHub Actions</td><td data-r="Por quê">Um comando sobe tudo; cada PR roda build e testes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Roteiro da demonstração</h2>
+      <p>Tudo o que construímos serve a esta história de cinco minutos. Se uma funcionalidade não aparece nela, ela espera.</p>
+      <ol class="passos">
+        <li><b>Carla (RH)</b> entra e cadastra a Júlia, nova no time de Produto, com cargo, time e gestor. A trilha de onboarding é atribuída sozinha.</li>
+        <li><b>Ana (colaboradora)</b> entra, registra o humor do dia e vê na página inicial o onboarding, a trilha atual, as notícias e as pendências.</li>
+        <li>Ana abre o <b>organograma</b>, chega ao perfil do Bruno, seu gestor, e vê as responsabilidades dele.</li>
+        <li>Ana faz o último módulo de um curso, passa no <b>quiz</b> e o curso fica concluído.</li>
+        <li><b>Bruno (gestor)</b> entra, vê em <b>Meu time</b> o progresso da Ana, a trilha atrasada de outra pessoa e o humor médio do time.</li>
+        <li><b>Carla (RH)</b> publica uma notícia, vê o status de conclusão de todos e responde uma sugestão anônima.</li>
+      </ol>
+
+      <h2>Usuários de exemplo</h2>
+      <p>Carregados no banco pelo Flyway. Todos usam a senha <code>Senha@123</code>, que só existe no ambiente de demonstração.</p>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Pessoa</th><th>E-mail</th><th>Perfil</th><th>Cargo e time</th><th>Papel na demo</th></tr></thead>
+          <tbody>
+            <tr><td>Ana Souza</td><td data-r="E-mail">ana.souza@empresa.com</td><td data-r="Perfil">COLABORADOR</td><td data-r="Cargo">Dev Júnior · Produto</td><td data-r="Demo">Colaboradora em onboarding</td></tr>
+            <tr><td>Bruno Lima</td><td data-r="E-mail">bruno.lima@empresa.com</td><td data-r="Perfil">GESTOR</td><td data-r="Cargo">Tech Lead · Produto</td><td data-r="Demo">Gestor da Ana, do Diego e da Júlia</td></tr>
+            <tr><td>Carla Mendes</td><td data-r="E-mail">carla.mendes@empresa.com</td><td data-r="Perfil">RH</td><td data-r="Cargo">Analista de RH · Pessoas</td><td data-r="Demo">Administra a plataforma</td></tr>
+            <tr><td>Diego Rocha</td><td data-r="E-mail">diego.rocha@empresa.com</td><td data-r="Perfil">COLABORADOR</td><td data-r="Cargo">Dev Pleno · Produto</td><td data-r="Demo">Padrinho da Ana, com uma trilha atrasada</td></tr>
+            <tr><td>Júlia Alves</td><td data-r="E-mail">julia.alves@empresa.com</td><td data-r="Perfil">COLABORADOR</td><td data-r="Cargo">Designer · Produto</td><td data-r="Demo">Cadastrada ao vivo pela Carla</td></tr>
+            <tr><td>Rafael Costa</td><td data-r="E-mail">rafael.costa@empresa.com</td><td data-r="Perfil">COLABORADOR</td><td data-r="Cargo">QA · Produto</td><td data-r="Demo">Completa 1 ano de casa nesta semana</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>O Bernardo completa o banco com mais algumas pessoas de outros times (Jurídico, Comercial) para o organograma não ficar vazio.</p>
+    </section>
+
+    <!-- Telas -->
+    <section class="aba" id="aba-telas">
+      <h1><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span>Telas</h1>
+      <p class="lead">São 16 telas. Todas usam o mesmo esqueleto: menu lateral à esquerda, barra superior com o nome da página e o avatar, e o conteúdo em cartões. Os esboços abaixo mostram o conteúdo e a posição; as cores e as medidas seguem a aba <a href="index.html#visual">Padrão visual</a> do site.</p>
+
+      <h2>Menu de cada perfil</h2>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Perfil</th><th>Itens do menu lateral</th></tr></thead>
+          <tbody>
+            <tr><td>Colaborador</td><td data-r="Menu">Início · Organograma · Trilhas · Cultura · Notícias · Sugestões</td></tr>
+            <tr><td>Gestor</td><td data-r="Menu">Os do colaborador + <b>Meu time</b></td></tr>
+            <tr><td>RH</td><td data-r="Menu">Os do colaborador + <b>Pessoas · Estrutura · Cursos e trilhas · Conclusão</b> (as sugestões recebidas ficam numa aba da tela Sugestões)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>O menu esconde o que o perfil não pode ver, mas a API também bloqueia (403). Uma tela escondida não é uma tela protegida.</p>
+
+      <h2>Lista das telas</h2>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Tela</th><th>Quem usa</th><th>Prioridade</th><th>Quem faz</th><th>Rotas da API</th></tr></thead>
+          <tbody>
+            <tr><td>T01 · Login</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>POST /auth/login</code></td></tr>
+            <tr><td>T02 · Página inicial</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>GET /home</code> · <code>POST /moods</code></td></tr>
+            <tr><td>T03 · Organograma</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET /org-chart</code></td></tr>
+            <tr><td>T04 · Perfil da pessoa</td><td data-r="Quem usa">Todos (gestor edita responsabilidades)</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET /people/{id}</code> · <code>PUT /people/{id}/responsibilities</code></td></tr>
+            <tr><td>T05 · Catálogo de trilhas</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>GET /paths</code> · <code>POST /paths/{id}/enroll</code></td></tr>
+            <tr><td>T06 · Trilha e curso</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>GET /paths/{id}</code> · <code>GET /courses/{id}</code> · <code>POST /modules/{id}/complete</code></td></tr>
+            <tr><td>T07 · Quiz do curso</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>GET /courses/{id}/quiz</code> · <code>POST /courses/{id}/quiz/attempts</code></td></tr>
+            <tr><td>T08 · Meu time</td><td data-r="Quem usa">Gestor</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET /team/progress</code> · <code>GET /team/mood</code></td></tr>
+            <tr><td>T09 · Pessoas</td><td data-r="Quem usa">RH</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET/POST /people</code> · <code>PUT /people/{id}</code> · <code>PATCH /people/{id}/status</code></td></tr>
+            <tr><td>T10 · Estrutura</td><td data-r="Quem usa">RH</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>/units</code> · <code>/positions</code> · <code>/teams</code> (GET e POST)</td></tr>
+            <tr><td>T11 · Cursos e trilhas</td><td data-r="Quem usa">RH</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>POST /courses</code> · <code>POST /paths</code> · <code>POST /assignments</code></td></tr>
+            <tr><td>T12 · Conclusão</td><td data-r="Quem usa">RH</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET /reports/completion</code></td></tr>
+            <tr><td>T13 · Cultura</td><td data-r="Quem usa">Todos (RH edita)</td><td data-r="Prioridade"><span class="tag p2">P2</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET /culture</code> · <code>POST /culture</code></td></tr>
+            <tr><td>T14 · Notícias</td><td data-r="Quem usa">Todos (RH publica)</td><td data-r="Prioridade"><span class="tag p2">P2</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>GET /news</code> · <code>POST /news</code></td></tr>
+            <tr><td>T15 · Sugestões</td><td data-r="Quem usa">Todos (RH responde)</td><td data-r="Prioridade"><span class="tag p2">P2</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>POST /suggestions</code> · <code>GET /suggestions/protocol/{code}</code> · <code>GET /suggestions</code> · <code>POST /suggestions/{id}/reply</code></td></tr>
+            <tr><td>T16 · Carreira</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p3">P3</span></td><td data-r="Quem faz">Quem terminar antes</td><td data-r="API"><code>GET /people/me/career</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Antes das telas, o Fernando monta a base do app: tema, esqueleto com o menu, rotas, cliente HTTP com o token e os componentes comuns (cartão, etiqueta de status, barra de progresso, lista vazia). O Carlos começa pelas telas mais simples de lista e formulário, usando esses componentes.</p>
+
+      <h2>T01 · Login</h2>
+      <div class="wf sem-menu">
+        <div class="wf-centro">
+          <div class="wf-c wf-login">
+            <b class="wf-logo">Nexus</b>
+            <p>Entre com o seu e-mail corporativo</p>
+            <span class="lbl">E-mail</span><div class="inp">ana.souza@empresa.com</div>
+            <span class="lbl">Senha</span><div class="inp">••••••••</div>
+            <p class="erro">E-mail ou senha incorretos.</p>
+            <div class="btn cheio">Entrar</div>
+          </div>
+        </div>
+      </div>
+      <dl class="ficha">
+        <dt>Mostra</dt><dd>Nome do Nexus, campos de e-mail e senha e o botão Entrar. Não tem "criar conta": quem cadastra é o RH.</dd>
+        <dt>Ações</dt><dd>Entrar. Com sucesso, guarda o <code>accessToken</code> e vai para a página inicial.</dd>
+        <dt>Erros</dt><dd>401: mensagem acima do botão. 422: mensagem embaixo de cada campo, usando <code>fields</code>.</dd>
+        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/login-home.md">docs/api/login-home.md</a></dd>
+      </dl>
+
+      <h2>T02 · Página inicial</h2>
+      <div class="wf">
+        <div class="wf-side"><b>Nexus</b><span class="on">Início</span><span>Organograma</span><span>Trilhas</span><span>Cultura</span><span>Notícias</span><span>Sugestões</span></div>
+        <div class="wf-main">
+          <div class="wf-top"><span>Olá, Ana <small>Dev Júnior · Produto</small></span><span class="av"></span></div>
+          <div class="wf-c w3 humor"><h5>Como você está hoje?</h5><div class="emojis"><span>😞</span><span>🙁</span><span>😐</span><span>🙂</span><span>😄</span></div></div>
+          <div class="wf-c"><h5>Primeiros passos</h5><div class="bar"><i style="width:60%"></i></div><p>60% · próximo: Ler o código de conduta</p></div>
+          <div class="wf-c"><h5>Trilha atual: Comunicação</h5><div class="bar"><i style="width:40%"></i></div><p>40% · próxima aula: Escuta ativa</p></div>
+          <div class="wf-c"><h5>Pendências</h5><div class="row"><span>Pesquisa de clima</span><span class="st prox">Até sexta</span></div><div class="row"><span>Política de home office</span><span class="st">Ler</span></div><div class="row"><span>Módulo 3 da trilha</span><span class="st">30 min</span></div></div>
+          <div class="wf-c"><h5>Últimas notícias</h5><div class="row"><span>Novo programa de mentoria</span><small>Hoje</small></div><div class="row"><span>Política de home office</span><small>Ontem</small></div><div class="row"><span>Boas-vindas aos novos</span><small>Seg</small></div></div>
+          <div class="wf-c"><h5>Agenda da semana</h5><div class="row"><span>Integração de novos</span><small>Seg 9h</small></div><div class="row"><span>1:1 com gestor</span><small>Qua 14h</small></div><div class="row"><span>Workshop de feedback</span><small>Sex 10h</small></div></div>
+          <div class="wf-c"><h5>Seus contatos</h5><div class="row"><span><span class="av p"></span>Carla</span><small>RH</small></div><div class="row"><span><span class="av p"></span>Bruno</span><small>Meu gestor</small></div><div class="row"><span><span class="av p"></span>Diego</span><small>Meu padrinho</small></div></div>
+          <div class="wf-c w3"><h5>Destaques</h5><div class="row"><span><span class="av p"></span>Diego · Aniversário</span><span><span class="av p"></span>Júlia · Nova no time</span><span><span class="av p"></span>Rafael · 1 ano de casa</span></div></div>
+        </div>
+      </div>
+      <dl class="ficha">
+        <dt>Mostra</dt><dd>Os blocos que vêm do <code>GET /home</code>, nesta ordem: saudação, humor, onboarding, trilha atual, pendências, notícias, agenda, contatos e destaques. Bloco sem dados mostra o texto de lista vazia.</dd>
+        <dt>Ações</dt><dd>Registrar o humor (um clique, <code>POST /moods</code>; depois do registro os botões viram "Obrigado, até amanhã"). Clicar em um item leva à tela dele.</dd>
+        <dt>Por perfil</dt><dd>Gestor vê também um cartão "Meu time" com trilhas atrasadas. RH vê também "Conclusão geral" e "Sugestões sem resposta".</dd>
+        <dt>Regra</dt><dd>Um registro de humor por dia (RN30). Se já registrou, a API responde 409 e a tela mostra o agradecimento.</dd>
+      </dl>
+
+      <h2>T03 · Organograma</h2>
+      <div class="wf">
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span class="on">Organograma</span><span>Trilhas</span><span>Cultura</span><span>Notícias</span><span>Sugestões</span></div>
+        <div class="wf-main org">
+          <div class="wf-top"><span>Organograma</span><div class="inp curto">Buscar pessoa…</div></div>
+          <div class="arvore">
+            <div class="no"><span class="av p"></span><b>Marcos Prado</b><small>Diretor</small></div>
+            <div class="nivel">
+              <div class="no"><span class="av p"></span><b>Bruno Lima</b><small>Tech Lead · Produto</small></div>
+              <div class="no"><span class="av p"></span><b>Carla Mendes</b><small>RH · Pessoas</small></div>
+              <div class="no"><span class="av p"></span><b>Paula Reis</b><small>Jurídico</small></div>
+            </div>
+            <div class="nivel">
+              <div class="no"><span class="av p"></span><b>Ana Souza</b><small>Dev Júnior</small></div>
+              <div class="no"><span class="av p"></span><b>Diego Rocha</b><small>Dev Pleno</small></div>
+              <div class="no"><span class="av p"></span><b>Júlia Alves</b><small>Designer</small></div>
+              <div class="no"><span class="av p"></span><b>Rafael Costa</b><small>QA</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <dl class="ficha">
+        <dt>Mostra</dt><dd>A árvore montada pelo gestor direto de cada pessoa, a partir do topo. Cada nó tem foto (ou iniciais), nome e cargo. No MVP, a árvore abre toda de uma vez.</dd>
+        <dt>Ações</dt><dd>Clicar numa pessoa abre o perfil (T04). Buscar por nome destaca a pessoa na árvore.</dd>
+        <dt>Simplificação</dt><dd>Se a árvore em Flutter atrasar, a versão de reserva é uma lista por níveis (como no esboço), que já atende a demonstração.</dd>
+      </dl>
+
+      <h2>T04 · Perfil da pessoa</h2>
+      <div class="wf">
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span class="on">Organograma</span><span>Trilhas</span><span>Cultura</span><span>Notícias</span><span>Sugestões</span></div>
+        <div class="wf-main">
+          <div class="wf-top"><span>Perfil</span></div>
+          <div class="wf-c w3 perfil"><span class="av g"></span><div><h5>Bruno Lima</h5><p>Tech Lead · Produto · Unidade Blumenau</p><p>bruno.lima@empresa.com · gestor: Marcos Prado</p></div></div>
+          <div class="wf-c w2"><h5>Responsabilidades</h5><p>• Arquitetura do produto</p><p>• Revisão de código do time</p><p>• Contratação de devs</p><div class="btn out">Editar (só o gestor)</div></div>
+          <div class="wf-c"><h5>Equipe direta</h5><p>Ana Souza · Diego Rocha · Júlia Alves · Rafael Costa</p></div>
+          <div class="wf-c w2"><h5>Trilhas concluídas</h5><div class="row"><span>Onboarding Premiersoft</span><span class="st ok">Concluído</span></div><div class="row"><span>Liderança 1</span><span class="st ok">Concluído</span></div></div>
+          <div class="wf-c"><h5>Formação</h5><p>Só aparece se a pessoa escolheu mostrar.</p></div>
+        </div>
+      </div>
+      <dl class="ficha">
+        <dt>Mostra</dt><dd>Dados corporativos (visíveis a todos), responsabilidades, equipe direta, selos de trilhas concluídas e, se a pessoa permitir, formação.</dd>
+        <dt>Ações</dt><dd>O gestor direto edita as responsabilidades (RN08). Para os outros, o botão não aparece e a API responde 403.</dd>
+        <dt>Regra</dt><dd>Colegas não veem o progresso nem as notas de ninguém (RN17 a RN20), só os selos de concluído.</dd>
+      </dl>
+
+      <h2>T05 a T07 · Trilhas, curso e quiz</h2>
+      <div class="wf">
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span class="on">Trilhas</span><span>Cultura</span><span>Notícias</span><span>Sugestões</span></div>
+        <div class="wf-main curso">
+          <div class="wf-top"><span>Comunicação › Escuta ativa</span><span class="st and">Em andamento</span></div>
+          <div class="wf-c modulos"><h5>Módulos</h5><p class="feito">✓ 1. Por que ouvir</p><p class="feito">✓ 2. Perguntas abertas</p><p class="atual">● 3. Escuta ativa</p><p>○ Quiz final (nota mínima 70)</p></div>
+          <div class="wf-c w2 conteudo"><h5>3. Escuta ativa</h5><div class="video">▶ vídeo incorporado, texto ou link</div><p>Texto do módulo…</p><div class="btn cheio">Marcar como visto e continuar</div></div>
+        </div>
+      </div>
+      <dl class="ficha">
+        <dt>T05 Catálogo</dt><dd>Duas seções: "Minhas trilhas" (obrigatórias primeiro, com prazo e etiqueta de status) e "Trilhas abertas" (botão Inscrever-se). Cada cartão tem título, número de cursos e barra de progresso.</dd>
+        <dt>T06 Trilha e curso</dt><dd>A trilha lista seus cursos em ordem. Dentro do curso, como no esboço: lista de módulos à esquerda e o conteúdo à direita. O módulo é marcado como visto no botão.</dd>
+        <dt>T07 Quiz</dt><dd>Perguntas de múltipla escolha numa página, botão Enviar e o resultado: nota, aprovado ou não, e "tentar de novo" se reprovou.</dd>
+        <dt>Regra</dt><dd>Curso concluído = todos os módulos vistos + nota mínima (RN33). A API calcula; a tela só mostra.</dd>
+      </dl>
+
+      <h2>T08 · Meu time (gestor)</h2>
+      <div class="wf">
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span>Cultura</span><span>Notícias</span><span>Sugestões</span><span class="on">Meu time</span></div>
+        <div class="wf-main">
+          <div class="wf-top"><span>Meu time · Produto</span></div>
+          <div class="wf-c"><h5>Humor médio (7 dias)</h5><p class="grande">🙂 3,9</p><p>com 4 respostas</p></div>
+          <div class="wf-c w2"><h5>Atenção</h5><div class="row"><span>Diego Rocha · Segurança da informação</span><span class="st atr">Atrasado 2 dias</span></div></div>
+          <div class="wf-c w3"><h5>Progresso das trilhas</h5>
+            <div class="row prog"><span>Ana Souza · Onboarding</span><span class="bar curta"><i style="width:60%"></i></span><span class="st and">Em andamento</span></div>
+            <div class="row prog"><span>Diego Rocha · Segurança da informação</span><span class="bar curta"><i style="width:30%"></i></span><span class="st atr">Atrasado</span></div>
+            <div class="row prog"><span>Rafael Costa · Comunicação</span><span class="bar curta"><i style="width:100%"></i></span><span class="st ok">Concluído</span></div>
+          </div>
+        </div>
+      </div>
+      <dl class="ficha">
+        <dt>Mostra</dt><dd>Humor médio do time, trilhas obrigatórias atrasadas em destaque e o progresso de cada subordinado direto, sem as notas dos quizzes.</dd>
+        <dt>Regra</dt><dd>Com menos de 3 respostas de humor no período, mostra "Poucas respostas para exibir" (RN28). O gestor só vê os subordinados diretos (RF39).</dd>
+      </dl>
+
+      <h2>T09 · Pessoas (RH)</h2>
+      <div class="wf">
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span class="sep">RH</span><span class="on">Pessoas</span><span>Estrutura</span><span>Cursos e trilhas</span><span>Conclusão</span></div>
+        <div class="wf-main">
+          <div class="wf-top"><span>Pessoas</span><div class="btn cheio">+ Nova pessoa</div></div>
+          <div class="wf-c w2"><div class="inp">Buscar por nome ou e-mail…</div>
+            <div class="row cab tab"><span>Nome</span><span>Cargo</span><span>Time</span><span>Status</span></div>
+            <div class="row tab"><span>Ana Souza</span><span>Dev Júnior</span><span>Produto</span><span class="st ok">Ativa</span></div>
+            <div class="row tab"><span>Diego Rocha</span><span>Dev Pleno</span><span>Produto</span><span class="st ok">Ativo</span></div>
+            <div class="row tab"><span>Lucas Neri</span><span>Vendedor</span><span>Comercial</span><span class="st">Inativo</span></div>
+          </div>
+          <div class="wf-c"><h5>Nova pessoa</h5><span class="lbl">Nome</span><div class="inp">Júlia Alves</div><span class="lbl">E-mail</span><div class="inp">julia.alves@empresa.com</div><span class="lbl">Cargo · Unidade · Time</span><div class="inp">Designer ▾</div><span class="lbl">Gestor direto</span><div class="inp">Bruno Lima ▾</div><div class="btn cheio">Salvar</div></div>
+        </div>
+      </div>
+      <dl class="ficha">
+        <dt>Mostra</dt><dd>Lista com busca e o formulário em painel lateral (o mesmo para criar e editar).</dd>
+        <dt>Ações</dt><dd>Criar, editar e inativar (nunca excluir, RN02). Ao salvar uma pessoa nova, a API atribui a trilha de onboarding com prazo (RF33).</dd>
+        <dt>Erros</dt><dd>409 se o e-mail já existe (RN01) ou se o gestor escolhido criaria um ciclo (RN04). 422 para campo inválido.</dd>
+      </dl>
+
+      <h2>T10 a T16 · Demais telas</h2>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Tela</th><th>O que tem</th></tr></thead>
+          <tbody>
+            <tr><td>T10 · Estrutura (RH)</td><td data-r="O que tem">Três abas: Unidades, Cargos e Times. Cada aba é uma lista com um campo "Adicionar". Usa os mesmos componentes da T09.</td></tr>
+            <tr><td>T11 · Cursos e trilhas (RH)</td><td data-r="O que tem">Criar curso (título, nota mínima, módulos em ordem e perguntas do quiz); montar trilha (escolher cursos em ordem, aberta ou não, onboarding ou não); atribuir trilha a uma pessoa ou time, com prazo.</td></tr>
+            <tr><td>T12 · Conclusão (RH)</td><td data-r="O que tem">Tabela pessoa × trilha com etiqueta de status (concluído, em andamento, atrasado) e filtro por time. Sem notas (RN20).</td></tr>
+            <tr><td>T13 · Cultura</td><td data-r="O que tem">Valores em cartões e políticas em lista, com botão para baixar o documento. O RH adiciona itens pelo mesmo formulário.</td></tr>
+            <tr><td>T14 · Notícias</td><td data-r="O que tem">Feed com título, data e texto. O RH tem o botão "Publicar", com título, texto e público (empresa toda ou um time).</td></tr>
+            <tr><td>T15 · Sugestões</td><td data-r="O que tem">Formulário com texto e a caixa "Enviar como anônimo". Se anônima, mostra o código de protocolo para acompanhar a resposta. O RH tem a aba "Recebidas" para responder.</td></tr>
+            <tr><td>T16 · Carreira</td><td data-r="O que tem">Cargo atual → próximo cargo → trilhas exigidas, com as concluídas marcadas. Só se sobrar tempo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- API e dados -->
+    <section class="aba" id="aba-api">
+      <h1><span class="ico" style="--c:#d97706;--t:#fffbeb" aria-hidden="true"><svg><use href="#i-api"/></svg></span>API e dados</h1>
+      <p class="lead">O contrato da API é o acordo entre o back-end e as telas. O Gabriel escreve o contrato de cada módulo em <code>docs/api/</code> antes de programar, no mesmo formato do <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/login-home.md">contrato de login e home</a>. Assim o Fernando e o Carlos já montam as telas com os exemplos de resposta.</p>
+
+      <h2>Padrões de todas as rotas</h2>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Item</th><th>Padrão</th></tr></thead>
+          <tbody>
+            <tr><td>Endereço</td><td data-r="Padrão"><code>http://localhost:8080/api/v1</code> (Spring Boot usa a 8080; o exemplo do contrato com a 3000 deve ser trocado)</td></tr>
+            <tr><td>Formato</td><td data-r="Padrão">JSON com nomes em camelCase, datas em ISO 8601 (<code>2026-12-09</code>, <code>2026-12-09T14:00:00-03:00</code>)</td></tr>
+            <tr><td>Login</td><td data-r="Padrão">JWT com 1 hora de validade, enviado como <code>Authorization: Bearer &lt;token&gt;</code>. Só <code>/auth/login</code> é aberta</td></tr>
+            <tr><td>Perfis</td><td data-r="Padrão"><code>COLABORADOR</code>, <code>GESTOR</code> e <code>RH</code>. A permissão é conferida no back-end (RNF11)</td></tr>
+            <tr><td>Erros</td><td data-r="Padrão">Sempre <code>{ "code", "message", "fields"? }</code>. 401 sem login, 403 sem permissão, 404 não encontrado, 409 conflito (e-mail repetido, ciclo na hierarquia, humor já registrado), 422 validação</td></tr>
+            <tr><td>Listas</td><td data-r="Padrão">Lista vazia volta como <code>[]</code>, nunca omitida. Sem paginação no MVP</td></tr>
+            <tr><td>Documentação</td><td data-r="Padrão">Swagger em <code>http://localhost:8080/swagger-ui.html</code> (RNF26)</td></tr>
+            <tr><td>CORS</td><td data-r="Padrão">Liberado para o endereço do app web (porta 8081 no local e o endereço de demonstração)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Rotas</h2>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Rota</th><th>Quem pode</th><th>Para quê</th><th>Prioridade</th></tr></thead>
+          <tbody>
+            <tr><td><code>POST /auth/login</code></td><td data-r="Quem pode">Aberta</td><td data-r="Para quê">Devolve o token e os dados do usuário</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>GET /auth/me</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Dados do usuário logado, ao reabrir o app</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>GET /home</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Todos os blocos da página inicial</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>GET /org-chart</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Árvore de pessoas pelo gestor direto</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>GET /people/{id}</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Perfil, filtrado conforme quem pede</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>PUT /people/{id}/responsibilities</code></td><td data-r="Quem pode">Gestor direto</td><td data-r="Para quê">Troca a lista de responsabilidades</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>GET /people</code> · <code>POST /people</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Lista com busca e cadastro (atribui o onboarding)</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>PUT /people/{id}</code> · <code>PATCH /people/{id}/status</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Edição e ativar ou inativar</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>GET/POST /units</code>, <code>/positions</code>, <code>/teams</code></td><td data-r="Quem pode">Todos leem, RH cria</td><td data-r="Para quê">Estrutura da empresa e opções dos formulários</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>GET /paths</code> · <code>GET /paths/{id}</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Minhas trilhas e trilhas abertas, e detalhe com cursos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>POST /paths/{id}/enroll</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Inscrição numa trilha aberta, sem prazo (RN42)</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>GET /courses/{id}</code> · <code>POST /modules/{id}/complete</code></td><td data-r="Quem pode">Quem tem a trilha</td><td data-r="Para quê">Conteúdo do curso e marcar módulo visto</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>GET /courses/{id}/quiz</code> · <code>POST /courses/{id}/quiz/attempts</code></td><td data-r="Quem pode">Quem tem a trilha</td><td data-r="Para quê">Perguntas (sem a resposta certa) e correção com nota</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>POST /courses</code> · <code>POST /paths</code> · <code>POST /assignments</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Criar curso, montar trilha e atribuir com prazo</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>GET /team/progress</code> · <code>GET /team/mood</code></td><td data-r="Quem pode">Gestor</td><td data-r="Para quê">Progresso dos diretos e humor médio (mínimo de 3)</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>GET /reports/completion</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Status por pessoa e trilha, sem notas</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>POST /moods</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Humor do dia, de 1 a 5 (409 se já registrou)</td><td data-r="Prioridade"><span class="tag p2">P2</span></td></tr>
+            <tr><td><code>GET /culture</code> · <code>POST /culture</code></td><td data-r="Quem pode">Todos leem, RH cria</td><td data-r="Para quê">Valores e políticas</td><td data-r="Prioridade"><span class="tag p2">P2</span></td></tr>
+            <tr><td><code>GET /news</code> · <code>POST /news</code></td><td data-r="Quem pode">Todos leem, RH publica</td><td data-r="Para quê">Feed filtrado pelo público</td><td data-r="Prioridade"><span class="tag p2">P2</span></td></tr>
+            <tr><td><code>POST /suggestions</code> · <code>GET /suggestions/protocol/{code}</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Enviar e acompanhar pelo protocolo</td><td data-r="Prioridade"><span class="tag p2">P2</span></td></tr>
+            <tr><td><code>GET /suggestions</code> · <code>POST /suggestions/{id}/reply</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Ver as recebidas e responder</td><td data-r="Prioridade"><span class="tag p2">P2</span></td></tr>
+            <tr><td><code>GET /people/me/career</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Cargo atual, próximo e trilhas exigidas</td><td data-r="Prioridade"><span class="tag p3">P3</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>De onde vem cada bloco da página inicial</h2>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Bloco do <code>GET /home</code></th><th>Origem no banco</th></tr></thead>
+          <tbody>
+            <tr><td><code>greeting</code></td><td data-r="Origem">Usuário logado, com cargo e primeiro time</td></tr>
+            <tr><td><code>onboarding</code></td><td data-r="Origem">A atribuição da trilha de onboarding e o próximo módulo não visto</td></tr>
+            <tr><td><code>currentPath</code></td><td data-r="Origem">A trilha em andamento mais recente que não seja o onboarding</td></tr>
+            <tr><td><code>latestNews</code></td><td data-r="Origem">As 3 notícias mais novas para a empresa toda ou para um time da pessoa</td></tr>
+            <tr><td><code>contacts</code></td><td data-r="Origem">Uma pessoa do RH, o gestor direto e o padrinho (<code>buddy_id</code>)</td></tr>
+            <tr><td><code>weekAgenda</code></td><td data-r="Origem">Eventos da semana na tabela <code>events</code> (dados de exemplo no MVP)</td></tr>
+            <tr><td><code>pendingActions</code></td><td data-r="Origem">Módulos de trilhas obrigatórias não vistos, ordenados pelo prazo, e políticas novas</td></tr>
+            <tr><td><code>highlights</code></td><td data-r="Origem">Aniversários da semana, admitidos há menos de 30 dias e aniversários de empresa</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>O campo <code>label</code> já vem pronto do back-end ("Hoje", "Seg 9h", "Até sexta"), como está no contrato.</p>
+
+      <h2>Tabelas do banco</h2>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Tabela</th><th>Campos principais</th></tr></thead>
+          <tbody>
+            <tr><td><code>users</code></td><td data-r="Campos">id, name, email (único), password_hash (bcrypt), role, position_id, unit_id, manager_id, buddy_id, admission_date, birth_date, show_education, education, active</td></tr>
+            <tr><td><code>units</code> · <code>positions</code> · <code>teams</code></td><td data-r="Campos">id, name; positions também tem next_position_id (carreira)</td></tr>
+            <tr><td><code>team_members</code></td><td data-r="Campos">team_id, user_id</td></tr>
+            <tr><td><code>responsibilities</code></td><td data-r="Campos">id, user_id, description</td></tr>
+            <tr><td><code>courses</code> · <code>course_modules</code></td><td data-r="Campos">courses: id, title, description, min_score · modules: id, course_id, position, type (TEXT, LINK ou VIDEO), title, content</td></tr>
+            <tr><td><code>quiz_questions</code></td><td data-r="Campos">id, course_id, statement, options (JSON), correct_option</td></tr>
+            <tr><td><code>paths</code> · <code>path_courses</code></td><td data-r="Campos">paths: id, title, description, open, onboarding · path_courses: path_id, course_id, position</td></tr>
+            <tr><td><code>assignments</code></td><td data-r="Campos">id, user_id, path_id, mandatory, due_date, origin (AUTO, RH ou SELF), assigned_at</td></tr>
+            <tr><td><code>module_progress</code> · <code>quiz_attempts</code></td><td data-r="Campos">progress: user_id, module_id, completed_at · attempts: id, user_id, course_id, score, passed, created_at</td></tr>
+            <tr><td><code>news</code></td><td data-r="Campos">id, title, body, team_id (vazio = empresa toda), author_id, published_at</td></tr>
+            <tr><td><code>moods</code></td><td data-r="Campos">id, user_id, day, value (1 a 5); único por user_id + day</td></tr>
+            <tr><td><code>suggestions</code></td><td data-r="Campos">id, protocol, text, anonymous, author_id (vazio quando anônima, RN31), reply, replied_at, created_at</td></tr>
+            <tr><td><code>culture_items</code> · <code>events</code></td><td data-r="Campos">culture: id, kind (VALUE ou POLICY), title, body, file_url · events: id, title, starts_at, team_id</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">Regras que ganham teste automático (RNF27): hierarquia sem ciclos, visibilidade do progresso por perfil e conclusão de curso. O Gabriel escreve junto com o código; o Carimo roda no CI.</p>
+    </section>
+
+    <!-- Organização do código -->
+    <section class="aba" id="aba-codigo">
+      <h1><span class="ico" style="--c:#0d9488;--t:#f0fdfa" aria-hidden="true"><svg><use href="#i-codigo"/></svg></span>Organização do código</h1>
+      <p class="lead">Um repositório só, com uma pasta para cada parte. Cada módulo do sistema tem a sua pasta no back-end e no Flutter, com o mesmo nome, para ser fácil achar as coisas.</p>
+
+      <h2>Repositório</h2>
+      <pre><code>xgh-hackweek-2026/
+├── backend/                 API em Spring Boot (Gabriel)
+├── frontend/                App em Flutter web (Fernando e Carlos)
+├── docs/                    Site, plano, requisitos e contratos da API
+│   └── api/                 Um contrato por módulo
+├── docker-compose.yml       Banco + API + app (Carimo)
+├── .github/workflows/       Build e testes em cada PR (Carimo)
+└── README.md                Como rodar o projeto</code></pre>
+
+      <h2>Back-end</h2>
+      <pre><code>backend/src/main/java/com/xgh/nexus/
+├── auth/          login, JWT, usuário logado
+├── people/        pessoas, perfil, responsabilidades
+├── org/           unidades, cargos, times, organograma
+├── paths/         cursos, módulos, quiz, trilhas, atribuições, progresso
+├── home/          monta a resposta do GET /home
+├── news/  mood/  suggestions/  culture/
+└── common/        erros padrão, segurança, CORS, configuração
+
+backend/src/main/resources/db/migration/
+├── V1__schema.sql           todas as tabelas
+└── V2__dados_exemplo.sql    empresa, pessoas, cursos e trilhas de exemplo</code></pre>
+      <p>Cada pasta de módulo segue o mesmo modelo: <code>XController</code> (rotas), <code>XService</code> (regras), <code>XRepository</code> (banco), a entidade e os DTOs de entrada e saída. A regra de negócio fica no service, nunca no controller.</p>
+
+      <h2>Front-end</h2>
+      <pre><code>frontend/lib/
+├── main.dart
+├── core/
+│   ├── theme.dart           cores e fontes do padrão visual
+│   ├── router.dart          rotas e bloqueio por perfil
+│   ├── api_client.dart      chamadas HTTP com o token e tratamento de 401
+│   └── session.dart         usuário logado e token
+├── shared/widgets/          app_shell, nexus_card, status_tag, progress_bar, empty_state
+└── features/
+    ├── auth/  home/  org/  people/  paths/
+    └── news/  mood/  suggestions/  culture/  team/  reports/
+frontend/assets/mock/        respostas de exemplo copiadas dos contratos</code></pre>
+      <p>Cada pasta de <code>features/</code> tem <code>screens/</code>, <code>widgets/</code>, <code>models/</code> e um <code>service</code>. Enquanto a rota não existe, o service lê o JSON de <code>assets/mock/</code>; quando a API fica pronta, o Carimo troca para a chamada real sem mexer na tela.</p>
+
+      <h2>Como rodar</h2>
+      <ol class="passos">
+        <li>Instalar Docker, Java 21 e Flutter 3.</li>
+        <li>Na raiz do repositório: <code>docker compose up</code>. Sobe o banco, a API (8080) e o app (8081).</li>
+        <li>Para programar a API: <code>docker compose up db</code> e rodar o Spring Boot pela IDE.</li>
+        <li>Para programar as telas: <code>flutter run -d chrome</code> dentro de <code>frontend/</code>.</li>
+        <li>Entrar com um dos usuários de exemplo da aba <a href="#visao">Visão geral</a>.</li>
+      </ol>
+      <p>Senhas e chaves ficam em <code>.env</code>, que não vai para o repositório. O repositório só tem um <code>.env.example</code>.</p>
+    </section>
+
+    <!-- Tarefas por pessoa -->
+    <section class="aba" id="aba-tarefas">
+      <h1><span class="ico" style="--c:#16a34a;--t:#f0fdf4" aria-hidden="true"><svg><use href="#i-cronograma"/></svg></span>Tarefas por pessoa</h1>
+      <p class="lead">O <a href="index.html#cronograma">cronograma</a> transformado em tarefas. Cada linha é uma ou mais branches e PRs. No fim de cada bloco, o que foi feito precisa estar na <code>develop</code>.</p>
+
+      <div class="tabela fichas tarefas">
+        <table>
+          <thead><tr><th>Bloco</th><th>Gabriel · back-end</th><th>Fernando · telas</th><th>Carlos · telas</th><th>Carimo · integração e testes</th><th>Bernardo · produto</th></tr></thead>
+          <tbody>
+            <tr><td>09/12 manhã</td>
+              <td data-r="Gabriel">Projeto Spring Boot, <code>V1__schema.sql</code>, login com JWT, erros padrão e <code>GET /auth/me</code></td>
+              <td data-r="Fernando">Projeto Flutter, tema, esqueleto com menu, rotas, cliente HTTP e T01 Login com mock</td>
+              <td data-r="Carlos">Componentes comuns (cartão, etiqueta, barra, lista vazia) e T10 Estrutura com mock</td>
+              <td data-r="Carimo"><code>docker-compose.yml</code> (banco, API, app), <code>.env.example</code> e CI de build</td>
+              <td data-r="Bernardo">Entregas do Dia 03, <code>V2__dados_exemplo.sql</code> com pessoas e organograma, revisar PRs</td></tr>
+            <tr><td>09/12 tarde</td>
+              <td data-r="Gabriel">Pessoas, estrutura, hierarquia sem ciclos (com teste), organograma, perfil e responsabilidades</td>
+              <td data-r="Fernando">T02 Página inicial com o mock do contrato e registro de humor</td>
+              <td data-r="Carlos">T03 Organograma, T04 Perfil e T09 Pessoas com mock</td>
+              <td data-r="Carimo">Ambiente de demonstração no ar; ligar T01 à API real e testar login dos três perfis</td>
+              <td data-r="Bernardo">Contratos de pessoas e organograma revisados; cursos e trilhas de exemplo</td></tr>
+            <tr><td>10/12 manhã</td>
+              <td data-r="Gabriel">Cursos, módulos, quiz, trilhas, atribuições, onboarding automático e progresso (com testes)</td>
+              <td data-r="Fernando">T05 Catálogo, T06 Trilha e curso e T07 Quiz</td>
+              <td data-r="Carlos">T08 Meu time e T12 Conclusão</td>
+              <td data-r="Carimo">Ligar T03, T04, T09 e T10 à API; testar permissões (403) com cada perfil</td>
+              <td data-r="Bernardo">Testar o fluxo de pessoas e organograma; revisar PRs</td></tr>
+            <tr><td>10/12 tarde</td>
+              <td data-r="Gabriel"><code>GET /home</code> completo, notícias, humor e sugestões</td>
+              <td data-r="Fernando">T11 Cursos e trilhas (RH) e T14 Notícias</td>
+              <td data-r="Carlos">T13 Cultura e T15 Sugestões</td>
+              <td data-r="Carimo">Ligar T02 e as telas de trilhas à API; backup do banco de demonstração</td>
+              <td data-r="Bernardo">Testar trilhas; primeira versão do roteiro da apresentação</td></tr>
+            <tr><td>11/12 manhã</td>
+              <td data-r="Gabriel">T16 Carreira se der tempo; correções; Swagger revisado</td>
+              <td data-r="Fernando">Ajustes visuais e estados de carregando e erro</td>
+              <td data-r="Carlos">Ajustes visuais e listas vazias</td>
+              <td data-r="Carimo">Versão final congelada e publicada até o meio-dia</td>
+              <td data-r="Bernardo">Slides, roteiro final e README</td></tr>
+            <tr><td>11/12 tarde</td><td colspan="5" data-r="Todos">Ensaio com a versão congelada e apresentação</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Combinados entre as partes</h2>
+      <ul>
+        <li><b>Contrato antes do código.</b> O Gabriel publica o contrato do módulo em <code>docs/api/</code> no começo do bloco; Fernando e Carlos usam os exemplos de resposta como mock.</li>
+        <li><b>Mudou o contrato, avisa.</b> Mudança num contrato já usado pelas telas vai no grupo e no PR, marcando quem faz a tela.</li>
+        <li><b>Bloqueado por mais de 30 minutos?</b> Fala no grupo. O Bernardo redistribui ou corta escopo seguindo as prioridades.</li>
+        <li><b>Corte de escopo:</b> primeiro P3, depois P2. P1 não sai da demonstração.</li>
+      </ul>
+    </section>
+
+    <!-- Como trabalhamos -->
+    <section class="aba" id="aba-regras">
+      <h1><span class="ico" style="--c:#7c3aed;--t:#f5f3ff" aria-hidden="true"><svg><use href="#i-cargos"/></svg></span>Como trabalhamos</h1>
+      <p class="lead">Regras simples para cinco pessoas mexerem no mesmo repositório sem se atrapalhar.</p>
+
+      <h2>Branches e PRs</h2>
+      <ol class="passos">
+        <li>Atualize a <code>develop</code> (<code>git pull</code>) e crie uma branch nova a partir dela.</li>
+        <li>Nome da branch: <code>tipo/parte-assunto</code>, por exemplo <code>feat/back-login</code>, <code>feat/front-home</code>, <code>fix/back-ciclo-hierarquia</code>, <code>chore/infra-compose</code>, <code>docs/api-trilhas</code>.</li>
+        <li>Abra o PR para a <code>develop</code>. Nunca para a <code>main</code> e nunca um PR em cima de outro.</li>
+        <li>O Bernardo revisa e aprova. Depois do merge, a branch é apagada.</li>
+        <li>PR pequeno: uma tela ou um grupo de rotas por vez. PR pequeno é revisado rápido.</li>
+      </ol>
+
+      <h2>Commits</h2>
+      <p>Mensagem em português, no formato <code>tipo: o que mudou</code>:</p>
+      <pre><code>feat: adiciona login com JWT
+feat: cria tela do organograma
+fix: impede ciclo ao trocar o gestor
+test: cobre a conclusão de curso
+chore: adiciona docker compose
+docs: adiciona contrato da API de trilhas</code></pre>
+
+      <h2>Quando algo está pronto</h2>
+      <ol class="passos">
+        <li>A rota responde como no contrato, com os erros previstos.</li>
+        <li>A tela usa a API real e segue o padrão visual.</li>
+        <li>A permissão é conferida na API: outro perfil recebe 403.</li>
+        <li>O Carimo testou no ambiente de demonstração com os usuários de exemplo.</li>
+        <li>O PR foi aprovado e está na <code>develop</code>.</li>
+      </ol>
+
+      <h2>Nunca vai para o repositório</h2>
+      <ul>
+        <li>Arquivos <code>.env</code>, senhas reais, chaves e tokens.</li>
+        <li>Pastas geradas: <code>build/</code>, <code>target/</code>, <code>.dart_tool/</code>, <code>node_modules/</code>.</li>
+        <li>Dados reais de pessoas. Só os dados de exemplo.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<script>
+  // Mostra só a aba escolhida; o endereço (#aba) permite mandar o link de uma aba específica.
+  const abas = [...document.querySelectorAll('.aba')];
+  const links = [...document.querySelectorAll('nav a')];
+  function mostrar() {
+    const id = (location.hash || '#visao').slice(1);
+    const alvo = abas.find(a => a.id === "aba-" + id) || abas[0];
+    abas.forEach(a => a.classList.toggle('ativa', a === alvo));
+    links.forEach(l => {
+      const atual = l.getAttribute('href') === "#" + alvo.id.slice(4);
+      if (atual) {
+        l.setAttribute('aria-current', 'page');
+        const lista = l.closest('ul');
+        if (lista.scrollWidth > lista.clientWidth) lista.scrollLeft = l.offsetLeft - (lista.clientWidth - l.offsetWidth) / 2;
+      }
+      else l.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', mostrar);
+  mostrar();
+
+  // Tema: escuro por padrão; a escolha fica salva neste navegador.
+  const raiz = document.documentElement, botao = document.getElementById('tema');
+  function aplicarTema(t) {
+    raiz.dataset.theme = t;
+    botao.querySelector('.txt').textContent = t === 'dark' ? 'Mudar para o modo claro' : 'Mudar para o modo escuro';
+    botao.setAttribute('aria-label', t === 'dark' ? 'Mudar para o modo claro' : 'Mudar para o modo escuro');
+  }
+  let salvo = null; try { salvo = localStorage.getItem('xgh-tema'); } catch (e) {}
+  aplicarTema(salvo === 'light' ? 'light' : 'dark');
+  botao.addEventListener('click', () => {
+    const novo = raiz.dataset.theme === 'dark' ? 'light' : 'dark';
+    aplicarTema(novo);
+    try { localStorage.setItem('xgh-tema', novo); } catch (e) {}
+  });
+</script>
+</body>
+</html>
