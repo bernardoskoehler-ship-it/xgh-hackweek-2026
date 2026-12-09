@@ -23,7 +23,7 @@ Uma única instalação, com dados de exemplo da empresa carregados automaticame
 
 ### Acesso e pessoas
 - **RF01** — O RH cadastra, edita e inativa colaboradores (nome, e-mail, cargo, unidade, gestor direto, times).
-- **RF03** *(simplificado)* — Login com e-mail e senha. Sem convite por e-mail: usuários de exemplo já vêm com senha definida.
+- **RF03** *(simplificado)* — Login com e-mail e senha. Não há cadastro público: o RH cria a conta com uma senha inicial e repassa o acesso à pessoa, que só entra. A pessoa pode trocar a senha em "Minha conta"; se esquecer, o RH define uma nova. Sem convite nem recuperação por e-mail. Usuários de exemplo já vêm com senha definida.
 - **RN01** — O e-mail é único. Não há autocadastro.
 - **RN02** — Colaborador inativado perde o acesso e não é excluído.
 
