@@ -58,7 +58,7 @@ Uma única instalação, com dados de exemplo da empresa carregados automaticame
 
 ## P2 — Simplificado
 
-- **RF18** *(simplificado)* — Valores e políticas, com documentos para baixar, na mesma tela das notícias. Conteúdo vindo dos dados de exemplo.
+- **RF18** *(simplificado)* — Valores e políticas, com documentos para baixar, na tela "Cultura e onboarding", junto com o progresso do onboarding. Conteúdo vindo dos dados de exemplo.
 - **RF21 / RF22** *(simplificado)* — O RH publica notícias para a empresa toda ou para um time. Sem agendamento nem rascunho.
 - **RF25** — Registro diário de humor.
 - **RN30** — No máximo um registro de humor por dia.
@@ -89,7 +89,7 @@ Uma única instalação, com dados de exemplo da empresa carregados automaticame
 
 ## Fora do hackathon (mantido no documento completo)
 
-- Caminho de carreira (RF13, RF14), telas do RH para criar cursos, trilhas e a estrutura da empresa, e troca da própria senha: cortados em 09/12 para reduzir o projeto a 11 telas.
+- Caminho de carreira (RF13, RF14), telas do RH para criar cursos, trilhas e a estrutura da empresa, e troca da própria senha: cortados em 09/12 para reduzir o escopo (o projeto ficou com 12 telas, seguindo o Figma).
 - Instalação separada por cliente, configurações por cliente e módulos liga/desliga (RNF01, RF45, RF46).
 - Importação de colaboradores por CSV e convite por e-mail (RF02, RF03 completo).
 - Ausências e substitutos (RF10–RF12, RN09–RN12).

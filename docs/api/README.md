@@ -122,13 +122,13 @@ Senhas são guardadas com bcrypt (RNF10).
 | `GET /org-chart` | pessoas.md | T03 Organograma | P1 |
 | `GET /people/{id}` | pessoas.md | T04 Perfil | P1 |
 | `PUT /people/{id}/responsibilities` | pessoas.md | T04 Perfil | P1 |
-| `GET /people` | pessoas.md | T08 Pessoas | P1 |
-| `POST /people` | pessoas.md | T08 Pessoas | P1 |
-| `PUT /people/{id}` | pessoas.md | T08 Pessoas | P1 |
-| `PATCH /people/{id}/status` | pessoas.md | T08 Pessoas | P1 |
-| `GET /units` | pessoas.md | T08 Pessoas | P1 |
-| `GET /positions` | pessoas.md | T08 Pessoas | P1 |
-| `GET /teams` | pessoas.md | T08, T09, T10 | P1 |
+| `GET /people` | pessoas.md | T08 Colaboradores | P1 |
+| `POST /people` | pessoas.md | T08 Colaboradores | P1 |
+| `PUT /people/{id}` | pessoas.md | T08 Colaboradores | P1 |
+| `PATCH /people/{id}/status` | pessoas.md | T08 Colaboradores | P1 |
+| `GET /units` | pessoas.md | T08 Colaboradores | P1 |
+| `GET /positions` | pessoas.md | T08 Colaboradores | P1 |
+| `GET /teams` | pessoas.md | T08, T09, T11 | P1 |
 | `GET /paths` | trilhas.md | T05 Catálogo | P1 |
 | `GET /paths/{id}` | trilhas.md | T06 Trilha e curso | P1 |
 | `POST /paths/{id}/enroll` | trilhas.md | T05 Catálogo | P1 |
@@ -139,14 +139,14 @@ Senhas são guardadas com bcrypt (RNF10).
 | `POST /assignments` | trilhas.md | T09 Conclusão (Atribuir trilha) | P1 |
 | `GET /team/progress` | trilhas.md | T07 Meu time | P1 |
 | `GET /reports/completion` | trilhas.md | T09 Conclusão | P1 |
-| `POST /moods` | comunicacao.md | T02 Página inicial | P2 |
+| `POST /moods` | comunicacao.md | T02 Página inicial e T12 Pesquisas e feedback | P2 |
 | `GET /team/mood` | comunicacao.md | T07 Meu time | P2 |
-| `GET /culture` | comunicacao.md | T10 Cultura e notícias | P2 |
-| `GET /news` · `POST /news` | comunicacao.md | T10 Cultura e notícias | P2 |
-| `POST /suggestions` | comunicacao.md | T11 Sugestões | P2 |
-| `GET /suggestions/protocol/{code}` | comunicacao.md | T11 Sugestões | P2 |
-| `GET /suggestions` | comunicacao.md | T11 Sugestões (aba Recebidas) | P2 |
-| `POST /suggestions/{id}/reply` | comunicacao.md | T11 Sugestões (aba Recebidas) | P2 |
+| `GET /culture` | comunicacao.md | T10 Cultura e onboarding | P2 |
+| `GET /news` · `POST /news` | comunicacao.md | T11 Notícias | P2 |
+| `POST /suggestions` | comunicacao.md | T12 Pesquisas e feedback | P2 |
+| `GET /suggestions/protocol/{code}` | comunicacao.md | T12 Pesquisas e feedback | P2 |
+| `GET /suggestions` | comunicacao.md | T12 Pesquisas e feedback (aba Recebidas) | P2 |
+| `POST /suggestions/{id}/reply` | comunicacao.md | T12 Pesquisas e feedback (aba Recebidas) | P2 |
 
 
 ### Fora do MVP (não implementar)

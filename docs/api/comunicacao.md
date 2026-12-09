@@ -1,6 +1,6 @@
 # Humor, cultura, notícias e sugestões
 
-Endereço: `http://localhost:8080/api/v1` · Convenções e erros: [README.md](README.md) · Telas: T02, T07, T10, T11
+Endereço: `http://localhost:8080/api/v1` · Convenções e erros: [README.md](README.md) · Telas: T02, T07, T10, T11, T12
 
 Todas as rotas exigem `Authorization: Bearer $TOKEN`. Sem token ou com token vencido: `401 UNAUTHORIZED`. Perfil sem permissão: `403 FORBIDDEN` (formato no README).
 
@@ -8,7 +8,7 @@ Todas as rotas exigem `Authorization: Bearer $TOKEN`. Sem token ou com token ven
 
 ## 1. Registrar o humor do dia: `POST /moods`
 
-**Quem pode:** todos (RF25). Tela T02, cartão "Como você está hoje?".
+**Quem pode:** todos (RF25). Telas T02 e T12, cartão "Como você está hoje?".
 
 Um registro por pessoa por dia (RN30). O dia é a data atual no fuso `America/Sao_Paulo`.
 
@@ -96,7 +96,7 @@ O app mostra "Poucas respostas para exibir".
 
 No MVP, valores e políticas vêm dos dados de exemplo; não há formulário para o RH adicioná-los.
 
-**Quem pode:** todos (RF18). Tela T10, seção Cultura.
+**Quem pode:** todos (RF18). Tela T10 (Cultura e onboarding).
 
 ### `GET /culture`
 ```bash
@@ -126,7 +126,7 @@ curl -X GET "http://localhost:8080/api/v1/culture" -H "Authorization: Bearer $TO
 
 ## 4. Notícias: `GET /news` e `POST /news`
 
-**Quem pode:** `GET` todos; `POST` só RH (RF21, RF22). Tela T10, seção Notícias.
+**Quem pode:** `GET` todos; `POST` só RH (RF21, RF22). Tela T11 (Notícias).
 
 Cada notícia vai para a empresa toda (`teamId: null`) ou para um time. Sem agendamento e sem rascunho: publicou, aparece.
 
@@ -209,7 +209,7 @@ curl -X POST "http://localhost:8080/api/v1/news" \
 
 ## 5. Enviar sugestão: `POST /suggestions`
 
-**Quem pode:** todos (RF26). Tela T11.
+**Quem pode:** todos (RF26). Tela T12.
 
 Toda sugestão recebe um **código de protocolo** para acompanhar a resposta. Quando `anonymous` é `true`, o autor **não é gravado** no banco (`author_id` fica vazio, RN31 e RNF18): nem o RH nem o banco conseguem saber quem enviou. Não existe rota para listar as sugestões do próprio autor: a resposta só é consultada pelo protocolo, para sugestões anônimas e identificadas. O app deve deixar claro que, sem o protocolo, não dá para ver a resposta.
 
@@ -256,7 +256,7 @@ curl -X POST "http://localhost:8080/api/v1/suggestions" \
 
 ## 6. Acompanhar pelo protocolo: `GET /suggestions/protocol/{code}`
 
-**Quem pode:** qualquer usuário logado que tenha o código (RF27). Tela T11, campo "Acompanhar sugestão".
+**Quem pode:** qualquer usuário logado que tenha o código (RF27). Tela T12, campo "Acompanhar sugestão".
 
 A busca não diferencia maiúsculas. A resposta nunca traz o autor.
 
@@ -287,7 +287,7 @@ Sem resposta ainda: `"status": "OPEN"`, `"reply": null`, `"repliedAt": null`.
 
 ## 7. Sugestões recebidas: `GET /suggestions`
 
-**Quem pode:** RH. Tela T11, aba "Recebidas".
+**Quem pode:** RH. Tela T12, aba "Recebidas".
 
 **Parâmetros (opcionais)**
 | Parâmetro | Exemplo | Efeito |
@@ -334,7 +334,7 @@ curl -X GET "http://localhost:8080/api/v1/suggestions?status=OPEN" -H "Authoriza
 
 ## 8. Responder sugestão: `POST /suggestions/{id}/reply`
 
-**Quem pode:** RH (RF27). Tela T11, aba "Recebidas".
+**Quem pode:** RH (RF27). Tela T12, aba "Recebidas".
 
 Grava a resposta e muda o status para `ANSWERED`. Responder de novo substitui a resposta anterior e atualiza `repliedAt`.
 

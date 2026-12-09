@@ -400,7 +400,7 @@ curl -X PATCH "http://localhost:8080/api/v1/people/8/status" \
 
 No MVP, unidades, cargos e times vêm dos dados de exemplo; não há tela para cadastrá-los. As três listas abaixo abastecem os campos do formulário de pessoas (T07).
 
-**Quem pode:** todos. Alimentam os campos de escolha das telas T08 (Pessoas), T09 (Conclusão e atribuição) e T10 (Cultura e notícias).
+**Quem pode:** todos. Alimentam os campos de escolha das telas T08 (Colaboradores), T09 (Conclusão e atribuição) e T11 (Notícias, escolha do público).
 
 No MVP não há edição nem exclusão dessas três listas.
 

@@ -363,21 +363,22 @@
 
     <section class="aba" id="aba-visual">
       <h1><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span>Padrão visual</h1>
-      <p class="meta">Proposta inicial · o Fernando valida e ajusta antes das primeiras telas</p>
+      <p class="meta">Definido pelo Fernando no Figma em 09/12 · as telas estão no <a href="plano.html#telas">plano</a></p>
       <p class="lead">O Nexus é uma ferramenta de trabalho: visual limpo, fundo claro, uma cor principal para ações e cores de status sempre com o mesmo significado. As telas são feitas para o computador, com o menu lateral fixo.</p>
 
       <h2>Cores</h2>
       <ul class="paleta">
-        <li><i style="background:#4f46e5"></i><b>Primária</b><span>#4F46E5 · botões, links, item ativo do menu</span></li>
-        <li><i style="background:#eef2ff"></i><b>Primária suave</b><span>#EEF2FF · fundo de destaque e chips</span></li>
-        <li><i style="background:#0d9488"></i><b>Secundária</b><span>#0D9488 · progresso das trilhas</span></li>
-        <li><i style="background:#f8fafc"></i><b>Fundo</b><span>#F8FAFC · fundo das páginas</span></li>
-        <li><i style="background:#ffffff"></i><b>Superfície</b><span>#FFFFFF · cartões, menu e diálogos</span></li>
+        <li><i style="background:#4361d9"></i><b>Primária</b><span>#4361D9 · menu lateral, botões, links e barras de progresso</span></li>
+        <li><i style="background:#e1e4f7"></i><b>Primária suave</b><span>#E1E4F7 · pílulas, chips e fundo de destaque</span></li>
+        <li><i style="background:#1e2a5a"></i><b>Marinho</b><span>#1E2A5A · cartões de destaque escuros e títulos</span></li>
+        <li><i style="background:#f4b840"></i><b>Amarelo</b><span>#F4B840 · ilustrações e botão de destaque sobre o marinho</span></li>
+        <li><i style="background:#f0f2fe"></i><b>Fundo</b><span>#F0F2FE · fundo das páginas</span></li>
+        <li><i style="background:#ffffff"></i><b>Superfície</b><span>#FFFFFF · cartões e diálogos</span></li>
         <li><i style="background:#e2e8f0"></i><b>Borda</b><span>#E2E8F0 · divisórias e contornos</span></li>
         <li><i style="background:#0f172a"></i><b>Texto</b><span>#0F172A · títulos e texto principal</span></li>
         <li><i style="background:#64748b"></i><b>Texto secundário</b><span>#64748B · legendas e datas</span></li>
-        <li><i style="background:#16a34a"></i><b>Sucesso</b><span>#16A34A · concluído</span></li>
-        <li><i style="background:#2563eb"></i><b>Informação</b><span>#2563EB · em andamento</span></li>
+        <li><i style="background:#16a34a"></i><b>Sucesso</b><span>#16A34A · concluído e "Ativo"</span></li>
+        <li><i style="background:#4361d9"></i><b>Informação</b><span>#4361D9 · em andamento</span></li>
         <li><i style="background:#d97706"></i><b>Alerta</b><span>#D97706 · prazo próximo</span></li>
         <li><i style="background:#dc2626"></i><b>Erro</b><span>#DC2626 · atrasado e mensagens de erro</span></li>
       </ul>
@@ -401,14 +402,14 @@
         <table>
           <thead><tr><th>Elemento</th><th>Padrão</th></tr></thead>
           <tbody>
-            <tr><td>Estrutura</td><td data-r="Padrão">Menu lateral fixo de 240 px à esquerda, barra superior de 64 px com o nome da página e o avatar, conteúdo com largura máxima de 1200 px</td></tr>
+            <tr><td>Estrutura</td><td data-r="Padrão">Menu lateral fixo de 240 px à esquerda, em azul primário com texto branco e o item ativo num fundo branco; barra superior de 64 px com o nome da página e o avatar de quem está logado; conteúdo com largura máxima de 1200 px</td></tr>
             <tr><td>Espaçamento</td><td data-r="Padrão">Múltiplos de 8 px: 8, 16, 24 e 32. Cartões com 24 px de espaço interno e 16 px entre si</td></tr>
-            <tr><td>Cartões</td><td data-r="Padrão">Superfície branca, borda de 1 px, cantos de 12 px e sem sombra forte</td></tr>
-            <tr><td>Botões</td><td data-r="Padrão">40 px de altura e cantos de 8 px. Principal: fundo primário e texto branco. Secundário: contorno. Só um botão principal por tela</td></tr>
+            <tr><td>Cartões</td><td data-r="Padrão">Superfície branca, sem borda, cantos de 16 px, sobre o fundo lavanda. O destaque da página (por exemplo, a notícia principal) usa o cartão marinho com texto branco</td></tr>
+            <tr><td>Botões</td><td data-r="Padrão">40 px de altura e cantos de 10 px (no login e nas pílulas, totalmente arredondados). Principal: fundo primário e texto branco. Secundário: fundo branco com contorno. Só um botão principal por tela</td></tr>
             <tr><td>Campos</td><td data-r="Padrão">Rótulo acima do campo, borda cinza e borda primária quando o campo está selecionado. Erro em vermelho, logo abaixo do campo</td></tr>
             <tr><td>Status</td><td data-r="Padrão">Etiqueta arredondada: Concluído (verde), Em andamento (azul), Prazo próximo (laranja), Atrasado (vermelho)</td></tr>
-            <tr><td>Progresso</td><td data-r="Padrão">Barra de 8 px na cor secundária, com o percentual escrito ao lado</td></tr>
-            <tr><td>Humor</td><td data-r="Padrão">Cinco botões com emoji, do 😞 ao 😄, na página inicial</td></tr>
+            <tr><td>Progresso</td><td data-r="Padrão">Barra de 8 px na cor primária sobre o primária suave, com o percentual escrito ao lado; verde quando concluída</td></tr>
+            <tr><td>Humor</td><td data-r="Padrão">Cinco pílulas com texto: Ótimo (5), Bem (4), Neutro (3), Difícil (2) e Muito difícil (1), na página inicial e em Pesquisas e feedback</td></tr>
             <tr><td>Ícones</td><td data-r="Padrão">Material Symbols, versão Rounded, que já vem no Flutter</td></tr>
             <tr><td>Listas vazias</td><td data-r="Padrão">Texto curto em cinza explicando que ainda não há itens, nunca um espaço em branco</td></tr>
           </tbody>
@@ -419,13 +420,14 @@
       <pre><code>final nexusTheme = ThemeData(
   useMaterial3: true,
   colorScheme: ColorScheme.fromSeed(
-    seedColor: const Color(0xFF4F46E5),
-    primary: const Color(0xFF4F46E5),
-    secondary: const Color(0xFF0D9488),
+    seedColor: const Color(0xFF4361D9),
+    primary: const Color(0xFF4361D9),
+    secondary: const Color(0xFF1E2A5A),
+    tertiary: const Color(0xFFF4B840),
     error: const Color(0xFFDC2626),
     surface: Colors.white,
   ),
-  scaffoldBackgroundColor: const Color(0xFFF8FAFC),
+  scaffoldBackgroundColor: const Color(0xFFF0F2FE),
   textTheme: GoogleFonts.interTextTheme(),
 );</code></pre>
     </section>
