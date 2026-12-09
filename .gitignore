@@ -1,0 +1,21 @@
+# Credenciais
+.env
+.env.*
+!.env.example
+
+# Java / Spring Boot
+target/
+
+# Flutter
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
