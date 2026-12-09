@@ -76,8 +76,6 @@ Todo erro tem o mesmo formato:
 | `MOOD_ALREADY_REGISTERED` | 409 | A pessoa já registrou o humor hoje (RN30) |
 | `ALREADY_ENROLLED` | 409 | A pessoa já está inscrita na trilha ou já a recebeu atribuída |
 | `MODULES_PENDING` | 409 | Tentativa de quiz antes de ver todos os módulos do curso |
-| `NAME_ALREADY_EXISTS` | 409 | Já existe unidade, cargo ou time com o mesmo nome |
-| `INVALID_CURRENT_PASSWORD` | 422 | A senha atual informada na troca de senha está errada |
 
 Mensagens padrão:
 | `code` | `message` |
@@ -120,40 +118,44 @@ Senhas são guardadas com bcrypt (RNF10).
 |---|---|---|---|
 | `POST /auth/login` | auth.md | T01 Login | P1 |
 | `GET /auth/me` | auth.md | Todas (ao reabrir o app) | P1 |
-| `PUT /auth/password` | auth.md | T17 Minha conta | P1 |
 | `GET /home` | home.md | T02 Página inicial | P1 |
 | `GET /org-chart` | pessoas.md | T03 Organograma | P1 |
 | `GET /people/{id}` | pessoas.md | T04 Perfil | P1 |
 | `PUT /people/{id}/responsibilities` | pessoas.md | T04 Perfil | P1 |
-| `GET /people` | pessoas.md | T09 Pessoas | P1 |
-| `POST /people` | pessoas.md | T09 Pessoas | P1 |
-| `PUT /people/{id}` | pessoas.md | T09 Pessoas | P1 |
-| `PATCH /people/{id}/status` | pessoas.md | T09 Pessoas | P1 |
-| `GET /units` · `POST /units` | pessoas.md | T09, T10 Estrutura | P1 |
-| `GET /positions` · `POST /positions` | pessoas.md | T09, T10 Estrutura | P1 |
-| `GET /teams` · `POST /teams` | pessoas.md | T09, T10, T11, T12, T14 | P1 |
+| `GET /people` | pessoas.md | T08 Pessoas | P1 |
+| `POST /people` | pessoas.md | T08 Pessoas | P1 |
+| `PUT /people/{id}` | pessoas.md | T08 Pessoas | P1 |
+| `PATCH /people/{id}/status` | pessoas.md | T08 Pessoas | P1 |
+| `GET /units` | pessoas.md | T08 Pessoas | P1 |
+| `GET /positions` | pessoas.md | T08 Pessoas | P1 |
+| `GET /teams` | pessoas.md | T08, T09, T10 | P1 |
 | `GET /paths` | trilhas.md | T05 Catálogo | P1 |
 | `GET /paths/{id}` | trilhas.md | T06 Trilha e curso | P1 |
 | `POST /paths/{id}/enroll` | trilhas.md | T05 Catálogo | P1 |
 | `GET /courses/{id}` | trilhas.md | T06 Trilha e curso | P1 |
 | `POST /modules/{id}/complete` | trilhas.md | T06 Trilha e curso | P1 |
-| `GET /courses/{id}/quiz` | trilhas.md | T07 Quiz | P1 |
-| `POST /courses/{id}/quiz/attempts` | trilhas.md | T07 Quiz | P1 |
-| `GET /courses` | trilhas.md | T11 Cursos e trilhas | P1 |
-| `POST /courses` | trilhas.md | T11 Cursos e trilhas | P1 |
-| `POST /paths` | trilhas.md | T11 Cursos e trilhas | P1 |
-| `POST /assignments` | trilhas.md | T11 Cursos e trilhas | P1 |
-| `GET /team/progress` | trilhas.md | T08 Meu time | P1 |
-| `GET /reports/completion` | trilhas.md | T12 Conclusão | P1 |
+| `GET /courses/{id}/quiz` | trilhas.md | T06 Curso e quiz | P1 |
+| `POST /courses/{id}/quiz/attempts` | trilhas.md | T06 Curso e quiz | P1 |
+| `POST /assignments` | trilhas.md | T09 Conclusão (Atribuir trilha) | P1 |
+| `GET /team/progress` | trilhas.md | T07 Meu time | P1 |
+| `GET /reports/completion` | trilhas.md | T09 Conclusão | P1 |
 | `POST /moods` | comunicacao.md | T02 Página inicial | P2 |
-| `GET /team/mood` | comunicacao.md | T08 Meu time | P2 |
-| `GET /culture` · `POST /culture` | comunicacao.md | T13 Cultura | P2 |
-| `GET /news` · `POST /news` | comunicacao.md | T14 Notícias | P2 |
-| `POST /suggestions` | comunicacao.md | T15 Sugestões | P2 |
-| `GET /suggestions/protocol/{code}` | comunicacao.md | T15 Sugestões | P2 |
-| `GET /suggestions` | comunicacao.md | T15 Sugestões (aba Recebidas) | P2 |
-| `POST /suggestions/{id}/reply` | comunicacao.md | T15 Sugestões (aba Recebidas) | P2 |
-| `GET /people/me/career` | trilhas.md | T16 Carreira | P3 |
+| `GET /team/mood` | comunicacao.md | T07 Meu time | P2 |
+| `GET /culture` | comunicacao.md | T10 Cultura e notícias | P2 |
+| `GET /news` · `POST /news` | comunicacao.md | T10 Cultura e notícias | P2 |
+| `POST /suggestions` | comunicacao.md | T11 Sugestões | P2 |
+| `GET /suggestions/protocol/{code}` | comunicacao.md | T11 Sugestões | P2 |
+| `GET /suggestions` | comunicacao.md | T11 Sugestões (aba Recebidas) | P2 |
+| `POST /suggestions/{id}/reply` | comunicacao.md | T11 Sugestões (aba Recebidas) | P2 |
+
+
+### Fora do MVP (não implementar)
+Para caber no prazo, estas rotas saíram do escopo junto com as telas que as usavam. Os dados correspondentes vêm do `V2__dados_exemplo.sql`:
+- `PUT /auth/password` (troca da própria senha): quem esquece a senha fala com o RH, que define outra em `PUT /people/{id}`.
+- `POST /units`, `POST /positions`, `POST /teams`: a estrutura da empresa vem dos dados de exemplo.
+- `GET /courses`, `POST /courses`, `POST /paths`: cursos e trilhas vêm dos dados de exemplo.
+- `POST /culture`: valores e políticas vêm dos dados de exemplo.
+- `GET /people/me/career`: a tela de carreira saiu do projeto.
 
 ---
 

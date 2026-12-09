@@ -64,7 +64,7 @@ A mensagem é a mesma nos três casos, para não revelar quais e-mails existem n
 
 **Quem pode:** qualquer usuário logado.
 
-Usada quando o app é reaberto e já existe um token salvo: confirma que o token ainda vale e devolve os dados para montar o menu e a barra superior. Também alimenta a tela T17 Minha conta.
+Usada quando o app é reaberto e já existe um token salvo: confirma que o token ainda vale e devolve os dados para montar o menu e a barra superior.
 
 **Request**
 ```bash
@@ -94,53 +94,3 @@ curl -X GET "http://localhost:8080/api/v1/auth/me" \
 { "code": "UNAUTHORIZED", "message": "Sessão expirada. Entre novamente." }
 ```
 
----
-
-## 3. Trocar a própria senha: `PUT /auth/password`
-
-**Quem pode:** qualquer usuário logado, só para a própria conta. Tela T17 Minha conta.
-
-**Request**
-```bash
-curl -X PUT "http://localhost:8080/api/v1/auth/password" \
-  -H "Authorization: Bearer $TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "currentPassword": "Senha@123",
-    "newPassword": "MinhaSenhaNova#2026"
-  }'
-```
-
-**Corpo**
-| Campo | Tipo | Regra |
-|---|---|---|
-| `currentPassword` | texto | Obrigatório |
-| `newPassword` | texto | Obrigatório, de 8 a 72 caracteres, diferente da senha atual |
-
-A confirmação da nova senha ("digite de novo") é conferida só no app; a API não recebe esse campo.
-
-**204 No Content** (senha trocada). Sem corpo. O token atual continua valendo até expirar.
-
-**422 Unprocessable Entity** (senha atual errada)
-```json
-{
-  "code": "INVALID_CURRENT_PASSWORD",
-  "message": "A senha atual está incorreta.",
-  "fields": { "currentPassword": "A senha atual está incorreta" }
-}
-```
-
-**422 Unprocessable Entity** (nova senha inválida)
-```json
-{
-  "code": "VALIDATION_ERROR",
-  "message": "Verifique os campos informados.",
-  "fields": { "newPassword": "A senha precisa ter pelo menos 8 caracteres" }
-}
-```
-Se a nova senha for igual à atual: `"newPassword": "A nova senha precisa ser diferente da atual"`.
-
-**401 Unauthorized** (token ausente, inválido ou expirado)
-```json
-{ "code": "UNAUTHORIZED", "message": "Sessão expirada. Entre novamente." }
-```

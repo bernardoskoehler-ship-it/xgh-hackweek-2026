@@ -1,6 +1,6 @@
 # Pessoas, organograma e estrutura
 
-Endereço: `http://localhost:8080/api/v1` · Convenções e erros: [README.md](README.md) · Telas: T03, T04, T09, T10
+Endereço: `http://localhost:8080/api/v1` · Convenções e erros: [README.md](README.md) · Telas: T03, T04, T08
 
 Todas as rotas exigem `Authorization: Bearer $TOKEN`. Sem token ou com token vencido, todas respondem:
 ```json
@@ -181,7 +181,7 @@ curl -X PUT "http://localhost:8080/api/v1/people/1/responsibilities" \
 
 ## 4. Lista de pessoas: `GET /people`
 
-**Quem pode:** RH (RF01). Tela T09.
+**Quem pode:** RH (RF01). Tela T08.
 
 **Parâmetros (opcionais)**
 | Parâmetro | Exemplo | Efeito |
@@ -219,7 +219,7 @@ Nenhum resultado: `[]`.
 
 ## 5. Cadastrar pessoa: `POST /people`
 
-**Quem pode:** RH (RF01, RN01). Tela T09, botão "+ Nova pessoa". **É a única forma de criar uma conta no Nexus.**
+**Quem pode:** RH (RF01, RN01). Tela T08, botão "+ Nova pessoa". **É a única forma de criar uma conta no Nexus.**
 
 Ao salvar, a API atribui sozinha a trilha de onboarding (a trilha com `onboarding = true`), obrigatória, com prazo de **`due_days` dias a partir da admissão** (30 nos dados de exemplo) e origem `AUTO` (RF33, RN32). Se ainda não existe trilha de onboarding, a pessoa é criada sem atribuição e `onboardingAssignment` vem `null`.
 
@@ -314,7 +314,7 @@ Uma pessoa nova não tem equipe, então o cadastro nunca cria ciclo na hierarqui
 
 ## 6. Editar pessoa: `PUT /people/{id}`
 
-**Quem pode:** RH. Tela T09, painel de edição.
+**Quem pode:** RH. Tela T08, painel de edição.
 
 Mesmo corpo do cadastro, com duas diferenças:
 - `password` é **opcional**. Se vier preenchida, vira a nova senha da pessoa (é assim que o RH atende quem esqueceu a senha). Se vier `null` ou não vier, a senha não muda.
@@ -360,7 +360,7 @@ Exemplo: tentar colocar a Ana (1) como gestora do Bruno (2), sendo que o Bruno �
 
 ## 7. Ativar ou inativar: `PATCH /people/{id}/status`
 
-**Quem pode:** RH. Tela T09.
+**Quem pode:** RH. Tela T08.
 
 A pessoa nunca é excluída (RN02). Inativa, ela perde o acesso na hora: o login responde `INVALID_CREDENTIALS`, e um token que ela já tinha passa a responder `UNAUTHORIZED` na próxima chamada. O histórico fica guardado.
 
@@ -396,9 +396,11 @@ curl -X PATCH "http://localhost:8080/api/v1/people/8/status" \
 
 ---
 
-## 8. Unidades, cargos e times
+## 8. Unidades, cargos e times (só leitura)
 
-**Quem pode:** `GET` todos (alimenta os formulários e filtros); `POST` só RH (RF06). Tela T10 e os campos de escolha da T09, T11, T12 e T14.
+No MVP, unidades, cargos e times vêm dos dados de exemplo; não há tela para cadastrá-los. As três listas abaixo abastecem os campos do formulário de pessoas (T07).
+
+**Quem pode:** todos. Alimentam os campos de escolha das telas T08 (Pessoas), T09 (Conclusão e atribuição) e T10 (Cultura e notícias).
 
 No MVP não há edição nem exclusão dessas três listas.
 
@@ -411,18 +413,6 @@ curl -X GET "http://localhost:8080/api/v1/units" -H "Authorization: Bearer $TOKE
 [ { "id": 1, "name": "Blumenau" } ]
 ```
 
-### `POST /units`
-```bash
-curl -X POST "http://localhost:8080/api/v1/units" \
-  -H "Authorization: Bearer $TOKEN_CARLA" \
-  -H "Content-Type: application/json" \
-  -d '{ "name": "Florianópolis" }'
-```
-**201 Created**
-```json
-{ "id": 2, "name": "Florianópolis" }
-```
-
 ### `GET /positions`
 **200 OK**
 ```json
@@ -432,23 +422,6 @@ curl -X POST "http://localhost:8080/api/v1/units" \
   { "id": 3, "name": "Tech Lead",      "nextPosition": null },
   { "id": 4, "name": "Analista de RH", "nextPosition": null }
 ]
-```
-
-### `POST /positions`
-```bash
-curl -X POST "http://localhost:8080/api/v1/positions" \
-  -H "Authorization: Bearer $TOKEN_CARLA" \
-  -H "Content-Type: application/json" \
-  -d '{ "name": "Dev Sênior", "nextPositionId": null }'
-```
-| Campo | Tipo | Regra |
-|---|---|---|
-| `name` | texto | Obrigatório, 2 a 100 caracteres, único |
-| `nextPositionId` | número ou `null` | Cargo existente, usado no caminho de carreira (T16) |
-
-**201 Created**
-```json
-{ "id": 10, "name": "Dev Sênior", "nextPosition": null }
 ```
 
 ### `GET /teams`
@@ -463,35 +436,3 @@ curl -X POST "http://localhost:8080/api/v1/positions" \
 ]
 ```
 `memberCount` conta só pessoas ativas.
-
-### `POST /teams`
-```bash
-curl -X POST "http://localhost:8080/api/v1/teams" \
-  -H "Authorization: Bearer $TOKEN_CARLA" \
-  -H "Content-Type: application/json" \
-  -d '{ "name": "Marketing" }'
-```
-**201 Created**
-```json
-{ "id": 6, "name": "Marketing", "memberCount": 0 }
-```
-As pessoas entram no time pelo cadastro ou pela edição da pessoa (`teamIds`).
-
-### Erros das três rotas de `POST`
-**409 Conflict** (nome repetido; a comparação ignora maiúsculas e acentos)
-```json
-{
-  "code": "NAME_ALREADY_EXISTS",
-  "message": "Já existe um time com este nome.",
-  "fields": { "name": "Já existe um time com este nome" }
-}
-```
-**422 Unprocessable Entity** (nome vazio ou fora do tamanho)
-```json
-{
-  "code": "VALIDATION_ERROR",
-  "message": "Verifique os campos informados.",
-  "fields": { "name": "Digite entre 2 e 100 caracteres" }
-}
-```
-**403 Forbidden** (quem pede não é RH)
