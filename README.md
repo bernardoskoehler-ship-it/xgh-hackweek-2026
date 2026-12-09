@@ -35,7 +35,7 @@ Um **MVP de plataforma interna** que conecta **cultura, comunicação, gestão d
 
 > 📋 Requisitos priorizados para a entrega do hackathon (P1, P2 e P3): [`docs/requisitos-hackathon.md`](docs/requisitos-hackathon.md)
 >
-> 🔌 Contrato da API do MVP (Login e Home, com exemplos em cURL): [`docs/api/login-home.md`](docs/api/login-home.md)
+> 🔌 Contratos da API, com exemplos em cURL: [`docs/api/`](docs/api/README.md)
 
 - 📚 **Cultura e onboarding** — valores, políticas, guias de onboarding e materiais de apoio centralizados
 - 📰 **Notícias internas** — publicação e feed de comunicados
@@ -50,8 +50,12 @@ Um **MVP de plataforma interna** que conecta **cultura, comunicação, gestão d
 
 | Parte | Tecnologia |
 |---|---|
-| Back-end | Java |
-| Front-end | Flutter |
+| Back-end | Java 21 + Spring Boot 3 |
+| Front-end | Flutter (web) |
+| Banco de dados | MySQL 8.4 |
+| Infra | Docker Compose + GitHub Actions |
+
+> 📐 Detalhes de telas, API, banco e estrutura do código no [plano do programa](https://bernardoskoehler-ship-it.github.io/xgh-hackweek-2026/plano.html). Contratos da API em [`docs/api/`](docs/api/) e esquema do banco em [`docs/banco/V1__schema.sql`](docs/banco/V1__schema.sql).
 
 > Escopo ainda em definição — este README será atualizado ao longo da semana.
 
