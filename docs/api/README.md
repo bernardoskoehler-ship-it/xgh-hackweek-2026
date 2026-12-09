@@ -149,6 +149,14 @@ Senhas são guardadas com bcrypt (RNF10).
 | `POST /suggestions/{id}/reply` | comunicacao.md | T12 Pesquisas e feedback (aba Recebidas) | P2 |
 
 
+### Núcleo e extras
+
+Com o prazo curto, o back-end implementa primeiro o **núcleo** (o que a demonstração usa) e só depois os **extras**, na manhã de 11/12, se o núcleo estiver testado.
+
+- **Extras:** `GET /people/{id}`, `PUT /people/{id}/responsibilities`, `PUT /people/{id}`, `POST /paths/{id}/enroll`, `GET /team/mood`, `GET /culture` e `GET /suggestions/protocol/{code}`.
+- **`GET /home` no núcleo:** preenche só `greeting`, `moodToday`, `onboarding`, `currentPath` e `latestNews`. Os outros campos voltam com o valor de vazio da tabela em [home.md](home.md) (`[]` ou `null`), e o app não mostra esses cartões.
+- Todas as outras rotas da tabela acima são núcleo.
+
 ### Fora do MVP (não implementar)
 Para caber no prazo, estas rotas saíram do escopo junto com as telas que as usavam. Os dados correspondentes vêm do `V2__dados_exemplo.sql`:
 - `PUT /auth/password` (troca da própria senha): quem esquece a senha fala com o RH, que define outra em `PUT /people/{id}`.
