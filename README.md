@@ -32,6 +32,8 @@ Um **MVP de plataforma interna** que conecta **cultura, comunicação, gestão d
 ### Funcionalidades planejadas
 
 > 📋 Requisitos priorizados para a entrega do hackathon (P1, P2 e P3): [`docs/requisitos-hackathon.md`](docs/requisitos-hackathon.md)
+>
+> 🔌 Contrato da API do MVP (Login e Home, com exemplos em cURL): [`docs/api/login-home.md`](docs/api/login-home.md)
 
 - 📚 **Cultura e onboarding** — valores, políticas, guias de onboarding e materiais de apoio centralizados
 - 📰 **Notícias internas** — publicação e feed de comunicados
