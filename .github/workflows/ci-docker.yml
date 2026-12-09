@@ -1,0 +1,21 @@
+name: CI Docker
+
+on:
+  pull_request:
+    branches:
+      - develop
+  push:
+    branches:
+      - develop
+
+jobs:
+  validate-compose:
+    name: Validar Docker Compose
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obter código do repositório
+        uses: actions/checkout@v4
+
+      - name: Validar configuração Docker Compose
+        run: docker compose config --quiet
