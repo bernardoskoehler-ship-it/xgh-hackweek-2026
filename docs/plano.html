@@ -235,7 +235,7 @@
 
       <h2>Abas deste plano</h2>
       <ul class="indice">
-        <li><a href="#telas"><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span><b>Telas</b><span>As 17 telas com esboço, rotas do app e o comportamento padrão de cada uma.</span></a></li>
+        <li><a href="#telas"><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span><b>Telas</b><span>As 11 telas com esboço, rotas do app e o comportamento padrão de cada uma.</span></a></li>
         <li><a href="#api"><span class="ico" style="--c:#d97706;--t:#fffbeb" aria-hidden="true"><svg><use href="#i-api"/></svg></span><b>API e dados</b><span>Padrões da API, todas as rotas, onde está cada contrato e o banco MySQL.</span></a></li>
         <li><a href="#codigo"><span class="ico" style="--c:#0d9488;--t:#f0fdfa" aria-hidden="true"><svg><use href="#i-codigo"/></svg></span><b>Organização do código</b><span>Pastas, camadas, dependências, Docker, CI e como rodar.</span></a></li>
         <li><a href="#tarefas"><span class="ico" style="--c:#16a34a;--t:#f0fdf4" aria-hidden="true"><svg><use href="#i-cronograma"/></svg></span><b>Tarefas por pessoa</b><span>O que cada integrante entrega em cada bloco, até a apresentação.</span></a></li>
@@ -309,19 +309,20 @@
     <!-- Telas -->
     <section class="aba" id="aba-telas">
       <h1><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span>Telas</h1>
-      <p class="lead">São 17 telas. Todas usam o mesmo esqueleto: menu lateral à esquerda, barra superior com o nome da página e o avatar, e o conteúdo em cartões. Os esboços abaixo mostram o conteúdo e a posição; as cores e as medidas seguem a aba <a href="index.html#visual">Padrão visual</a> do site.</p>
+      <p class="lead">São 11 telas. Todas usam o mesmo esqueleto: menu lateral à esquerda, barra superior com o nome da página e o avatar, e o conteúdo em cartões. Os esboços abaixo mostram o conteúdo e a posição; as cores e as medidas seguem a aba <a href="index.html#visual">Padrão visual</a> do site.</p>
 
       <h2>Menu de cada perfil</h2>
       <div class="tabela fichas">
         <table>
           <thead><tr><th>Perfil</th><th>Itens do menu lateral</th></tr></thead>
           <tbody>
-            <tr><td>Colaborador</td><td data-r="Menu">Início · Organograma · Trilhas · Cultura · Notícias · Sugestões</td></tr>
+            <tr><td>Colaborador</td><td data-r="Menu">Início · Organograma · Trilhas · Cultura e notícias · Sugestões</td></tr>
             <tr><td>Gestor</td><td data-r="Menu">Os do colaborador + <b>Meu time</b></td></tr>
-            <tr><td>RH</td><td data-r="Menu">Os do colaborador + <b>Pessoas · Estrutura · Cursos e trilhas · Conclusão</b> (as sugestões recebidas ficam numa aba da tela Sugestões)</td></tr>
+            <tr><td>RH</td><td data-r="Menu">Os do colaborador + <b>Pessoas · Conclusão</b> (as sugestões recebidas ficam numa aba da tela Sugestões)</td></tr>
           </tbody>
         </table>
       </div>
+      <p>O avatar na barra superior abre um menu pequeno com o nome da pessoa e o botão <b>Sair</b>, que apaga o token e volta ao login. Não há tela de conta nem troca de senha: quem esquece a senha fala com o RH.</p>
       <p>O menu esconde o que o perfil não pode ver, mas a API também bloqueia (403). Uma tela escondida não é uma tela protegida.</p>
 
       <h2>Lista das telas</h2>
@@ -334,18 +335,12 @@
             <tr><td>T03 · Organograma</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET /org-chart</code></td></tr>
             <tr><td>T04 · Perfil da pessoa</td><td data-r="Quem usa">Todos (gestor edita responsabilidades)</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET /people/{id}</code> · <code>PUT /people/{id}/responsibilities</code></td></tr>
             <tr><td>T05 · Catálogo de trilhas</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>GET /paths</code> · <code>POST /paths/{id}/enroll</code></td></tr>
-            <tr><td>T06 · Trilha e curso</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>GET /paths/{id}</code> · <code>GET /courses/{id}</code> · <code>POST /modules/{id}/complete</code></td></tr>
-            <tr><td>T07 · Quiz do curso</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>GET /courses/{id}/quiz</code> · <code>POST /courses/{id}/quiz/attempts</code></td></tr>
-            <tr><td>T08 · Meu time</td><td data-r="Quem usa">Gestor</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET /team/progress</code> · <code>GET /team/mood</code></td></tr>
-            <tr><td>T09 · Pessoas</td><td data-r="Quem usa">RH</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET/POST /people</code> · <code>PUT /people/{id}</code> · <code>PATCH /people/{id}/status</code></td></tr>
-            <tr><td>T10 · Estrutura</td><td data-r="Quem usa">RH</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>/units</code> · <code>/positions</code> · <code>/teams</code> (GET e POST)</td></tr>
-            <tr><td>T11 · Cursos e trilhas</td><td data-r="Quem usa">RH</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>GET /courses</code> · <code>POST /courses</code> · <code>POST /paths</code> · <code>POST /assignments</code></td></tr>
-            <tr><td>T12 · Conclusão</td><td data-r="Quem usa">RH</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET /reports/completion</code></td></tr>
-            <tr><td>T13 · Cultura</td><td data-r="Quem usa">Todos (RH edita)</td><td data-r="Prioridade"><span class="tag p2">P2</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET /culture</code> · <code>POST /culture</code></td></tr>
-            <tr><td>T14 · Notícias</td><td data-r="Quem usa">Todos (RH publica)</td><td data-r="Prioridade"><span class="tag p2">P2</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>GET /news</code> · <code>POST /news</code></td></tr>
-            <tr><td>T15 · Sugestões</td><td data-r="Quem usa">Todos (RH responde)</td><td data-r="Prioridade"><span class="tag p2">P2</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>POST /suggestions</code> · <code>GET /suggestions/protocol/{code}</code> · <code>GET /suggestions</code> · <code>POST /suggestions/{id}/reply</code></td></tr>
-            <tr><td>T16 · Carreira</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p3">P3</span></td><td data-r="Quem faz">Quem terminar antes</td><td data-r="API"><code>GET /people/me/career</code></td></tr>
-            <tr><td>T17 · Minha conta</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>PUT /auth/password</code></td></tr>
+            <tr><td>T06 · Trilha, curso e quiz</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>GET /paths/{id}</code> · <code>GET /courses/{id}</code> · <code>POST /modules/{id}/complete</code> · <code>GET /courses/{id}/quiz</code> · <code>POST /courses/{id}/quiz/attempts</code></td></tr>
+            <tr><td>T07 · Meu time</td><td data-r="Quem usa">Gestor</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET /team/progress</code> · <code>GET /team/mood</code></td></tr>
+            <tr><td>T08 · Pessoas</td><td data-r="Quem usa">RH</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET/POST /people</code> · <code>PUT /people/{id}</code> · <code>PATCH /people/{id}/status</code> · <code>GET /units</code>, <code>/positions</code>, <code>/teams</code></td></tr>
+            <tr><td>T09 · Conclusão e atribuição</td><td data-r="Quem usa">RH</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET /reports/completion</code> · <code>POST /assignments</code></td></tr>
+            <tr><td>T10 · Cultura e notícias</td><td data-r="Quem usa">Todos (RH publica notícias)</td><td data-r="Prioridade"><span class="tag p2">P2</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>GET /culture</code> · <code>GET /news</code> · <code>POST /news</code></td></tr>
+            <tr><td>T11 · Sugestões</td><td data-r="Quem usa">Todos (RH responde)</td><td data-r="Prioridade"><span class="tag p2">P2</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>POST /suggestions</code> · <code>GET /suggestions/protocol/{code}</code> · <code>GET /suggestions</code> · <code>POST /suggestions/{id}/reply</code></td></tr>
           </tbody>
         </table>
       </div>
@@ -357,29 +352,23 @@
         <table>
           <thead><tr><th>Rota do app</th><th>Tela</th><th>Perfis</th></tr></thead>
           <tbody>
-            <tr><td><code>/login</code></td><td data-r="Tela">T01 · Login</td><td data-r="Perfis">Sem login</td></tr>
+                        <tr><td><code>/login</code></td><td data-r="Tela">T01 · Login</td><td data-r="Perfis">Sem login</td></tr>
             <tr><td><code>/inicio</code></td><td data-r="Tela">T02 · Página inicial</td><td data-r="Perfis">Todos</td></tr>
             <tr><td><code>/organograma</code></td><td data-r="Tela">T03 · Organograma</td><td data-r="Perfis">Todos</td></tr>
             <tr><td><code>/pessoas/:id</code></td><td data-r="Tela">T04 · Perfil da pessoa</td><td data-r="Perfis">Todos</td></tr>
             <tr><td><code>/trilhas</code></td><td data-r="Tela">T05 · Catálogo de trilhas</td><td data-r="Perfis">Todos</td></tr>
-            <tr><td><code>/trilhas/:id</code> e <code>/cursos/:id</code></td><td data-r="Tela">T06 · Trilha e curso</td><td data-r="Perfis">Todos</td></tr>
-            <tr><td><code>/cursos/:id/quiz</code></td><td data-r="Tela">T07 · Quiz do curso</td><td data-r="Perfis">Todos</td></tr>
-            <tr><td><code>/meu-time</code></td><td data-r="Tela">T08 · Meu time</td><td data-r="Perfis">Gestor</td></tr>
-            <tr><td><code>/rh/pessoas</code></td><td data-r="Tela">T09 · Pessoas</td><td data-r="Perfis">RH</td></tr>
-            <tr><td><code>/rh/estrutura</code></td><td data-r="Tela">T10 · Estrutura</td><td data-r="Perfis">RH</td></tr>
-            <tr><td><code>/rh/cursos-e-trilhas</code></td><td data-r="Tela">T11 · Cursos e trilhas</td><td data-r="Perfis">RH</td></tr>
-            <tr><td><code>/rh/conclusao</code></td><td data-r="Tela">T12 · Conclusão</td><td data-r="Perfis">RH</td></tr>
-            <tr><td><code>/cultura</code></td><td data-r="Tela">T13 · Cultura</td><td data-r="Perfis">Todos</td></tr>
-            <tr><td><code>/noticias</code></td><td data-r="Tela">T14 · Notícias</td><td data-r="Perfis">Todos</td></tr>
-            <tr><td><code>/sugestoes</code></td><td data-r="Tela">T15 · Sugestões</td><td data-r="Perfis">Todos (aba Recebidas só para o RH)</td></tr>
-            <tr><td><code>/carreira</code></td><td data-r="Tela">T16 · Carreira</td><td data-r="Perfis">Todos</td></tr>
-            <tr><td>diálogo, sem rota</td><td data-r="Tela">T17 · Minha conta</td><td data-r="Perfis">Todos, pelo avatar</td></tr>
+            <tr><td><code>/trilhas/:id</code>, <code>/cursos/:id</code> e <code>/cursos/:id/quiz</code></td><td data-r="Tela">T06 · Trilha, curso e quiz</td><td data-r="Perfis">Todos</td></tr>
+            <tr><td><code>/meu-time</code></td><td data-r="Tela">T07 · Meu time</td><td data-r="Perfis">Gestor</td></tr>
+            <tr><td><code>/rh/pessoas</code></td><td data-r="Tela">T08 · Pessoas</td><td data-r="Perfis">RH</td></tr>
+            <tr><td><code>/rh/conclusao</code></td><td data-r="Tela">T09 · Conclusão e atribuição</td><td data-r="Perfis">RH</td></tr>
+            <tr><td><code>/cultura-e-noticias</code></td><td data-r="Tela">T10 · Cultura e notícias</td><td data-r="Perfis">Todos</td></tr>
+            <tr><td><code>/sugestoes</code></td><td data-r="Tela">T11 · Sugestões</td><td data-r="Perfis">Todos (aba Recebidas só para o RH)</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2>Comportamento de todas as telas</h2>
-      <p>Para não decidir isso 17 vezes, toda tela segue estas regras:</p>
+      <p>Para não decidir isso 11 vezes, toda tela segue estas regras:</p>
       <div class="tabela fichas">
         <table>
           <thead><tr><th>Situação</th><th>O que a tela faz</th></tr></thead>
@@ -416,8 +405,8 @@
         </div>
       </div>
       <dl class="ficha">
-        <dt>Mostra</dt><dd>Nome do Nexus, campos de e-mail e senha e o botão Entrar. <b>Não existe "criar conta" nem cadastro público:</b> a conta é criada pelo RH (T09), que informa o e-mail e a senha inicial à pessoa. A pessoa só acessa.</dd>
-        <dt>Esqueci a senha</dt><dd>Texto embaixo do botão: "Esqueceu a senha? Fale com o RH." O RH define uma senha nova na T09. Recuperação por e-mail fica para depois do hackathon.</dd>
+        <dt>Mostra</dt><dd>Nome do Nexus, campos de e-mail e senha e o botão Entrar. <b>Não existe "criar conta" nem cadastro público:</b> a conta é criada pelo RH (T08), que informa o e-mail e a senha inicial à pessoa. A pessoa só acessa.</dd>
+        <dt>Esqueci a senha</dt><dd>Texto embaixo do botão: "Esqueceu a senha? Fale com o RH." O RH define uma senha nova na T08. Recuperação por e-mail fica para depois do hackathon.</dd>
         <dt>Ações</dt><dd>Entrar. Com sucesso, guarda o <code>accessToken</code> e vai para a página inicial.</dd>
         <dt>Erros</dt><dd>401: mensagem acima do botão. 422: mensagem embaixo de cada campo, usando <code>fields</code>.</dd>
         <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/auth.md">docs/api/auth.md</a></dd>
@@ -425,7 +414,7 @@
 
       <h2>T02 · Página inicial</h2>
       <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span class="on">Início</span><span>Organograma</span><span>Trilhas</span><span>Cultura</span><span>Notícias</span><span>Sugestões</span></div>
+        <div class="wf-side"><b>Nexus</b><span class="on">Início</span><span>Organograma</span><span>Trilhas</span><span>Cultura e notícias</span><span>Sugestões</span></div>
         <div class="wf-main">
           <div class="wf-top"><span>Olá, Ana <small>Dev Júnior · Produto</small></span><span class="av"></span></div>
           <div class="wf-c w3 humor"><h5>Como você está hoje?</h5><div class="emojis"><span>😞</span><span>🙁</span><span>😐</span><span>🙂</span><span>😄</span></div></div>
@@ -448,7 +437,7 @@
 
       <h2>T03 · Organograma</h2>
       <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span class="on">Organograma</span><span>Trilhas</span><span>Cultura</span><span>Notícias</span><span>Sugestões</span></div>
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span class="on">Organograma</span><span>Trilhas</span><span>Cultura e notícias</span><span>Sugestões</span></div>
         <div class="wf-main org">
           <div class="wf-top"><span>Organograma</span><div class="inp curto">Buscar pessoa…</div></div>
           <div class="arvore">
@@ -476,7 +465,7 @@
 
       <h2>T04 · Perfil da pessoa</h2>
       <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span class="on">Organograma</span><span>Trilhas</span><span>Cultura</span><span>Notícias</span><span>Sugestões</span></div>
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span class="on">Organograma</span><span>Trilhas</span><span>Cultura e notícias</span><span>Sugestões</span></div>
         <div class="wf-main">
           <div class="wf-top"><span>Perfil</span></div>
           <div class="wf-c w3 perfil"><span class="av g"></span><div><h5>Bruno Lima</h5><p>Tech Lead · Produto · Unidade Blumenau</p><p>bruno.lima@empresa.com · gestor: Marcos Prado</p></div></div>
@@ -495,7 +484,7 @@
 
       <h2>T05 · Catálogo de trilhas</h2>
       <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span class="on">Trilhas</span><span>Cultura</span><span>Notícias</span><span>Sugestões</span></div>
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span class="on">Trilhas</span><span>Cultura e notícias</span><span>Sugestões</span></div>
         <div class="wf-main">
           <div class="wf-top"><span>Trilhas</span></div>
           <div class="wf-c w3"><h5>Minhas trilhas</h5>
@@ -515,9 +504,9 @@
         <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/trilhas.md">docs/api/trilhas.md</a></dd>
       </dl>
 
-      <h2>T06 · Trilha e curso</h2>
+      <h2>T06 · Trilha, curso e quiz</h2>
       <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span class="on">Trilhas</span><span>Cultura</span><span>Notícias</span><span>Sugestões</span></div>
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span class="on">Trilhas</span><span>Cultura e notícias</span><span>Sugestões</span></div>
         <div class="wf-main curso">
           <div class="wf-top"><span>Comunicação › Escuta ativa</span><span class="st and">Em andamento</span></div>
           <div class="wf-c modulos"><h5>Módulos</h5><p class="feito">✓ 1. Por que ouvir</p><p class="feito">✓ 2. Perguntas abertas</p><p class="atual">● 3. Escuta ativa</p><p>○ Quiz final (nota mínima 70)</p></div>
@@ -527,14 +516,14 @@
       <dl class="ficha">
         <dt>Trilha</dt><dd><code>/trilhas/:id</code> mostra título, descrição, prazo (se obrigatória) e a lista de cursos em ordem, cada um com status. Clicar num curso abre <code>/cursos/:id</code>.</dd>
         <dt>Curso</dt><dd>Lista de módulos à esquerda e o módulo atual à direita. <b>TEXT</b>: texto. <b>LINK</b>: botão "Abrir link" (nova aba). <b>VIDEO</b>: vídeo do YouTube incorporado (no Flutter web, um <code>HtmlElementView</code> com iframe; se der trabalho, um botão "Assistir" que abre o link).</dd>
-        <dt>Ações</dt><dd>"Marcar como visto e continuar" chama <code>POST /modules/{id}/complete</code> e vai para o próximo módulo. Depois do último módulo, aparece "Fazer o quiz" (T07).</dd>
+        <dt>Ações</dt><dd>"Marcar como visto e continuar" chama <code>POST /modules/{id}/complete</code> e vai para o próximo módulo. Depois do último módulo, aparece "Fazer o quiz", na mesma tela (<code>/cursos/:id/quiz</code>).</dd>
         <dt>Regra</dt><dd>Os módulos podem ser vistos em qualquer ordem; o quiz só libera com todos vistos. Curso concluído = todos os módulos vistos + nota mínima (RN33). Quem calcula é a API.</dd>
         <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/trilhas.md">docs/api/trilhas.md</a></dd>
       </dl>
 
-      <h2>T07 · Quiz do curso</h2>
+      <h3>Quiz, dentro da T06</h3>
       <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span class="on">Trilhas</span><span>Cultura</span><span>Notícias</span><span>Sugestões</span></div>
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span class="on">Trilhas</span><span>Cultura e notícias</span><span>Sugestões</span></div>
         <div class="wf-main">
           <div class="wf-top"><span>Escuta ativa › Quiz final</span><small>nota mínima 70</small></div>
           <div class="wf-c w2"><h5>1. O que é escuta ativa?</h5><p>◉ Ouvir com atenção e confirmar o que entendeu</p><p>○ Responder rápido</p><p>○ Anotar tudo</p>
@@ -550,9 +539,9 @@
         <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/trilhas.md">docs/api/trilhas.md</a></dd>
       </dl>
 
-      <h2>T08 · Meu time (gestor)</h2>
+      <h2>T07 · Meu time (gestor)</h2>
       <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span>Cultura</span><span>Notícias</span><span>Sugestões</span><span class="on">Meu time</span></div>
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span>Cultura e notícias</span><span>Sugestões</span><span class="on">Meu time</span></div>
         <div class="wf-main">
           <div class="wf-top"><span>Meu time · Produto</span></div>
           <div class="wf-c"><h5>Humor médio (7 dias)</h5><p class="grande">🙂 3,9</p><p>com 4 respostas</p></div>
@@ -570,9 +559,9 @@
         <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/trilhas.md">docs/api/trilhas.md</a> · <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/comunicacao.md">docs/api/comunicacao.md</a></dd>
       </dl>
 
-      <h2>T09 · Pessoas (RH)</h2>
+      <h2>T08 · Pessoas (RH)</h2>
       <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span class="sep">RH</span><span class="on">Pessoas</span><span>Estrutura</span><span>Cursos e trilhas</span><span>Conclusão</span></div>
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span class="sep">RH</span><span class="on">Pessoas</span><span>Conclusão</span></div>
         <div class="wf-main">
           <div class="wf-top"><span>Pessoas</span><div class="btn cheio">+ Nova pessoa</div></div>
           <div class="wf-c w2"><div class="inp">Buscar por nome ou e-mail…</div>
@@ -592,101 +581,50 @@
         <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/pessoas.md">docs/api/pessoas.md</a></dd>
       </dl>
 
-      <h2>T10 · Estrutura (RH)</h2>
+      <h2>T09 · Conclusão e atribuição (RH)</h2>
       <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span class="sep">RH</span><span>Pessoas</span><span class="on">Estrutura</span><span>Cursos e trilhas</span><span>Conclusão</span></div>
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span class="sep">RH</span><span>Pessoas</span><span class="on">Conclusão</span></div>
         <div class="wf-main">
-          <div class="wf-top"><span>Estrutura da empresa</span></div>
-          <div class="wf-tabs"><span>Unidades</span><span class="on">Cargos</span><span>Times</span></div>
-          <div class="wf-c w2"><div class="row"><span>Dev Júnior</span><small>próximo: Dev Pleno</small></div><div class="row"><span>Dev Pleno</span><small>próximo: Dev Sênior</small></div><div class="row"><span>Analista de RH</span><small>—</small></div><div class="row"><span>Tech Lead</span><small>—</small></div></div>
-          <div class="wf-c"><h5>Novo cargo</h5><span class="lbl">Nome</span><div class="inp">Designer Pleno</div><span class="lbl">Próximo cargo (opcional)</span><div class="inp">Designer Sênior ▾</div><div class="btn cheio">Adicionar</div></div>
-        </div>
-      </div>
-      <dl class="ficha">
-        <dt>Mostra</dt><dd>Três abas com listas simples: Unidades, Cargos (com o próximo cargo, usado na Carreira) e Times (com o número de pessoas).</dd>
-        <dt>Ações</dt><dd>Adicionar um item por aba (<code>POST /units</code>, <code>/positions</code>, <code>/teams</code>). Sem editar nem excluir no MVP.</dd>
-        <dt>Validação</dt><dd>Nome obrigatório e único: 409 se já existir.</dd>
-        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/pessoas.md">docs/api/pessoas.md</a></dd>
-      </dl>
-
-      <h2>T11 · Cursos e trilhas (RH)</h2>
-      <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span class="sep">RH</span><span>Pessoas</span><span>Estrutura</span><span class="on">Cursos e trilhas</span><span>Conclusão</span></div>
-        <div class="wf-main">
-          <div class="wf-top"><span>Cursos e trilhas</span></div>
-          <div class="wf-tabs"><span class="on">Novo curso</span><span>Nova trilha</span><span>Atribuir</span></div>
-          <div class="wf-c w2"><span class="lbl">Título</span><div class="inp">Segurança da informação</div><span class="lbl">Nota mínima do quiz</span><div class="inp curto">70</div>
-            <h5>Módulos</h5><div class="row"><span>1. Senhas fortes</span><span class="st">TEXT</span></div><div class="row"><span>2. Phishing na prática</span><span class="st">VIDEO</span></div><div class="btn out">+ Módulo</div>
-            <h5>Perguntas do quiz</h5><div class="row"><span>1. O que é phishing? (3 opções, certa: B)</span><span class="st">editar</span></div><div class="btn out">+ Pergunta</div>
-            <div class="btn cheio">Salvar curso</div></div>
-          <div class="wf-c"><h5>Atribuir trilha</h5><span class="lbl">Trilha</span><div class="inp">Segurança da informação ▾</div><span class="lbl">Para</span><div class="inp">Time Produto ▾</div><span class="lbl">Prazo</span><div class="inp">20/12/2026</div><div class="btn cheio">Atribuir</div></div>
-        </div>
-      </div>
-      <dl class="ficha">
-        <dt>Novo curso</dt><dd>Título, descrição, nota mínima, módulos em ordem (tipo, título, conteúdo) e perguntas (enunciado, de 2 a 5 opções, qual é a certa). Tudo vai num único <code>POST /courses</code>.</dd>
-        <dt>Nova trilha</dt><dd>Título, descrição, cursos em ordem (escolhidos da lista), "aberta no catálogo" e "é a trilha de onboarding" (com prazo em dias). <code>POST /paths</code>.</dd>
-        <dt>Atribuir</dt><dd>Trilha + uma pessoa ou um time + prazo. Sempre obrigatória. <code>POST /assignments</code>; quem já tem a trilha é ignorado, e a resposta diz quantas pessoas receberam.</dd>
-        <dt>Validação</dt><dd>Curso com pelo menos 1 módulo e 1 pergunta; trilha com pelo menos 1 curso; prazo no futuro.</dd>
-        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/trilhas.md">docs/api/trilhas.md</a></dd>
-      </dl>
-
-      <h2>T12 · Conclusão (RH)</h2>
-      <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span class="sep">RH</span><span>Pessoas</span><span>Estrutura</span><span>Cursos e trilhas</span><span class="on">Conclusão</span></div>
-        <div class="wf-main">
-          <div class="wf-top"><span>Conclusão das trilhas</span><div class="inp curto">Time: todos ▾</div></div>
+          <div class="wf-top"><span>Conclusão das trilhas</span><div class="btn cheio">Atribuir trilha</div></div>
           <div class="wf-c"><h5>Concluídas</h5><p class="grande">72%</p></div>
           <div class="wf-c"><h5>Atrasadas</h5><p class="grande">3</p></div>
-          <div class="wf-c"><h5>Em andamento</h5><p class="grande">9</p></div>
+          <div class="wf-c"><h5>Atribuir trilha</h5><span class="lbl">Trilha</span><div class="inp">Segurança da informação ▾</div><span class="lbl">Para</span><div class="inp">Time Produto ▾</div><span class="lbl">Prazo</span><div class="inp">20/12/2026</div><div class="btn cheio">Atribuir</div></div>
           <div class="wf-c w3"><div class="row tab cab"><span>Pessoa</span><span>Trilha</span><span>Prazo</span><span>Status</span></div>
-            <div class="row tab"><span>Ana Souza</span><span>Onboarding</span><span>20/12</span><span class="st and">Em andamento</span></div>
+            <div class="row tab"><span>Ana Souza</span><span>Primeiros passos</span><span>31/12</span><span class="st and">Em andamento</span></div>
             <div class="row tab"><span>Diego Rocha</span><span>Segurança</span><span>05/12</span><span class="st atr">Atrasada</span></div>
             <div class="row tab"><span>Rafael Costa</span><span>Comunicação</span><span>—</span><span class="st ok">Concluída</span></div></div>
         </div>
       </div>
       <dl class="ficha">
-        <dt>Mostra</dt><dd>Três números do topo e a tabela pessoa × trilha com prazo e status. Atrasadas primeiro. Nunca mostra notas (RN20).</dd>
-        <dt>Ações</dt><dd>Filtrar por time (<code>GET /reports/completion?teamId=</code>). Clicar no nome abre o perfil.</dd>
+        <dt>Mostra</dt><dd>Concluídas e atrasadas no topo e a tabela pessoa × trilha com prazo e status. Atrasadas primeiro. Nunca mostra notas (RN20). Filtro por time (<code>GET /reports/completion?teamId=</code>).</dd>
+        <dt>Atribuir trilha</dt><dd>O botão abre o painel: trilha + uma pessoa ou um time + prazo. Sempre obrigatória. <code>POST /assignments</code>; quem já tem a trilha é ignorado, e a resposta diz quantas pessoas receberam. A tabela recarrega.</dd>
+        <dt>Cursos e trilhas</dt><dd>Vêm dos dados de exemplo. Não há tela para o RH criar cursos, trilhas, unidades, cargos ou times no MVP.</dd>
         <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/trilhas.md">docs/api/trilhas.md</a></dd>
       </dl>
 
-      <h2>T13 · Cultura</h2>
+      <h2>T10 · Cultura e notícias</h2>
       <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span class="on">Cultura</span><span>Notícias</span><span>Sugestões</span></div>
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span class="on">Cultura e notícias</span><span>Sugestões</span></div>
         <div class="wf-main">
-          <div class="wf-top"><span>Nossa cultura</span><div class="btn out">+ Adicionar (RH)</div></div>
+          <div class="wf-top"><span>Cultura e notícias</span><div class="btn cheio">Publicar notícia (RH)</div></div>
           <div class="wf-c"><h5>Transparência</h5><p>Falamos abertamente sobre decisões e erros.</p></div>
           <div class="wf-c"><h5>Aprender sempre</h5><p>Todo mundo ensina e todo mundo aprende.</p></div>
           <div class="wf-c"><h5>Cliente no centro</h5><p>Cada entrega começa pelo problema do cliente.</p></div>
-          <div class="wf-c w3"><h5>Políticas</h5><div class="row"><span>Código de conduta</span><span class="btn out">Baixar PDF</span></div><div class="row"><span>Política de home office</span><span class="btn out">Baixar PDF</span></div></div>
-        </div>
-      </div>
-      <dl class="ficha">
-        <dt>Mostra</dt><dd>Valores (<code>VALUE</code>) em cartões e políticas (<code>POLICY</code>) em lista, com o resumo e o botão para baixar o documento.</dd>
-        <dt>Ações</dt><dd>RH: "+ Adicionar" abre um formulário (tipo, título, texto, link do arquivo). O arquivo é um link (ex.: PDF no próprio <code>docs/</code> ou no Drive); não há upload no MVP.</dd>
-        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/comunicacao.md">docs/api/comunicacao.md</a></dd>
-      </dl>
-
-      <h2>T14 · Notícias</h2>
-      <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span>Cultura</span><span class="on">Notícias</span><span>Sugestões</span></div>
-        <div class="wf-main">
-          <div class="wf-top"><span>Notícias</span><div class="btn cheio">Publicar (RH)</div></div>
-          <div class="wf-c w2"><h5>Novo programa de mentoria</h5><small>09/12/2026 · Carla Mendes · Empresa toda</small><p>A partir de janeiro, cada pessoa nova terá um mentor…</p>
+          <div class="wf-c w2"><h5>Notícias</h5><h5>Novo programa de mentoria</h5><small>09/12/2026 · Carla Mendes · Empresa toda</small><p>A partir de janeiro, cada pessoa nova terá um mentor…</p>
             <h5>Atualização da política de home office</h5><small>08/12/2026 · Carla Mendes · Empresa toda</small><p>Os dias presenciais passam a ser…</p></div>
-          <div class="wf-c"><h5>Publicar notícia</h5><span class="lbl">Título</span><div class="inp">Workshop de feedback</div><span class="lbl">Texto</span><div class="inp area">Na sexta, às 10h…</div><span class="lbl">Público</span><div class="inp">Time Produto ▾</div><div class="btn cheio">Publicar</div></div>
+          <div class="wf-c"><h5>Políticas</h5><div class="row"><span>Código de conduta</span><span class="btn out">Baixar</span></div><div class="row"><span>Home office</span><span class="btn out">Baixar</span></div></div>
         </div>
       </div>
       <dl class="ficha">
-        <dt>Mostra</dt><dd>As notícias que a pessoa pode ver (empresa toda ou um dos seus times), da mais nova para a mais antiga, com o texto completo.</dd>
-        <dt>Ações</dt><dd>RH: "Publicar" abre o formulário ao lado; confirma antes de enviar (<code>POST /news</code>). Sem rascunho, agendamento ou edição.</dd>
-        <dt>Validação</dt><dd>Título até 150 caracteres e texto obrigatórios. Público: "Empresa toda" (vai como <code>teamId: null</code>) ou um time.</dd>
+        <dt>Mostra</dt><dd>No topo, os valores (<code>VALUE</code>) em cartões. Embaixo, o feed de notícias que a pessoa pode ver (empresa toda ou um dos seus times), da mais nova para a mais antiga, e ao lado as políticas (<code>POLICY</code>) com o botão para baixar.</dd>
+        <dt>Ações</dt><dd>RH: "Publicar notícia" abre um diálogo com título, texto e público ("Empresa toda" = <code>teamId: null</code>, ou um time); confirma antes de enviar (<code>POST /news</code>). Sem rascunho, agendamento ou edição.</dd>
+        <dt>Cultura</dt><dd>Valores e políticas vêm dos dados de exemplo; não há formulário para editá-los no MVP. O documento é um link (sem upload).</dd>
         <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/comunicacao.md">docs/api/comunicacao.md</a></dd>
       </dl>
 
-      <h2>T15 · Sugestões</h2>
+      <h2>T11 · Sugestões</h2>
       <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span>Cultura</span><span>Notícias</span><span class="on">Sugestões</span></div>
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span>Cultura e notícias</span><span class="on">Sugestões</span></div>
         <div class="wf-main">
           <div class="wf-top"><span>Sugestões</span></div>
           <div class="wf-tabs"><span class="on">Enviar</span><span>Acompanhar</span><span>Recebidas (RH)</span></div>
@@ -702,41 +640,6 @@
         <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/comunicacao.md">docs/api/comunicacao.md</a></dd>
       </dl>
 
-      <h2>T16 · Carreira <span class="tag p3">P3</span></h2>
-      <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span>Cultura</span><span>Notícias</span><span>Sugestões</span></div>
-        <div class="wf-main">
-          <div class="wf-top"><span>Minha carreira</span></div>
-          <div class="wf-c w3 carreira"><span class="st and">Dev Júnior · hoje</span><b>→</b><span class="st">Dev Pleno · próximo</span></div>
-          <div class="wf-c w3"><h5>Trilhas exigidas para Dev Pleno</h5><div class="row"><span>✓ Primeiros passos</span><span class="st ok">Concluída</span></div><div class="row"><span>○ Arquitetura de software</span><span class="st">Não iniciada</span></div><div class="row"><span>○ Comunicação</span><span class="st and">Em andamento</span></div></div>
-        </div>
-      </div>
-      <dl class="ficha">
-        <dt>Mostra</dt><dd>Cargo atual, próximo cargo (<code>positions.next_position_id</code>) e as trilhas exigidas para ele (<code>position_paths</code>), com status. No MVP, essas ligações vêm dos dados de exemplo.</dd>
-        <dt>Quando</dt><dd>Só se as telas P1 e P2 estiverem prontas. Não entra no menu até lá.</dd>
-        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/trilhas.md">docs/api/trilhas.md</a></dd>
-      </dl>
-
-      <h2>T17 · Minha conta</h2>
-      <div class="wf sem-menu">
-        <div class="wf-centro escuro">
-          <div class="wf-c wf-login">
-            <h5>Minha conta</h5>
-            <p>Ana Souza · ana.souza@empresa.com</p><p>Dev Júnior · Produto</p>
-            <span class="lbl">Senha atual</span><div class="inp">••••••••</div>
-            <span class="lbl">Nova senha</span><div class="inp">••••••••</div>
-            <span class="lbl">Confirmar nova senha</span><div class="inp">••••••••</div>
-            <div class="btn cheio">Trocar senha</div>
-            <div class="btn out">Sair</div>
-          </div>
-        </div>
-      </div>
-      <dl class="ficha">
-        <dt>Abre</dt><dd>Pelo avatar na barra superior, como diálogo sobre a tela atual.</dd>
-        <dt>Ações</dt><dd>"Trocar senha" (<code>PUT /auth/password</code>): sucesso fecha o diálogo com o aviso "Senha alterada". "Sair" apaga o token e vai para <code>/login</code> (não precisa de rota na API).</dd>
-        <dt>Validação</dt><dd>Nova senha com 8 caracteres ou mais e igual à confirmação (conferido na tela). Senha atual errada: 422 <code>INVALID_CURRENT_PASSWORD</code>, mostrado embaixo do campo.</dd>
-        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/auth.md">docs/api/auth.md</a></dd>
-      </dl>
     </section>
 
     <!-- API e dados -->
@@ -770,27 +673,25 @@
           <tbody>
             <tr><td><code>POST /auth/login</code></td><td data-r="Quem pode">Aberta</td><td data-r="Para quê">Devolve o token e os dados do usuário</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>GET /auth/me</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Dados do usuário logado, ao reabrir o app</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>PUT /auth/password</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Trocar a própria senha, informando a atual</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>GET /home</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Todos os blocos da página inicial</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>GET /org-chart</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Árvore de pessoas pelo gestor direto</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>GET /people/{id}</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Perfil, filtrado conforme quem pede</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>PUT /people/{id}/responsibilities</code></td><td data-r="Quem pode">Gestor direto</td><td data-r="Para quê">Troca a lista de responsabilidades</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>GET /people</code> · <code>POST /people</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Lista com busca e cadastro com senha inicial (atribui o onboarding)</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>PUT /people/{id}</code> · <code>PATCH /people/{id}/status</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Edição (inclusive nova senha) e ativar ou inativar</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>GET/POST /units</code>, <code>/positions</code>, <code>/teams</code></td><td data-r="Quem pode">Todos leem, RH cria</td><td data-r="Para quê">Estrutura da empresa e opções dos formulários</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>GET /units</code>, <code>/positions</code>, <code>/teams</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Opções dos formulários e filtros (vêm dos dados de exemplo)</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>GET /paths</code> · <code>GET /paths/{id}</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Minhas trilhas e trilhas abertas, e detalhe com cursos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>POST /paths/{id}/enroll</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Inscrição numa trilha aberta, sem prazo (RN42)</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>GET /courses/{id}</code> · <code>POST /modules/{id}/complete</code></td><td data-r="Quem pode">Quem tem a trilha</td><td data-r="Para quê">Conteúdo do curso e marcar módulo visto</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>GET /courses/{id}/quiz</code> · <code>POST /courses/{id}/quiz/attempts</code></td><td data-r="Quem pode">Quem tem a trilha</td><td data-r="Para quê">Perguntas (sem a resposta certa) e correção com nota</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>GET /courses</code> · <code>POST /courses</code> · <code>POST /paths</code> · <code>POST /assignments</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Criar curso, montar trilha e atribuir com prazo</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>POST /assignments</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Atribuir trilha a uma pessoa ou time, com prazo</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>GET /team/progress</code> · <code>GET /team/mood</code></td><td data-r="Quem pode">Gestor</td><td data-r="Para quê">Progresso dos diretos e humor médio (mínimo de 3)</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>GET /reports/completion</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Status por pessoa e trilha, sem notas</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>POST /moods</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Humor do dia, de 1 a 5 (409 se já registrou)</td><td data-r="Prioridade"><span class="tag p2">P2</span></td></tr>
-            <tr><td><code>GET /culture</code> · <code>POST /culture</code></td><td data-r="Quem pode">Todos leem, RH cria</td><td data-r="Para quê">Valores e políticas</td><td data-r="Prioridade"><span class="tag p2">P2</span></td></tr>
+            <tr><td><code>GET /culture</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Valores e políticas (vêm dos dados de exemplo)</td><td data-r="Prioridade"><span class="tag p2">P2</span></td></tr>
             <tr><td><code>GET /news</code> · <code>POST /news</code></td><td data-r="Quem pode">Todos leem, RH publica</td><td data-r="Para quê">Feed filtrado pelo público</td><td data-r="Prioridade"><span class="tag p2">P2</span></td></tr>
             <tr><td><code>POST /suggestions</code> · <code>GET /suggestions/protocol/{code}</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Enviar e acompanhar pelo protocolo</td><td data-r="Prioridade"><span class="tag p2">P2</span></td></tr>
             <tr><td><code>GET /suggestions</code> · <code>POST /suggestions/{id}/reply</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Ver as recebidas e responder</td><td data-r="Prioridade"><span class="tag p2">P2</span></td></tr>
-            <tr><td><code>GET /people/me/career</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Cargo atual, próximo e trilhas exigidas</td><td data-r="Prioridade"><span class="tag p3">P3</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -829,7 +730,7 @@
             <tr><td><code>assignments</code></td><td data-r="Campos">id, user_id, path_id, mandatory, due_date, origin (AUTO, RH ou SELF), assigned_at</td></tr>
             <tr><td><code>module_progress</code> · <code>quiz_attempts</code></td><td data-r="Campos">progress: user_id, module_id, completed_at · attempts: id, user_id, course_id, score, passed, created_at</td></tr>
             <tr><td><code>course_completions</code></td><td data-r="Campos">user_id, course_id, completed_at; gravada quando todos os módulos foram vistos e há tentativa aprovada (RN33)</td></tr>
-            <tr><td><code>position_paths</code></td><td data-r="Campos">position_id, path_id: trilhas exigidas para chegar a um cargo (Carreira, P3)</td></tr>
+            <tr><td><code>position_paths</code></td><td data-r="Campos">position_id, path_id: trilhas exigidas por cargo (reservada para a carreira, fora do MVP)</td></tr>
             <tr><td><code>news</code></td><td data-r="Campos">id, title, body, team_id (vazio = empresa toda), author_id, published_at</td></tr>
             <tr><td><code>moods</code></td><td data-r="Campos">id, user_id, day, value (1 a 5); único por user_id + day</td></tr>
             <tr><td><code>suggestions</code></td><td data-r="Campos">id, protocol, text, anonymous, author_id (vazio quando anônima, RN31), reply, replied_at, created_at</td></tr>
@@ -1035,31 +936,31 @@ JWT_SECRET=uma-frase-longa-com-mais-de-32-caracteres</code></pre>
           <thead><tr><th>Bloco</th><th>Gabriel · back-end</th><th>Fernando · telas</th><th>Carlos · telas</th><th>Carimo · integração e testes</th><th>Bernardo · produto</th></tr></thead>
           <tbody>
             <tr><td>09/12 manhã</td>
-              <td data-r="Gabriel">Projeto Spring Boot, <code>V1__schema.sql</code> copiado de <code>docs/banco/</code>, login com JWT, erros padrão, <code>GET /auth/me</code> e <code>PUT /auth/password</code></td>
+              <td data-r="Gabriel">Projeto Spring Boot, <code>V1__schema.sql</code> copiado de <code>docs/banco/</code>, login com JWT, erros padrão e <code>GET /auth/me</code></td>
               <td data-r="Fernando">Projeto Flutter, tema, esqueleto com menu, rotas, cliente HTTP e T01 Login com mock</td>
-              <td data-r="Carlos">Componentes comuns (cartão, etiqueta, barra, lista vazia) e T10 Estrutura com mock</td>
+              <td data-r="Carlos">Componentes comuns (cartão, etiqueta, barra, lista vazia) e a lista da T08 Pessoas com mock</td>
               <td data-r="Carimo"><code>docker-compose.yml</code> (MySQL, API, app), <code>.env.example</code> e CI de build</td>
               <td data-r="Bernardo">Entregas do Dia 03, <code>V2__dados_exemplo.sql</code> com pessoas e organograma, revisar PRs</td></tr>
             <tr><td>09/12 tarde</td>
-              <td data-r="Gabriel">Pessoas, estrutura, hierarquia sem ciclos (com teste), organograma, perfil e responsabilidades</td>
+              <td data-r="Gabriel">Pessoas, listas de unidades, cargos e times, hierarquia sem ciclos (com teste), organograma, perfil e responsabilidades</td>
               <td data-r="Fernando">T02 Página inicial com o mock do contrato e registro de humor</td>
-              <td data-r="Carlos">T03 Organograma, T04 Perfil e T09 Pessoas com mock</td>
+              <td data-r="Carlos">T03 Organograma, T04 Perfil e o formulário da T08 Pessoas com mock</td>
               <td data-r="Carimo">Ambiente de demonstração no ar; ligar T01 à API real e testar login dos três perfis</td>
-              <td data-r="Bernardo">Contratos de pessoas e organograma revisados; cursos e trilhas de exemplo</td></tr>
+              <td data-r="Bernardo">Contratos revisados; cursos, trilhas, cultura e estrutura nos dados de exemplo</td></tr>
             <tr><td>10/12 manhã</td>
-              <td data-r="Gabriel">Cursos, módulos, quiz, trilhas, atribuições, onboarding automático e progresso (com testes)</td>
-              <td data-r="Fernando">T05 Catálogo, T06 Trilha e curso e T07 Quiz</td>
-              <td data-r="Carlos">T08 Meu time e T12 Conclusão</td>
-              <td data-r="Carimo">Ligar T03, T04, T09 e T10 à API; testar permissões (403) com cada perfil</td>
+              <td data-r="Gabriel">Leitura de trilhas e cursos, módulos, quiz, atribuições, onboarding automático e progresso (com testes)</td>
+              <td data-r="Fernando">T05 Catálogo e T06 Trilha, curso e quiz</td>
+              <td data-r="Carlos">T07 Meu time e T09 Conclusão e atribuição</td>
+              <td data-r="Carimo">Ligar T03, T04 e T08 à API; testar permissões (403) com cada perfil</td>
               <td data-r="Bernardo">Testar o fluxo de pessoas e organograma; revisar PRs</td></tr>
             <tr><td>10/12 tarde</td>
-              <td data-r="Gabriel"><code>GET /home</code> completo, notícias, humor e sugestões</td>
-              <td data-r="Fernando">T11 Cursos e trilhas (RH) e T14 Notícias</td>
-              <td data-r="Carlos">T13 Cultura e T15 Sugestões</td>
-              <td data-r="Carimo">Ligar T02 e as telas de trilhas à API; backup do banco de demonstração</td>
+              <td data-r="Gabriel"><code>GET /home</code> completo, cultura, notícias, humor e sugestões</td>
+              <td data-r="Fernando">T10 Cultura e notícias</td>
+              <td data-r="Carlos">T11 Sugestões</td>
+              <td data-r="Carimo">Ligar T02, T05, T06, T07 e T09 à API; backup do banco de demonstração</td>
               <td data-r="Bernardo">Testar trilhas; primeira versão do roteiro da apresentação</td></tr>
             <tr><td>11/12 manhã</td>
-              <td data-r="Gabriel">T16 Carreira se der tempo; correções; Swagger revisado</td>
+              <td data-r="Gabriel">Correções e Swagger revisado</td>
               <td data-r="Fernando">Ajustes visuais e estados de carregando e erro</td>
               <td data-r="Carlos">Ajustes visuais e listas vazias</td>
               <td data-r="Carimo">Versão final congelada e publicada até o meio-dia</td>
@@ -1125,7 +1026,7 @@ docs: adiciona contrato da API de trilhas</code></pre>
 
       <h2>Produto e regras</h2>
       <dl class="faq">
-        <dt>Uma pessoa pode criar a própria conta?</dt><dd>Não. Só o RH cadastra, já com a senha inicial. A pessoa só faz login. Quem esquece a senha fala com o RH, que define outra na T09.</dd>
+        <dt>Uma pessoa pode criar a própria conta?</dt><dd>Não. Só o RH cadastra, já com a senha inicial. A pessoa só faz login. Quem esquece a senha fala com o RH, que define outra na T08. Não existe troca de senha pelo próprio usuário no MVP.</dd>
         <dt>Qual é a diferença entre os perfis?</dt><dd>COLABORADOR vê o que é dele e da empresa. GESTOR vê tudo isso mais o time direto (progresso sem notas e humor médio). RH administra pessoas, estrutura, cursos, trilhas, notícias, cultura e sugestões, e vê o status de conclusão de todos (sem notas).</dd>
         <dt>Uma pessoa pode ter dois perfis?</dt><dd>Não. Cada usuário tem um <code>role</code>. Quem é RH e gestor ao mesmo tempo fica como RH no MVP.</dd>
         <dt>Quem conta como "time" do gestor?</dt><dd>Só os subordinados diretos, ou seja, quem tem <code>manager_id</code> igual ao id do gestor. Não inclui os subordinados dos subordinados.</dd>
@@ -1157,12 +1058,12 @@ docs: adiciona contrato da API de trilhas</code></pre>
         <dt>A API ainda não está pronta. Como faço a tela?</dt><dd>Com <code>--dart-define=USE_MOCK=true</code> o service lê o JSON de <code>assets/mock/</code>, copiado do contrato. Quando a rota fica pronta, a mesma tela passa a usar a API.</dd>
         <dt>Preciso seguir o esboço pixel a pixel?</dt><dd>Não. O esboço define o conteúdo e a posição; cores, fontes e medidas vêm do padrão visual. Se achar um jeito melhor, mostre ao Fernando antes de mudar.</dd>
         <dt>A tela precisa funcionar no celular?</dt><dd>Não. O foco é computador (a partir de 1280 px de largura). Só não pode quebrar em telas menores de notebook.</dd>
-        <dt>Onde fica o botão de sair?</dt><dd>Em "Minha conta" (T17), aberta pelo avatar.</dd>
+        <dt>Onde fica o botão de sair?</dt><dd>No menu do avatar, na barra superior.</dd>
       </dl>
 
       <h2>Equipe e processo</h2>
       <dl class="faq">
-        <dt>Terminei a minha parte antes. E agora?</dt><dd>Avise no grupo. A ordem é: ajudar a destravar quem está atrasado num P1, depois testes, depois P3 (Carreira).</dd>
+        <dt>Terminei a minha parte antes. E agora?</dt><dd>Avise no grupo. A ordem é: ajudar a destravar quem está atrasado num P1, depois testes e ajustes visuais.</dd>
         <dt>Quem aprova o meu PR?</dt><dd>O Bernardo. PR pequeno e com descrição clara é revisado mais rápido.</dd>
         <dt>Encontrei um erro no código de outra pessoa.</dt><dd>Avise a pessoa. Se ela não puder corrigir, abra uma branch <code>fix/…</code> a partir da <code>develop</code>.</dd>
         <dt>Algo neste plano está errado ou faltando.</dt><dd>Fale com o Bernardo. A correção vem para cá num PR, para todo mundo continuar seguindo o mesmo documento.</dd>

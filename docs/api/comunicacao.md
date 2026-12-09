@@ -1,6 +1,6 @@
 # Humor, cultura, notícias e sugestões
 
-Endereço: `http://localhost:8080/api/v1` · Convenções e erros: [README.md](README.md) · Telas: T02, T08, T13, T14, T15
+Endereço: `http://localhost:8080/api/v1` · Convenções e erros: [README.md](README.md) · Telas: T02, T07, T10, T11
 
 Todas as rotas exigem `Authorization: Bearer $TOKEN`. Sem token ou com token vencido: `401 UNAUTHORIZED`. Perfil sem permissão: `403 FORBIDDEN` (formato no README).
 
@@ -50,7 +50,7 @@ O app trata como sucesso: mostra o agradecimento.
 
 ## 2. Humor médio do time: `GET /team/mood`
 
-**Quem pode:** quem tem equipe direta ativa (perfil `GESTOR`). Tela T08.
+**Quem pode:** quem tem equipe direta ativa (perfil `GESTOR`). Tela T07.
 
 Média dos registros dos **subordinados diretos** (sem o próprio gestor) nos **últimos 7 dias**, contando hoje. O período é fixo, sem parâmetro. Os valores de cada pessoa nunca são devolvidos. Com menos de **3 respostas** no período, a média não aparece (RN28).
 
@@ -92,9 +92,11 @@ O app mostra "Poucas respostas para exibir".
 
 ---
 
-## 3. Cultura: `GET /culture` e `POST /culture`
+## 3. Cultura: `GET /culture`
 
-**Quem pode:** `GET` todos; `POST` só RH (RF18). Tela T13.
+No MVP, valores e políticas vêm dos dados de exemplo; não há formulário para o RH adicioná-los.
+
+**Quem pode:** todos (RF18). Tela T10, seção Cultura.
 
 ### `GET /culture`
 ```bash
@@ -122,55 +124,9 @@ curl -X GET "http://localhost:8080/api/v1/culture" -H "Authorization: Bearer $TO
 - `values`: itens `VALUE`, em ordem de criação. `policies`: itens `POLICY`, mais novos primeiro.
 - `fileUrl` pode ser `null`. Não há upload no MVP: o RH informa um link para o documento, e o app mostra o botão "Baixar documento" quando ele existe.
 
-### `POST /culture`
-```bash
-curl -X POST "http://localhost:8080/api/v1/culture" \
-  -H "Authorization: Bearer $TOKEN_CARLA" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "kind": "POLICY",
-    "title": "Política de férias",
-    "body": "Como pedir férias e com quanta antecedência.",
-    "fileUrl": "https://exemplo.com/politicas/ferias.pdf"
-  }'
-```
-
-**Corpo**
-| Campo | Tipo | Regra |
-|---|---|---|
-| `kind` | enum | Obrigatório: `VALUE` ou `POLICY` |
-| `title` | texto | Obrigatório, 2 a 150 caracteres |
-| `body` | texto | Obrigatório, até 2000 caracteres |
-| `fileUrl` | texto ou `null` | URL `https://`. Só faz sentido em `POLICY` |
-
-**201 Created**
-```json
-{
-  "id": 4,
-  "kind": "POLICY",
-  "title": "Política de férias",
-  "body": "Como pedir férias e com quanta antecedência.",
-  "fileUrl": "https://exemplo.com/politicas/ferias.pdf",
-  "createdAt": "2026-12-09T15:20:00-03:00"
-}
-```
-Uma política nova aparece por 7 dias nas pendências da página inicial (`pendingActions`, tipo `POLICY`).
-
-**422 Unprocessable Entity**
-```json
-{
-  "code": "VALIDATION_ERROR",
-  "message": "Verifique os campos informados.",
-  "fields": { "kind": "Escolha valor ou política", "fileUrl": "Digite um link válido" }
-}
-```
-**403 Forbidden** (`POST` por quem não é RH)
-
----
-
 ## 4. Notícias: `GET /news` e `POST /news`
 
-**Quem pode:** `GET` todos; `POST` só RH (RF21, RF22). Tela T14.
+**Quem pode:** `GET` todos; `POST` só RH (RF21, RF22). Tela T10, seção Notícias.
 
 Cada notícia vai para a empresa toda (`teamId: null`) ou para um time. Sem agendamento e sem rascunho: publicou, aparece.
 
@@ -253,7 +209,7 @@ curl -X POST "http://localhost:8080/api/v1/news" \
 
 ## 5. Enviar sugestão: `POST /suggestions`
 
-**Quem pode:** todos (RF26). Tela T15.
+**Quem pode:** todos (RF26). Tela T11.
 
 Toda sugestão recebe um **código de protocolo** para acompanhar a resposta. Quando `anonymous` é `true`, o autor **não é gravado** no banco (`author_id` fica vazio, RN31 e RNF18): nem o RH nem o banco conseguem saber quem enviou. Não existe rota para listar as sugestões do próprio autor: a resposta só é consultada pelo protocolo, para sugestões anônimas e identificadas. O app deve deixar claro que, sem o protocolo, não dá para ver a resposta.
 
@@ -300,7 +256,7 @@ curl -X POST "http://localhost:8080/api/v1/suggestions" \
 
 ## 6. Acompanhar pelo protocolo: `GET /suggestions/protocol/{code}`
 
-**Quem pode:** qualquer usuário logado que tenha o código (RF27). Tela T15, campo "Acompanhar sugestão".
+**Quem pode:** qualquer usuário logado que tenha o código (RF27). Tela T11, campo "Acompanhar sugestão".
 
 A busca não diferencia maiúsculas. A resposta nunca traz o autor.
 
@@ -331,7 +287,7 @@ Sem resposta ainda: `"status": "OPEN"`, `"reply": null`, `"repliedAt": null`.
 
 ## 7. Sugestões recebidas: `GET /suggestions`
 
-**Quem pode:** RH. Tela T15, aba "Recebidas".
+**Quem pode:** RH. Tela T11, aba "Recebidas".
 
 **Parâmetros (opcionais)**
 | Parâmetro | Exemplo | Efeito |
@@ -378,7 +334,7 @@ curl -X GET "http://localhost:8080/api/v1/suggestions?status=OPEN" -H "Authoriza
 
 ## 8. Responder sugestão: `POST /suggestions/{id}/reply`
 
-**Quem pode:** RH (RF27). Tela T15, aba "Recebidas".
+**Quem pode:** RH (RF27). Tela T11, aba "Recebidas".
 
 Grava a resposta e muda o status para `ANSWERED`. Responder de novo substitui a resposta anterior e atualiza `repliedAt`.
 

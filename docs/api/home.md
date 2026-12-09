@@ -129,13 +129,13 @@ Uma pessoa `RH` que também tem equipe direta recebe os dois cartões preenchido
 | `type` | `targetId` | Para onde o app leva |
 |---|---|---|
 | `MODULE` | id do módulo (`courseId` vem preenchido) | T06, no curso `courseId`, aberto no módulo |
-| `POLICY` | id do item de cultura (`courseId` é `null`) | T13 Cultura |
+| `POLICY` | id do item de cultura (`courseId` é `null`) | T10 Cultura |
 
 Observações:
 - Blocos de lista sem dados voltam como `[]`, nunca omitidos. Blocos de objeto sem dados voltam como `null`.
 - `label` já vem pronto ("Hoje", "Seg 9h", "Até 31/12") para simplificar o front no MVP.
 - Depois de `POST /moods`, o app não precisa recarregar a página: basta trocar os botões pelo agradecimento.
-- Clicar num contato ou num destaque abre o perfil (T04) pelo `id`. Clicar numa notícia abre T14.
+- Clicar num contato ou num destaque abre o perfil (T04) pelo `id`. Clicar numa notícia abre T10.
 
 **401 Unauthorized** (token ausente, inválido ou expirado: o front volta para a tela de login)
 ```json

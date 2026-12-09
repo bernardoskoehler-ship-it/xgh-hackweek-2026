@@ -1,13 +1,13 @@
 # Trilhas, cursos, quiz e progresso
 
-Endereço: `http://localhost:8080/api/v1` · Convenções e erros: [README.md](README.md) · Telas: T05, T06, T07, T08, T11, T12, T16
+Endereço: `http://localhost:8080/api/v1` · Convenções e erros: [README.md](README.md) · Telas: T05, T06, T07, T09
 
 Todas as rotas exigem `Authorization: Bearer $TOKEN`. Sem token ou com token vencido: `401 UNAUTHORIZED`. Perfil sem permissão: `403 FORBIDDEN` (formato no README).
 
 ## Como as peças se encaixam
 
 - Um **curso** tem **módulos** em ordem (texto, link ou vídeo incorporado) e um **quiz** com nota mínima (RF29).
-- Uma **trilha** é uma sequência de cursos (RF31).
+- Uma **trilha** é uma sequência de cursos (RF31). No MVP, cursos e trilhas vêm dos dados de exemplo: não há tela para o RH criá-los, só para atribuí-los.
 - Uma **atribuição** liga uma pessoa a uma trilha: obrigatória com prazo (RH ou onboarding automático) ou livre, quando a pessoa se inscreve (RF32 a RF34, RN42).
 - **Curso concluído** = todos os módulos vistos **e** nota mínima no quiz (RN33). A API grava a conclusão em `course_completions`. **Trilha concluída** = todos os cursos concluídos.
 
@@ -246,7 +246,7 @@ Sem corpo.
 
 ## 6. Perguntas do quiz: `GET /courses/{id}/quiz`
 
-**Quem pode:** quem pode ver o curso. Tela T07.
+**Quem pode:** quem pode ver o curso. Tela T06.
 
 **Request**
 ```bash
@@ -291,7 +291,7 @@ curl -X GET "http://localhost:8080/api/v1/courses/4/quiz" -H "Authorization: Bea
 
 ## 7. Enviar respostas: `POST /courses/{id}/quiz/attempts`
 
-**Quem pode:** quem pode ver o curso. Tela T07, botão "Enviar".
+**Quem pode:** quem pode ver o curso. Tela T06, botão "Enviar".
 
 Tentativas ilimitadas. A API guarda cada tentativa em `quiz_attempts` e vale a melhor nota. O quiz só libera com todos os módulos vistos.
 
@@ -355,161 +355,9 @@ curl -X POST "http://localhost:8080/api/v1/courses/4/quiz/attempts" \
 
 ---
 
-## 8. Criar curso: `POST /courses`
+## 8. Atribuir trilha: `POST /assignments`
 
-**Quem pode:** RH (RF29). Tela T11, aba "Cursos".
-
-Cria o curso, os módulos e as perguntas de uma vez. No MVP não há edição de curso.
-
-**Request**
-```bash
-curl -X POST "http://localhost:8080/api/v1/courses" \
-  -H "Authorization: Bearer $TOKEN_CARLA" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "title": "LGPD no dia a dia",
-    "description": "O básico de proteção de dados para todos.",
-    "minScore": 70,
-    "modules": [
-      { "type": "TEXT",  "title": "O que é dado pessoal", "content": "Dado pessoal é qualquer informação..." },
-      { "type": "VIDEO", "title": "Casos reais",          "content": "https://www.youtube.com/embed/xxxxxxxxxxx" }
-    ],
-    "questions": [
-      {
-        "statement": "CPF é um dado pessoal?",
-        "options": ["Sim", "Não"],
-        "correctOption": 0
-      }
-    ]
-  }'
-```
-
-**Corpo**
-| Campo | Tipo | Regra |
-|---|---|---|
-| `title` | texto | Obrigatório, 2 a 150 caracteres |
-| `description` | texto | Opcional, até 1000 caracteres |
-| `minScore` | número | Obrigatório, de 0 a 100 |
-| `modules` | lista | Pelo menos 1. A ordem da lista é a ordem dos módulos |
-| `modules[].type` | enum | `TEXT`, `LINK` ou `VIDEO` |
-| `modules[].title` | texto | Obrigatório, 2 a 150 caracteres |
-| `modules[].content` | texto | Obrigatório. Para `LINK` e `VIDEO`, uma URL `https://` |
-| `questions` | lista | Pelo menos 1 |
-| `questions[].statement` | texto | Obrigatório, até 500 caracteres |
-| `questions[].options` | lista de textos | De 2 a 5 opções |
-| `questions[].correctOption` | número | Índice de uma das opções |
-
-**201 Created**
-```json
-{
-  "id": 6,
-  "title": "LGPD no dia a dia",
-  "description": "O básico de proteção de dados para todos.",
-  "minScore": 70,
-  "moduleCount": 2,
-  "questionCount": 1
-}
-```
-
-**422 Unprocessable Entity**
-```json
-{
-  "code": "VALIDATION_ERROR",
-  "message": "Verifique os campos informados.",
-  "fields": {
-    "modules": "Adicione pelo menos um módulo",
-    "questions[0].options": "Cada pergunta precisa de 2 a 5 opções"
-  }
-}
-```
-As chaves de `fields` usam o caminho do campo na lista (`modules[1].content`, `questions[0].correctOption`).
-
-**403 Forbidden** (quem pede não é RH)
-
-**Lista de cursos para montar trilhas:** a T11 precisa listar os cursos existentes. Use `GET /courses`, que só o RH chama:
-```bash
-curl -X GET "http://localhost:8080/api/v1/courses" -H "Authorization: Bearer $TOKEN_CARLA"
-```
-```json
-[
-  { "id": 1, "title": "Conheça a Premiersoft", "moduleCount": 3, "questionCount": 3 },
-  { "id": 2, "title": "Código de conduta",     "moduleCount": 2, "questionCount": 2 }
-]
-```
-
----
-
-## 9. Montar trilha: `POST /paths`
-
-**Quem pode:** RH (RF31). Tela T11, aba "Trilhas".
-
-**Request**
-```bash
-curl -X POST "http://localhost:8080/api/v1/paths" \
-  -H "Authorization: Bearer $TOKEN_CARLA" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "title": "Proteção de dados",
-    "description": "Trilha obrigatória para toda a empresa.",
-    "open": false,
-    "onboarding": false,
-    "dueDays": null,
-    "courseIds": [6, 3]
-  }'
-```
-
-**Corpo**
-| Campo | Tipo | Regra |
-|---|---|---|
-| `title` | texto | Obrigatório, 2 a 150 caracteres |
-| `description` | texto | Opcional, até 1000 caracteres |
-| `open` | booleano | `true` aparece no catálogo para inscrição livre |
-| `onboarding` | booleano | `true` vira a trilha atribuída no cadastro. Só pode existir uma |
-| `dueDays` | número ou `null` | Prazo padrão em dias. Obrigatório (de 1 a 365) quando `onboarding` é `true`: o prazo do onboarding é a admissão + `dueDays` |
-| `courseIds` | lista de números | Pelo menos 1 curso existente, sem repetir. A ordem da lista é a ordem da trilha |
-
-**201 Created**
-```json
-{
-  "id": 5,
-  "title": "Proteção de dados",
-  "description": "Trilha obrigatória para toda a empresa.",
-  "open": false,
-  "onboarding": false,
-  "dueDays": null,
-  "courses": [
-    { "id": 6, "title": "LGPD no dia a dia", "position": 1 },
-    { "id": 3, "title": "Segurança da informação no dia a dia", "position": 2 }
-  ]
-}
-```
-
-**422 Unprocessable Entity**
-```json
-{
-  "code": "VALIDATION_ERROR",
-  "message": "Verifique os campos informados.",
-  "fields": { "onboarding": "Já existe uma trilha de onboarding" }
-}
-```
-Outros casos: `"courseIds": "Escolha pelo menos um curso"`, `"courseIds": "Curso não encontrado"`.
-
-**403 Forbidden** (quem pede não é RH)
-
-**Lista de trilhas para atribuir:** na T11 o RH usa `GET /paths`; para o perfil RH, a resposta traz também a lista `all` com todas as trilhas:
-```json
-"all": [
-  { "id": 1, "title": "Primeiros passos", "courseCount": 2, "open": false, "onboarding": true },
-  { "id": 2, "title": "Segurança da informação", "courseCount": 1, "open": false, "onboarding": false }
-]
-```
-Para os outros perfis, `all` não vem.
-
----
-
-## 10. Atribuir trilha: `POST /assignments`
-
-**Quem pode:** RH (RF32). Tela T11, aba "Atribuir".
+**Quem pode:** RH (RF32). Tela T09, botão "Atribuir trilha".
 
 Atribui uma trilha **sempre obrigatória**, com prazo, a **uma pessoa** (`userId`) **ou** a **um time inteiro** (`teamId`: as pessoas ativas do time no momento da atribuição). Quem já tem a trilha, atribuída ou inscrita por conta própria, é ignorado e nada muda para essa pessoa.
 
@@ -560,9 +408,9 @@ curl -X POST "http://localhost:8080/api/v1/assignments" \
 
 ---
 
-## 11. Progresso do time: `GET /team/progress`
+## 9. Progresso do time: `GET /team/progress`
 
-**Quem pode:** quem tem equipe direta ativa: perfil `GESTOR` (RF39). Para quem não tem equipe, `403`. Tela T08.
+**Quem pode:** quem tem equipe direta ativa: perfil `GESTOR` (RF39). Para quem não tem equipe, `403`. Tela T07.
 
 Mostra só os **subordinados diretos**, só as trilhas e o progresso, **sem as notas** dos quizzes (RN18).
 
@@ -614,7 +462,7 @@ curl -X GET "http://localhost:8080/api/v1/team/progress" -H "Authorization: Bear
 ```
 - `teamName`: primeiro time do gestor, só para o título da tela.
 - `members` em ordem alfabética; dentro de cada pessoa, atrasadas primeiro.
-- O cartão "Atenção" da T08 é montado no app, filtrando `status = OVERDUE`.
+- O cartão "Atenção" da T07 é montado no app, filtrando `status = OVERDUE`.
 
 **403 Forbidden** (quem pede não tem equipe direta)
 ```json
@@ -623,9 +471,9 @@ curl -X GET "http://localhost:8080/api/v1/team/progress" -H "Authorization: Bear
 
 ---
 
-## 12. Relatório de conclusão: `GET /reports/completion`
+## 10. Relatório de conclusão: `GET /reports/completion`
 
-**Quem pode:** RH (RF40). Tela T12.
+**Quem pode:** RH (RF40). Tela T09.
 
 Mostra **só o status** de cada atribuição, sem progresso detalhado e sem notas (RN20).
 
@@ -663,31 +511,3 @@ curl -X GET "http://localhost:8080/api/v1/reports/completion?teamId=1" -H "Autho
 
 **403 Forbidden** (quem pede não é RH) · **404 Not Found** (`teamId` não existe)
 
----
-
-## 13. Carreira: `GET /people/me/career` (P3, se der tempo)
-
-**Quem pode:** todos, sempre da própria pessoa (RF13, RF14). Tela T16.
-
-Usa o `next_position_id` do cargo atual e as trilhas exigidas para o próximo cargo (tabela `position_paths`: `position_id`, `path_id`).
-
-**Request**
-```bash
-curl -X GET "http://localhost:8080/api/v1/people/me/career" -H "Authorization: Bearer $TOKEN"
-```
-
-**200 OK**
-```json
-{
-  "currentPosition": { "id": 1, "name": "Dev Júnior" },
-  "nextPosition": { "id": 2, "name": "Dev Pleno" },
-  "requiredPaths": [
-    { "id": 3, "title": "Comunicação",             "status": "IN_PROGRESS", "completed": false },
-    { "id": 2, "title": "Segurança da informação", "status": null,          "completed": false }
-  ],
-  "completedCount": 0,
-  "requiredCount": 2
-}
-```
-- `status` é `null` quando a pessoa ainda não tem a trilha. O app mostra o botão "Ver trilha".
-- Se o cargo atual não tem próximo cargo, `nextPosition` vem `null` e `requiredPaths` vem `[]`. O app mostra "Você está no último cargo desta carreira".

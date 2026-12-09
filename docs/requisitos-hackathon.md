@@ -23,12 +23,12 @@ Uma única instalação, com dados de exemplo da empresa carregados automaticame
 
 ### Acesso e pessoas
 - **RF01** — O RH cadastra, edita e inativa colaboradores (nome, e-mail, cargo, unidade, gestor direto, times).
-- **RF03** *(simplificado)* — Login com e-mail e senha. Não há cadastro público: o RH cria a conta com uma senha inicial e repassa o acesso à pessoa, que só entra. A pessoa pode trocar a senha em "Minha conta"; se esquecer, o RH define uma nova. Sem convite nem recuperação por e-mail. Usuários de exemplo já vêm com senha definida.
+- **RF03** *(simplificado)* — Login com e-mail e senha. Não há cadastro público: o RH cria a conta com uma senha inicial e repassa o acesso à pessoa, que só entra. A pessoa não troca a própria senha no MVP: se esquecer, o RH define uma nova. Sem convite nem recuperação por e-mail. Usuários de exemplo já vêm com senha definida.
 - **RN01** — O e-mail é único. Não há autocadastro.
 - **RN02** — Colaborador inativado perde o acesso e não é excluído.
 
 ### Organograma e perfil
-- **RF06** *(simplificado)* — O RH gerencia unidades, cargos e times.
+- **RF06** *(simplificado)* — Unidades, cargos e times vêm dos dados de exemplo; o RH os escolhe no cadastro de pessoas, sem tela para criá-los.
 - **RF07** — O RH define o gestor direto de cada colaborador.
 - **RF08** — Todos visualizam o organograma e abrem o perfil de qualquer pessoa.
 - **RF09** — O gestor cadastra as responsabilidades das pessoas da sua equipe.
@@ -39,8 +39,8 @@ Uma única instalação, com dados de exemplo da empresa carregados automaticame
 - **RN13** — Dados corporativos são visíveis a todos.
 
 ### Trilhas
-- **RF29** *(simplificado)* — O RH cria cursos internos com módulos (texto, link ou vídeo incorporado) e um quiz com nota mínima.
-- **RF31** — O RH monta trilhas como sequência de cursos.
+- **RF29** *(simplificado)* — Cursos internos com módulos (texto, link ou vídeo incorporado) e um quiz com nota mínima. No MVP, vêm dos dados de exemplo, sem tela de criação.
+- **RF31** *(simplificado)* — Trilhas como sequência de cursos, vindas dos dados de exemplo, sem tela de criação.
 - **RF32** *(simplificado)* — O RH atribui trilhas a uma pessoa ou a um time, como obrigatórias, com prazo.
 - **RF33** — A trilha de onboarding é atribuída automaticamente no cadastro.
 - **RF34** — O colaborador vê o catálogo de trilhas abertas e se inscreve.
@@ -58,7 +58,7 @@ Uma única instalação, com dados de exemplo da empresa carregados automaticame
 
 ## P2 — Simplificado
 
-- **RF18** *(simplificado)* — Página de cultura com valores e políticas, e documentos para baixar.
+- **RF18** *(simplificado)* — Valores e políticas, com documentos para baixar, na mesma tela das notícias. Conteúdo vindo dos dados de exemplo.
 - **RF21 / RF22** *(simplificado)* — O RH publica notícias para a empresa toda ou para um time. Sem agendamento nem rascunho.
 - **RF25** — Registro diário de humor.
 - **RN30** — No máximo um registro de humor por dia.
@@ -68,7 +68,6 @@ Uma única instalação, com dados de exemplo da empresa carregados automaticame
 
 ## P3 — Se der tempo
 
-- **RF13 / RF14** *(simplificado)* — Caminho de carreira: cargo atual → próximo cargo → trilhas exigidas e quais já foram concluídas.
 - **RF23 / RF24** — Pesquisa de clima com perguntas de escala.
 - **RF20** — Busca global.
 
@@ -90,6 +89,7 @@ Uma única instalação, com dados de exemplo da empresa carregados automaticame
 
 ## Fora do hackathon (mantido no documento completo)
 
+- Caminho de carreira (RF13, RF14), telas do RH para criar cursos, trilhas e a estrutura da empresa, e troca da própria senha: cortados em 09/12 para reduzir o projeto a 11 telas.
 - Instalação separada por cliente, configurações por cliente e módulos liga/desliga (RNF01, RF45, RF46).
 - Importação de colaboradores por CSV e convite por e-mail (RF02, RF03 completo).
 - Ausências e substitutos (RF10–RF12, RN09–RN12).
