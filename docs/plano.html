@@ -143,22 +143,29 @@
   .ficha dt { color: var(--quiet); font-weight: 600; } .ficha dd { margin: 0; }
   @media (max-width: 560px) { .ficha { grid-template-columns: 1fr; } .ficha dd { margin-bottom: 8px; } }
   /* Esboços das telas: sempre nas cores do padrão visual do Nexus */
+  .figma { margin: 12px 0 16px; }
+  .figma img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .figma figcaption { margin-top: 6px; color: var(--muted, #64748b); font-size: 12.5px; }
+  .sem-figma { padding: 10px 14px; border-left: 4px solid #f4b840; background: rgba(244, 184, 64, .14); border-radius: 8px; }
+  .aviso { padding: 12px 16px; border: 1px solid rgba(67, 97, 217, .45); background: rgba(67, 97, 217, .1); border-radius: 10px; margin: 14px 0; }
+  .aviso ul { margin: 6px 0 0; padding-left: 20px; }
+  .ficha ul { margin: 0; padding-left: 18px; }
   .wf { display: grid; grid-template-columns: 150px 1fr; margin: 12px 0 16px; border: 1px solid var(--line); border-radius: 12px;
         overflow: hidden; background: #f8fafc; color: #0f172a; font-size: 12px; line-height: 1.4; }
   .wf.sem-menu { grid-template-columns: 1fr; }
   .wf-tabs { grid-column: 1 / -1; display: flex; gap: 6px; }
   .wf-tabs span { padding: 4px 12px; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; color: #475569; }
-  .wf-tabs span.on { background: #eef2ff; border-color: #c7d2fe; color: #4f46e5; font-weight: 600; }
+  .wf-tabs span.on { background: #eef2ff; border-color: #c7d2fe; color: #4361d9; font-weight: 600; }
   .inp.area { min-height: 64px; }
   .wf-centro.escuro { background: rgba(15, 23, 42, .45); }
   .wf-c.carreira { flex-direction: row; align-items: center; gap: 12px; font-size: 13px; }
   .faq dt { font-weight: 600; margin-top: 14px; } .faq dd { margin: 4px 0 0; color: var(--ink); }
-  .wf-side { display: flex; flex-direction: column; gap: 2px; padding: 14px 10px; background: #fff; border-right: 1px solid #e2e8f0; }
-  .wf-side b { color: #4f46e5; font-size: 15px; margin: 0 8px 10px; }
-  .wf-side span { padding: 5px 8px; border-radius: 6px; color: #475569; }
-  .wf-side span.on { background: #eef2ff; color: #4f46e5; font-weight: 600; }
-  .wf-side span.sep { color: #94a3b8; font-size: 10px; font-weight: 700; letter-spacing: .06em; margin-top: 6px; }
-  .wf-main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-content: start; padding: 14px; min-width: 0; }
+  .wf-side { display: flex; flex-direction: column; gap: 2px; padding: 14px 10px; background: #4361d9; }
+  .wf-side b { color: #fff; font-size: 15px; margin: 0 8px 10px; }
+  .wf-side span { padding: 5px 8px; border-radius: 6px; color: #e0e7ff; }
+  .wf-side span.on { background: #fff; color: #1e2a5a; font-weight: 600; }
+  .wf-side span.sep { color: #c7d2fe; font-size: 10px; font-weight: 700; letter-spacing: .06em; margin-top: 6px; }
+  .wf-main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-content: start; padding: 14px; min-width: 0; background: #f0f2fe; }
   .wf-top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; }
   .wf-top small { color: #64748b; font-size: 12px; font-weight: 500; margin-left: 6px; }
   .wf-c { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 10px 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; }
@@ -168,8 +175,8 @@
   .w2 { grid-column: span 2; } .w3 { grid-column: 1 / -1; }
   .bar { display: block; height: 6px; background: #e2e8f0; border-radius: 3px; } .bar i { display: block; height: 100%; background: #0d9488; border-radius: 3px; }
   .bar.curta { width: 90px; flex: none; }
-  .btn { align-self: flex-start; padding: 5px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 600; border: 1px solid #4f46e5; }
-  .btn.cheio { background: #4f46e5; color: #fff; } .btn.out { background: #fff; color: #4f46e5; }
+  .btn { align-self: flex-start; padding: 5px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 600; border: 1px solid #4361d9; }
+  .btn.cheio { background: #4361d9; color: #fff; } .btn.out { background: #fff; color: #4361d9; }
   .inp { padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #94a3b8; font-size: 11.5px; }
   .inp.curto { width: 180px; font-size: 12px; font-weight: 400; }
   .lbl { font-size: 11px; font-weight: 600; color: #334155; margin-top: 2px; }
@@ -186,7 +193,7 @@
   .humor .emojis { display: flex; gap: 8px; } .humor .emojis span { padding: 4px 12px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 16px; }
   .wf-centro { display: grid; place-items: center; padding: 36px 16px; min-height: 300px; background: linear-gradient(135deg, #eef2ff, #f8fafc); }
   .wf-login { width: min(100%, 300px); padding: 22px; gap: 6px; }
-  .wf-logo { color: #4f46e5; font-size: 22px; }
+  .wf-logo { color: #4361d9; font-size: 22px; }
   .erro { color: #dc2626 !important; }
   .perfil { flex-direction: row; align-items: center; gap: 14px; }
   .org .arvore { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 8px 0; }
@@ -235,7 +242,7 @@
 
       <h2>Abas deste plano</h2>
       <ul class="indice">
-        <li><a href="#telas"><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span><b>Telas</b><span>As 11 telas com esboço, rotas do app e o comportamento padrão de cada uma.</span></a></li>
+        <li><a href="#telas"><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span><b>Telas</b><span>As 12 telas com o Figma, rotas do app e o comportamento padrão de cada uma.</span></a></li>
         <li><a href="#api"><span class="ico" style="--c:#d97706;--t:#fffbeb" aria-hidden="true"><svg><use href="#i-api"/></svg></span><b>API e dados</b><span>Padrões da API, todas as rotas, onde está cada contrato e o banco MySQL.</span></a></li>
         <li><a href="#codigo"><span class="ico" style="--c:#0d9488;--t:#f0fdfa" aria-hidden="true"><svg><use href="#i-codigo"/></svg></span><b>Organização do código</b><span>Pastas, camadas, dependências, Docker, CI e como rodar.</span></a></li>
         <li><a href="#tarefas"><span class="ico" style="--c:#16a34a;--t:#f0fdf4" aria-hidden="true"><svg><use href="#i-cronograma"/></svg></span><b>Tarefas por pessoa</b><span>O que cada integrante entrega em cada bloco, até a apresentação.</span></a></li>
@@ -309,16 +316,16 @@
     <!-- Telas -->
     <section class="aba" id="aba-telas">
       <h1><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span>Telas</h1>
-      <p class="lead">São 11 telas. Todas usam o mesmo esqueleto: menu lateral à esquerda, barra superior com o nome da página e o avatar, e o conteúdo em cartões. Os esboços abaixo mostram o conteúdo e a posição; as cores e as medidas seguem a aba <a href="index.html#visual">Padrão visual</a> do site.</p>
+      <p class="lead">São 12 telas no visual do Figma do Fernando. Como temos só dois dias de desenvolvimento, cada tela tem um <b>núcleo</b> (o que a demonstração precisa) e <b>extras</b> (só se sobrar tempo). Todas usam o mesmo esqueleto: menu lateral à esquerda, barra superior com o nome da página e o avatar, e o conteúdo em cartões. As telas do Figma e os esboços abaixo mostram o conteúdo e a posição; as cores e as medidas seguem a aba <a href="index.html#visual">Padrão visual</a> do site.</p>
 
       <h2>Menu de cada perfil</h2>
       <div class="tabela fichas">
         <table>
           <thead><tr><th>Perfil</th><th>Itens do menu lateral</th></tr></thead>
           <tbody>
-            <tr><td>Colaborador</td><td data-r="Menu">Início · Organograma · Trilhas · Cultura e notícias · Sugestões</td></tr>
+            <tr><td>Colaborador</td><td data-r="Menu">Início · Cultura e onboarding · Notícias · Pesquisas e feedback · Organograma · Trilhas (+ Meu perfil, se a T04 for feita)</td></tr>
             <tr><td>Gestor</td><td data-r="Menu">Os do colaborador + <b>Meu time</b></td></tr>
-            <tr><td>RH</td><td data-r="Menu">Os do colaborador + <b>Pessoas · Conclusão</b> (as sugestões recebidas ficam numa aba da tela Sugestões)</td></tr>
+            <tr><td>RH</td><td data-r="Menu">Os do colaborador + <b>Colaboradores · Conclusão</b> (as sugestões recebidas ficam numa aba da tela Pesquisas e feedback)</td></tr>
           </tbody>
         </table>
       </div>
@@ -328,23 +335,53 @@
       <h2>Lista das telas</h2>
       <div class="tabela fichas">
         <table>
-          <thead><tr><th>Tela</th><th>Quem usa</th><th>Prioridade</th><th>Quem faz</th><th>Rotas da API</th></tr></thead>
+          <thead><tr><th>Tela</th><th>Quem usa</th><th>Fase</th><th>Quem faz</th><th>O que entra no núcleo</th></tr></thead>
           <tbody>
-            <tr><td>T01 · Login</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>POST /auth/login</code></td></tr>
-            <tr><td>T02 · Página inicial</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>GET /home</code> · <code>POST /moods</code></td></tr>
-            <tr><td>T03 · Organograma</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET /org-chart</code></td></tr>
-            <tr><td>T04 · Perfil da pessoa</td><td data-r="Quem usa">Todos (gestor edita responsabilidades)</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET /people/{id}</code> · <code>PUT /people/{id}/responsibilities</code></td></tr>
-            <tr><td>T05 · Catálogo de trilhas</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>GET /paths</code> · <code>POST /paths/{id}/enroll</code></td></tr>
-            <tr><td>T06 · Trilha, curso e quiz</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>GET /paths/{id}</code> · <code>GET /courses/{id}</code> · <code>POST /modules/{id}/complete</code> · <code>GET /courses/{id}/quiz</code> · <code>POST /courses/{id}/quiz/attempts</code></td></tr>
-            <tr><td>T07 · Meu time</td><td data-r="Quem usa">Gestor</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET /team/progress</code> · <code>GET /team/mood</code></td></tr>
-            <tr><td>T08 · Pessoas</td><td data-r="Quem usa">RH</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET/POST /people</code> · <code>PUT /people/{id}</code> · <code>PATCH /people/{id}/status</code> · <code>GET /units</code>, <code>/positions</code>, <code>/teams</code></td></tr>
-            <tr><td>T09 · Conclusão e atribuição</td><td data-r="Quem usa">RH</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>GET /reports/completion</code> · <code>POST /assignments</code></td></tr>
-            <tr><td>T10 · Cultura e notícias</td><td data-r="Quem usa">Todos (RH publica notícias)</td><td data-r="Prioridade"><span class="tag p2">P2</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>GET /culture</code> · <code>GET /news</code> · <code>POST /news</code></td></tr>
-            <tr><td>T11 · Sugestões</td><td data-r="Quem usa">Todos (RH responde)</td><td data-r="Prioridade"><span class="tag p2">P2</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>POST /suggestions</code> · <code>GET /suggestions/protocol/{code}</code> · <code>GET /suggestions</code> · <code>POST /suggestions/{id}/reply</code></td></tr>
+            <tr><td>T01 · Login</td><td data-r="Quem usa">Todos</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Fernando</td><td data-r="No núcleo">E-mail, senha, Entrar e a mensagem de erro</td></tr>
+            <tr><td>T02 · Página inicial</td><td data-r="Quem usa">Todos</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Fernando</td><td data-r="No núcleo">Saudação, humor, onboarding ou trilha atual e últimas notícias (4 cartões)</td></tr>
+            <tr><td>T03 · Organograma</td><td data-r="Quem usa">Todos</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Carlos</td><td data-r="No núcleo">Diretor no topo e uma coluna por time, sem linhas; painel lateral com os dados da pessoa</td></tr>
+            <tr><td>T04 · Perfil da pessoa</td><td data-r="Quem usa">Todos</td><td data-r="Fase"><span class="tag p3">Extra</span></td><td data-r="Quem faz">Carlos</td><td data-r="No núcleo">Fica de fora: o painel lateral do organograma faz o papel de perfil</td></tr>
+            <tr><td>T05 · Trilhas</td><td data-r="Quem usa">Todos</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Fernando</td><td data-r="No núcleo">"Continue de onde parou" e os cartões das minhas trilhas, com status e prazo</td></tr>
+            <tr><td>T06 · Trilha, curso e quiz</td><td data-r="Quem usa">Todos</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Fernando</td><td data-r="No núcleo">Lista de cursos, módulos, marcar visto, quiz e nota</td></tr>
+            <tr><td>T07 · Meu time</td><td data-r="Quem usa">Gestor</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Carlos</td><td data-r="No núcleo">Lista dos subordinados com progresso e status, atrasadas primeiro</td></tr>
+            <tr><td>T08 · Colaboradores</td><td data-r="Quem usa">RH</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Carlos</td><td data-r="No núcleo">Lista com busca, cadastrar com senha inicial e inativar</td></tr>
+            <tr><td>T09 · Conclusão e atribuição</td><td data-r="Quem usa">RH</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Carlos</td><td data-r="No núcleo">Tabela de status e o painel "Atribuir trilha"</td></tr>
+            <tr><td>T10 · Cultura e onboarding</td><td data-r="Quem usa">Todos</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Fernando</td><td data-r="No núcleo">Tela de texto fixo no app, sem API</td></tr>
+            <tr><td>T11 · Notícias</td><td data-r="Quem usa">Todos (RH publica)</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Fernando</td><td data-r="No núcleo">Destaque, lista, ler notícia e "Publicar notícia" (RH)</td></tr>
+            <tr><td>T12 · Pesquisas e feedback</td><td data-r="Quem usa">Todos (RH responde)</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Carlos</td><td data-r="No núcleo">Humor, enviar sugestão com protocolo e a aba Recebidas (RH responde)</td></tr>
           </tbody>
         </table>
       </div>
+      <div class="aviso"><b>Ajustes que valem para todas as telas do Figma</b><ul>
+        <li>Menu igual em todas as telas, no estilo das telas Colaboradores, Organograma, Trilhas e Perfil (com ícones), e com os itens de cada perfil.</li>
+        <li>Barra superior com nome, cargo e avatar de quem está logado, e o "Sair" no menu do avatar. Na apresentação vamos trocar de perfil, e a banca precisa ver quem está usando.</li>
+        <li>Pessoas e trilhas dos dados de exemplo (Ana Souza, Bruno Lima, Carla Mendes, Marcos Prado; Primeiros passos, Segurança da informação, Comunicação, Liderança 1), para o Figma bater com o que o app mostra.</li>
+        <li>Na dúvida entre fazer igual ao Figma ou mais simples, faça o núcleo da tabela "Núcleo e extras".</li>
+        <li>Estados em todas as telas: carregando, lista vazia, erro e confirmação (ver "Comportamento padrão").</li>
+        <li>Fora do MVP, mesmo que apareça no Figma: cadastro pelo próprio usuário, recuperar senha, carreira, PDI, competências, certificados, horas de estudo, pesquisa de clima, importar planilha e vagas abertas.</li>
+      </ul></div>
       <p>Antes das telas, o Fernando monta a base do app: tema, esqueleto com o menu, rotas, cliente HTTP com o token e os componentes comuns (cartão, etiqueta de status, barra de progresso, lista vazia). O Carlos começa pelas telas mais simples de lista e formulário, usando esses componentes.</p>
+
+      <h2>Núcleo e extras</h2>
+      <p>Mantemos 100% do visual do Figma (tema, menu, cartões e banner custam pouco) e cortamos conteúdo. O núcleo cobre o roteiro inteiro da apresentação: o RH cadastra a pessoa, ela recebe o onboarding, faz o curso e o quiz, o gestor vê o progresso, e o RH vê a conclusão, publica uma notícia e responde uma sugestão.</p>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Tela</th><th>Só se sobrar tempo (extra)</th></tr></thead>
+          <tbody>
+            <tr><td>T02 Página inicial</td><td data-r="Extra">Pendências, agenda, a quem recorrer, aniversários e os cartões do gestor e do RH</td></tr>
+            <tr><td>T03 Organograma</td><td data-r="Extra">Árvore com linhas e busca</td></tr>
+            <tr><td>T04 Perfil</td><td data-r="Extra">A tela inteira, com responsabilidades editadas pelo gestor; o item "Meu perfil" do menu só aparece se ela for feita</td></tr>
+            <tr><td>T05 Trilhas</td><td data-r="Extra">Trilhas abertas com "Inscrever-se", abas de filtro e "Próximos prazos"</td></tr>
+            <tr><td>T06 Curso e quiz</td><td data-r="Extra">Vídeo incorporado (no núcleo, o botão "Assistir" abre o link)</td></tr>
+            <tr><td>T07 Meu time</td><td data-r="Extra">Humor médio do time</td></tr>
+            <tr><td>T08 Colaboradores</td><td data-r="Extra">Editar pessoa e "Definir nova senha"</td></tr>
+            <tr><td>T09 Conclusão</td><td data-r="Extra">Filtro por time e os números do topo</td></tr>
+            <tr><td>T10 Cultura</td><td data-r="Extra">Valores e políticas vindos do banco (<code>GET /culture</code>) e o progresso do onboarding</td></tr>
+            <tr><td>T12 Feedback</td><td data-r="Extra">"Acompanhar sugestão" pelo protocolo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>Ordem de trabalho:</b> primeiro o núcleo de todas as telas, ligado à API e testado. Só depois os extras, a começar pela T04.</p>
 
       <h2>Rotas do app (Flutter)</h2>
       <p>Cada tela tem um endereço próprio no <code>go_router</code>. Se a pessoa abrir uma rota que o perfil dela não pode ver, o app volta para <code>/inicio</code>. Sem token, qualquer rota volta para <code>/login</code>.</p>
@@ -355,20 +392,21 @@
                         <tr><td><code>/login</code></td><td data-r="Tela">T01 · Login</td><td data-r="Perfis">Sem login</td></tr>
             <tr><td><code>/inicio</code></td><td data-r="Tela">T02 · Página inicial</td><td data-r="Perfis">Todos</td></tr>
             <tr><td><code>/organograma</code></td><td data-r="Tela">T03 · Organograma</td><td data-r="Perfis">Todos</td></tr>
-            <tr><td><code>/pessoas/:id</code></td><td data-r="Tela">T04 · Perfil da pessoa</td><td data-r="Perfis">Todos</td></tr>
+            <tr><td><code>/pessoas/:id</code></td><td data-r="Tela">T04 · Perfil da pessoa ("Meu perfil" abre o próprio id)</td><td data-r="Perfis">Todos</td></tr>
             <tr><td><code>/trilhas</code></td><td data-r="Tela">T05 · Catálogo de trilhas</td><td data-r="Perfis">Todos</td></tr>
             <tr><td><code>/trilhas/:id</code>, <code>/cursos/:id</code> e <code>/cursos/:id/quiz</code></td><td data-r="Tela">T06 · Trilha, curso e quiz</td><td data-r="Perfis">Todos</td></tr>
             <tr><td><code>/meu-time</code></td><td data-r="Tela">T07 · Meu time</td><td data-r="Perfis">Gestor</td></tr>
-            <tr><td><code>/rh/pessoas</code></td><td data-r="Tela">T08 · Pessoas</td><td data-r="Perfis">RH</td></tr>
+            <tr><td><code>/rh/colaboradores</code></td><td data-r="Tela">T08 · Colaboradores</td><td data-r="Perfis">RH</td></tr>
             <tr><td><code>/rh/conclusao</code></td><td data-r="Tela">T09 · Conclusão e atribuição</td><td data-r="Perfis">RH</td></tr>
-            <tr><td><code>/cultura-e-noticias</code></td><td data-r="Tela">T10 · Cultura e notícias</td><td data-r="Perfis">Todos</td></tr>
-            <tr><td><code>/sugestoes</code></td><td data-r="Tela">T11 · Sugestões</td><td data-r="Perfis">Todos (aba Recebidas só para o RH)</td></tr>
+            <tr><td><code>/cultura</code></td><td data-r="Tela">T10 · Cultura e onboarding</td><td data-r="Perfis">Todos</td></tr>
+            <tr><td><code>/noticias</code></td><td data-r="Tela">T11 · Notícias</td><td data-r="Perfis">Todos</td></tr>
+            <tr><td><code>/feedback</code></td><td data-r="Tela">T12 · Pesquisas e feedback</td><td data-r="Perfis">Todos (aba Recebidas só para o RH)</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2>Comportamento de todas as telas</h2>
-      <p>Para não decidir isso 11 vezes, toda tela segue estas regras:</p>
+      <p>Para não decidir isso 12 vezes, toda tela segue estas regras:</p>
       <div class="tabela fichas">
         <table>
           <thead><tr><th>Situação</th><th>O que a tela faz</th></tr></thead>
@@ -391,21 +429,10 @@
 
 
       <h2>T01 · Login</h2>
-      <div class="wf sem-menu">
-        <div class="wf-centro">
-          <div class="wf-c wf-login">
-            <b class="wf-logo">Nexus</b>
-            <p>Entre com o seu e-mail corporativo</p>
-            <span class="lbl">E-mail</span><div class="inp">ana.souza@empresa.com</div>
-            <span class="lbl">Senha</span><div class="inp">••••••••</div>
-            <p class="erro">E-mail ou senha incorretos.</p>
-            <div class="btn cheio">Entrar</div>
-            <p>Esqueceu a senha? Fale com o RH.</p>
-          </div>
-        </div>
-      </div>
+      <figure class="figma"><a href="img/telas/t01-login.jpg" target="_blank" rel="noopener"><img src="img/telas/t01-login.jpg" alt="Tela de login no Figma" loading="lazy"></a><figcaption>Tela do Fernando no Figma. Clique para ampliar. O que muda está em "Ajustes no Figma".</figcaption></figure>
       <dl class="ficha">
-        <dt>Mostra</dt><dd>Nome do Nexus, campos de e-mail e senha e o botão Entrar. <b>Não existe "criar conta" nem cadastro público:</b> a conta é criada pelo RH (T08), que informa o e-mail e a senha inicial à pessoa. A pessoa só acessa.</dd>
+        <dt>Ajustes no Figma</dt><dd><ul><li>Tirar o link "Não tem conta? Cadastre-se": <b>quem cria a conta é o RH</b>, a pessoa só entra (decisão da reunião de 08/12).</li><li>"Esqueceu a senha?" deixa de ser link e vira o texto "Esqueceu a senha? Fale com o RH". A tela "Recuperar senha" do Figma sai.</li><li>Desenhar a mensagem de erro (e-mail ou senha inválidos) acima do botão.</li></ul></dd>
+        <dt>Mostra</dt><dd>Nome do Nexus, campos de e-mail e senha e o botão Entrar. <b>Não existe "criar conta" nem cadastro público:</b> a conta é criada pelo RH (T08 Colaboradores), que informa o e-mail e a senha inicial à pessoa. A pessoa só acessa.</dd>
         <dt>Esqueci a senha</dt><dd>Texto embaixo do botão: "Esqueceu a senha? Fale com o RH." O RH define uma senha nova na T08. Recuperação por e-mail fica para depois do hackathon.</dd>
         <dt>Ações</dt><dd>Entrar. Com sucesso, guarda o <code>accessToken</code> e vai para a página inicial.</dd>
         <dt>Erros</dt><dd>401: mensagem acima do botão. 422: mensagem embaixo de cada campo, usando <code>fields</code>.</dd>
@@ -413,21 +440,10 @@
       </dl>
 
       <h2>T02 · Página inicial</h2>
-      <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span class="on">Início</span><span>Organograma</span><span>Trilhas</span><span>Cultura e notícias</span><span>Sugestões</span></div>
-        <div class="wf-main">
-          <div class="wf-top"><span>Olá, Ana <small>Dev Júnior · Produto</small></span><span class="av"></span></div>
-          <div class="wf-c w3 humor"><h5>Como você está hoje?</h5><div class="emojis"><span>😞</span><span>🙁</span><span>😐</span><span>🙂</span><span>😄</span></div></div>
-          <div class="wf-c"><h5>Primeiros passos</h5><div class="bar"><i style="width:60%"></i></div><p>60% · próximo: Ler o código de conduta</p></div>
-          <div class="wf-c"><h5>Trilha atual: Comunicação</h5><div class="bar"><i style="width:40%"></i></div><p>40% · próxima aula: Escuta ativa</p></div>
-          <div class="wf-c"><h5>Pendências</h5><div class="row"><span>Ler o código de conduta</span><span class="st prox">Até 31/12</span></div><div class="row"><span>Canais de denúncia</span><span class="st prox">Até 31/12</span></div><div class="row"><span>Política de home office</span><span class="st">Ler</span></div></div>
-          <div class="wf-c"><h5>Últimas notícias</h5><div class="row"><span>Novo programa de mentoria</span><small>Hoje</small></div><div class="row"><span>Política de home office</span><small>Ontem</small></div><div class="row"><span>Boas-vindas aos novos</span><small>Seg</small></div></div>
-          <div class="wf-c"><h5>Agenda da semana</h5><div class="row"><span>Integração de novos</span><small>Seg 9h</small></div><div class="row"><span>1:1 com gestor</span><small>Qua 14h</small></div><div class="row"><span>Workshop de feedback</span><small>Sex 10h</small></div></div>
-          <div class="wf-c"><h5>Seus contatos</h5><div class="row"><span><span class="av p"></span>Carla</span><small>RH</small></div><div class="row"><span><span class="av p"></span>Bruno</span><small>Meu gestor</small></div><div class="row"><span><span class="av p"></span>Diego</span><small>Meu padrinho</small></div></div>
-          <div class="wf-c w3"><h5>Destaques</h5><div class="row"><span><span class="av p"></span>Diego · Aniversário</span><span><span class="av p"></span>Júlia · Nova no time</span><span><span class="av p"></span>Rafael · 1 ano de casa</span></div></div>
-        </div>
-      </div>
+      <figure class="figma"><a href="img/telas/t02-inicio.jpg" target="_blank" rel="noopener"><img src="img/telas/t02-inicio.jpg" alt="Página inicial no Figma" loading="lazy"></a><figcaption>Tela do Fernando no Figma. Clique para ampliar. O que muda está em "Ajustes no Figma".</figcaption></figure>
       <dl class="ficha">
+        <dt>Núcleo</dt><dd>Só 4 cartões: saudação, "Como você está hoje?", onboarding (ou a trilha atual, se o onboarding acabou) e as 3 últimas notícias. O resto do <code>GET /home</code> fica para a fase extra.</dd>
+        <dt>Ajustes no Figma</dt><dd><ul><li>Bate com o <code>GET /home</code>: saudação, humor, onboarding, minha trilha, notícias, a quem recorrer, agenda, pendências e aniversários e chegadas.</li><li>Humor com <b>cinco</b> opções (a API vai de 1 a 5): Ótimo, Bem, Neutro, Difícil e Muito difícil.</li><li>Barra superior com nome, cargo e avatar de quem está logado; o menu muda por perfil (ver "Menu de cada perfil").</li><li>"Pendências" mostra só módulos de trilhas obrigatórias e políticas (tirar "Pesquisa de clima").</li><li>Gestor ganha o cartão "Meu time"; RH ganha "Conclusão geral" e "Sugestões sem resposta".</li></ul></dd>
         <dt>Mostra</dt><dd>Os blocos que vêm do <code>GET /home</code>, nesta ordem: saudação, humor, onboarding, trilha atual, pendências, notícias, agenda, contatos e destaques. Bloco sem dados mostra o texto de lista vazia.</dd>
         <dt>Ações</dt><dd>Registrar o humor (um clique, <code>POST /moods</code>; depois do registro os botões viram "Obrigado, até amanhã"). Clicar em um item leva à tela dele.</dd>
         <dt>Por perfil</dt><dd>Gestor vê também um cartão "Meu time" com trilhas atrasadas. RH vê também "Conclusão geral" e "Sugestões sem resposta".</dd>
@@ -436,46 +452,21 @@
       </dl>
 
       <h2>T03 · Organograma</h2>
-      <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span class="on">Organograma</span><span>Trilhas</span><span>Cultura e notícias</span><span>Sugestões</span></div>
-        <div class="wf-main org">
-          <div class="wf-top"><span>Organograma</span><div class="inp curto">Buscar pessoa…</div></div>
-          <div class="arvore">
-            <div class="no"><span class="av p"></span><b>Marcos Prado</b><small>Diretor</small></div>
-            <div class="nivel">
-              <div class="no"><span class="av p"></span><b>Bruno Lima</b><small>Tech Lead · Produto</small></div>
-              <div class="no"><span class="av p"></span><b>Carla Mendes</b><small>RH · Pessoas</small></div>
-              <div class="no"><span class="av p"></span><b>Paula Reis</b><small>Jurídico</small></div>
-            </div>
-            <div class="nivel">
-              <div class="no"><span class="av p"></span><b>Ana Souza</b><small>Dev Júnior</small></div>
-              <div class="no"><span class="av p"></span><b>Diego Rocha</b><small>Dev Pleno</small></div>
-              <div class="no"><span class="av p"></span><b>Júlia Alves</b><small>Designer</small></div>
-              <div class="no"><span class="av p"></span><b>Rafael Costa</b><small>QA</small></div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <figure class="figma"><a href="img/telas/t03-organograma.jpg" target="_blank" rel="noopener"><img src="img/telas/t03-organograma.jpg" alt="Organograma no Figma" loading="lazy"></a><figcaption>Tela do Fernando no Figma. Clique para ampliar. O que muda está em "Ajustes no Figma".</figcaption></figure>
       <dl class="ficha">
+        <dt>Núcleo</dt><dd>Diretor no topo e, embaixo, uma coluna por pessoa que responde a ele, com a equipe dela em cartões (nome, cargo, iniciais), sem linhas ligando. Clicar num cartão abre o painel lateral com cargo, time, gestor, liderados e e-mail, tudo vindo do próprio <code>GET /org-chart</code>.</dd>
+        <dt>Ajustes no Figma</dt><dd><ul><li><b>Tirar a % de trilha das pessoas</b>: colegas não veem o progresso de ninguém (RN17 a RN20).</li><li>Tirar caminho de carreira, vagas abertas, "Editar estrutura", "Exportar PDF" e os números do topo.</li><li>Só a aba "Árvore". A aba "Lista" fica como reserva se a árvore atrasar.</li><li>O painel lateral fica: nome, cargo, time, a quem reporta, liderados diretos, e-mail e "Ver perfil completo" (abre a T04).</li><li>Usar as pessoas dos dados de exemplo (Marcos Prado no topo, Bruno Lima gestor da Ana, Carla Mendes no RH).</li></ul></dd>
         <dt>Mostra</dt><dd>A árvore montada pelo gestor direto de cada pessoa, a partir do topo. Cada nó tem foto (ou iniciais), nome e cargo. No MVP, a árvore abre toda de uma vez.</dd>
         <dt>Ações</dt><dd>Clicar numa pessoa abre o perfil (T04). Buscar por nome destaca a pessoa na árvore.</dd>
-        <dt>Simplificação</dt><dd>Se a árvore em Flutter atrasar, a versão de reserva é uma lista por níveis (como no esboço), que já atende a demonstração.</dd>
+        <dt>Simplificação</dt><dd>As colunas por time saem com <code>Row</code> e <code>Column</code> do Flutter, sem desenhar linhas. A árvore com linhas é extra.</dd>
         <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/pessoas.md">docs/api/pessoas.md</a></dd>
       </dl>
 
-      <h2>T04 · Perfil da pessoa</h2>
-      <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span class="on">Organograma</span><span>Trilhas</span><span>Cultura e notícias</span><span>Sugestões</span></div>
-        <div class="wf-main">
-          <div class="wf-top"><span>Perfil</span></div>
-          <div class="wf-c w3 perfil"><span class="av g"></span><div><h5>Bruno Lima</h5><p>Tech Lead · Produto · Unidade Blumenau</p><p>bruno.lima@empresa.com · gestor: Marcos Prado</p></div></div>
-          <div class="wf-c w2"><h5>Responsabilidades</h5><p>• Arquitetura do produto</p><p>• Revisão de código do time</p><p>• Contratação de devs</p><div class="btn out">Editar (só o gestor)</div></div>
-          <div class="wf-c"><h5>Equipe direta</h5><p>Ana Souza · Diego Rocha · Júlia Alves · Rafael Costa</p></div>
-          <div class="wf-c w2"><h5>Trilhas concluídas</h5><div class="row"><span>Primeiros passos</span><span class="st ok">Concluído</span></div><div class="row"><span>Liderança 1</span><span class="st ok">Concluído</span></div></div>
-          <div class="wf-c"><h5>Formação</h5><p>Só aparece se a pessoa escolheu mostrar.</p></div>
-        </div>
-      </div>
+      <h2>T04 · Perfil da pessoa <span class="tag p3">Extra</span></h2>
+      <figure class="figma"><a href="img/telas/t04-perfil.jpg" target="_blank" rel="noopener"><img src="img/telas/t04-perfil.jpg" alt="Perfil no Figma" loading="lazy"></a><figcaption>Tela do Fernando no Figma. Clique para ampliar. O que muda está em "Ajustes no Figma".</figcaption></figure>
       <dl class="ficha">
+        <dt>Fase</dt><dd>Extra. No núcleo, o painel lateral do organograma mostra os dados da pessoa. Só começa depois do núcleo das outras telas pronto.</dd>
+        <dt>Ajustes no Figma</dt><dd><ul><li>Mantém o cabeçalho, "Minha posição na organização" e "Trilhas em andamento" (só no próprio perfil ou para o gestor direto).</li><li><b>Incluir "Responsabilidades"</b>, com o botão "Editar" só para o gestor direto, e os selos de trilhas concluídas.</li><li>Tirar caminho de carreira, PDI, competências, feedbacks recebidos, certificados e "Editar perfil".</li><li>A mesma tela serve para o próprio perfil (menu "Meu perfil") e para o de outra pessoa (vindo do organograma); no de outra pessoa, sem progresso.</li><li>O gestor da Ana é o Bruno Lima, como na página inicial.</li></ul></dd>
         <dt>Mostra</dt><dd>Dados corporativos (visíveis a todos), responsabilidades, equipe direta, selos de trilhas concluídas e, se a pessoa permitir, formação.</dd>
         <dt>Ações</dt><dd>O gestor direto edita as responsabilidades (RN08). Para os outros, o botão não aparece e a API responde 403.</dd>
         <dt>Regra</dt><dd>Colegas não veem o progresso nem as notas de ninguém (RN17 a RN20), só os selos de concluído.</dd>
@@ -483,21 +474,10 @@
       </dl>
 
       <h2>T05 · Catálogo de trilhas</h2>
-      <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span class="on">Trilhas</span><span>Cultura e notícias</span><span>Sugestões</span></div>
-        <div class="wf-main">
-          <div class="wf-top"><span>Trilhas</span></div>
-          <div class="wf-c w3"><h5>Minhas trilhas</h5>
-            <div class="row prog"><span>Primeiros passos · obrigatória · até 20/12</span><span class="bar curta"><i style="width:60%"></i></span><span class="st and">Em andamento</span></div>
-            <div class="row prog"><span>Segurança da informação · obrigatória · até 05/12</span><span class="bar curta"><i style="width:30%"></i></span><span class="st atr">Atrasada</span></div>
-            <div class="row prog"><span>Comunicação · por conta própria</span><span class="bar curta"><i style="width:40%"></i></span><span class="st and">Em andamento</span></div>
-          </div>
-          <div class="wf-c"><h5>Liderança 1</h5><p>4 cursos · aberta</p><div class="btn out">Inscrever-se</div></div>
-          <div class="wf-c"><h5>Excel para análise</h5><p>3 cursos · aberta</p><div class="btn out">Inscrever-se</div></div>
-          <div class="wf-c"><h5>Inglês técnico</h5><p>5 cursos · aberta</p><div class="btn out">Inscrever-se</div></div>
-        </div>
-      </div>
+      <figure class="figma"><a href="img/telas/t05-trilhas.jpg" target="_blank" rel="noopener"><img src="img/telas/t05-trilhas.jpg" alt="Trilhas no Figma" loading="lazy"></a><figcaption>Tela do Fernando no Figma. Clique para ampliar. O que muda está em "Ajustes no Figma".</figcaption></figure>
       <dl class="ficha">
+        <dt>Núcleo</dt><dd>O banner "Continue de onde parou" (a trilha em andamento mais recente) e a grade com as trilhas da pessoa, cada uma com etiqueta, barra de progresso, prazo e o botão "Continuar".</dd>
+        <dt>Ajustes no Figma</dt><dd><ul><li>Mantém "Continue de onde parou", os cartões com progresso e "Próximos prazos" (tudo sai do <code>GET /paths</code>).</li><li>Etiquetas: "Obrigatória" (atribuída, com prazo) e "Livre" (trilha aberta). Incluir o status <b>"Atrasada"</b> em vermelho.</li><li>Abas: Todas, Em andamento, Obrigatórias e Concluídas (filtro no próprio app). Tirar a aba e a etiqueta "Carreira".</li><li>Tirar horas de estudo, certificados, competências e a meta do ano. "Minha evolução" pode ficar como a média do progresso.</li><li>Os cartões das trilhas abertas em que a pessoa não está têm o botão "Inscrever-se".</li></ul></dd>
         <dt>Mostra</dt><dd>"Minhas trilhas": as atribuídas (obrigatórias primeiro, por prazo) e as que a pessoa escolheu, com barra de progresso e status. "Trilhas abertas": as do catálogo em que ela ainda não está.</dd>
         <dt>Ações</dt><dd>Clicar numa trilha abre a T06. "Inscrever-se" chama <code>POST /paths/{id}/enroll</code> e a trilha passa para "Minhas trilhas", sem prazo (RN42).</dd>
         <dt>Erros</dt><dd>409 <code>ALREADY_ENROLLED</code> se já estiver inscrita: só recarrega a lista.</dd>
@@ -505,8 +485,9 @@
       </dl>
 
       <h2>T06 · Trilha, curso e quiz</h2>
+      <p class="sem-figma"><b>Ainda sem tela no Figma.</b> Não precisa desenhar no Figma: o Fernando faz direto no código a partir deste esboço, com os componentes comuns.</p>
       <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span class="on">Trilhas</span><span>Cultura e notícias</span><span>Sugestões</span></div>
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span class="on">Trilhas</span><span>Cultura</span><span>Notícias</span><span>Feedback</span></div>
         <div class="wf-main curso">
           <div class="wf-top"><span>Comunicação › Escuta ativa</span><span class="st and">Em andamento</span></div>
           <div class="wf-c modulos"><h5>Módulos</h5><p class="feito">✓ 1. Por que ouvir</p><p class="feito">✓ 2. Perguntas abertas</p><p class="atual">● 3. Escuta ativa</p><p>○ Quiz final (nota mínima 70)</p></div>
@@ -514,6 +495,7 @@
         </div>
       </div>
       <dl class="ficha">
+        <dt>Núcleo</dt><dd>A tela inteira: é o centro da demonstração. Vídeo vira o botão "Assistir", que abre o link.</dd>
         <dt>Trilha</dt><dd><code>/trilhas/:id</code> mostra título, descrição, prazo (se obrigatória) e a lista de cursos em ordem, cada um com status. Clicar num curso abre <code>/cursos/:id</code>.</dd>
         <dt>Curso</dt><dd>Lista de módulos à esquerda e o módulo atual à direita. <b>TEXT</b>: texto. <b>LINK</b>: botão "Abrir link" (nova aba). <b>VIDEO</b>: vídeo do YouTube incorporado (no Flutter web, um <code>HtmlElementView</code> com iframe; se der trabalho, um botão "Assistir" que abre o link).</dd>
         <dt>Ações</dt><dd>"Marcar como visto e continuar" chama <code>POST /modules/{id}/complete</code> e vai para o próximo módulo. Depois do último módulo, aparece "Fazer o quiz", na mesma tela (<code>/cursos/:id/quiz</code>).</dd>
@@ -523,7 +505,7 @@
 
       <h3>Quiz, dentro da T06</h3>
       <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span class="on">Trilhas</span><span>Cultura e notícias</span><span>Sugestões</span></div>
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span class="on">Trilhas</span><span>Cultura</span><span>Notícias</span><span>Feedback</span></div>
         <div class="wf-main">
           <div class="wf-top"><span>Escuta ativa › Quiz final</span><small>nota mínima 70</small></div>
           <div class="wf-c w2"><h5>1. O que é escuta ativa?</h5><p>◉ Ouvir com atenção e confirmar o que entendeu</p><p>○ Responder rápido</p><p>○ Anotar tudo</p>
@@ -540,8 +522,9 @@
       </dl>
 
       <h2>T07 · Meu time (gestor)</h2>
+      <p class="sem-figma"><b>Ainda sem tela no Figma.</b> Não precisa desenhar no Figma: o Carlos faz direto no código a partir deste esboço, com os componentes comuns.</p>
       <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span>Cultura e notícias</span><span>Sugestões</span><span class="on">Meu time</span></div>
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span>Cultura</span><span>Notícias</span><span>Feedback</span><span class="on">Meu time</span></div>
         <div class="wf-main">
           <div class="wf-top"><span>Meu time · Produto</span></div>
           <div class="wf-c"><h5>Humor médio (7 dias)</h5><p class="grande">🙂 3,9</p><p>com 4 respostas</p></div>
@@ -554,26 +537,17 @@
         </div>
       </div>
       <dl class="ficha">
+        <dt>Núcleo</dt><dd>Só a lista dos subordinados diretos com trilha, prazo, barra de progresso e status, atrasadas primeiro (<code>GET /team/progress</code>).</dd>
         <dt>Mostra</dt><dd>Humor médio do time, trilhas obrigatórias atrasadas em destaque e o progresso de cada subordinado direto, sem as notas dos quizzes.</dd>
         <dt>Regra</dt><dd>Com menos de 3 respostas de humor no período, mostra "Poucas respostas para exibir" (RN28). O gestor só vê os subordinados diretos (RF39).</dd>
         <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/trilhas.md">docs/api/trilhas.md</a> · <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/comunicacao.md">docs/api/comunicacao.md</a></dd>
       </dl>
 
-      <h2>T08 · Pessoas (RH)</h2>
-      <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span class="sep">RH</span><span class="on">Pessoas</span><span>Conclusão</span></div>
-        <div class="wf-main">
-          <div class="wf-top"><span>Pessoas</span><div class="btn cheio">+ Nova pessoa</div></div>
-          <div class="wf-c w2"><div class="inp">Buscar por nome ou e-mail…</div>
-            <div class="row cab tab"><span>Nome</span><span>Cargo</span><span>Time</span><span>Status</span></div>
-            <div class="row tab"><span>Ana Souza</span><span>Dev Júnior</span><span>Produto</span><span class="st ok">Ativa</span></div>
-            <div class="row tab"><span>Diego Rocha</span><span>Dev Pleno</span><span>Produto</span><span class="st ok">Ativo</span></div>
-            <div class="row tab"><span>Lucas Neri</span><span>Vendedor</span><span>Comercial</span><span class="st">Inativo</span></div>
-          </div>
-          <div class="wf-c"><h5>Nova pessoa</h5><span class="lbl">Nome</span><div class="inp">Júlia Alves</div><span class="lbl">E-mail</span><div class="inp">julia.alves@empresa.com</div><span class="lbl">Cargo · Unidade · Time</span><div class="inp">Designer ▾</div><span class="lbl">Gestor direto</span><div class="inp">Bruno Lima ▾</div><span class="lbl">Senha inicial</span><div class="inp">••••••••</div><div class="btn cheio">Salvar</div></div>
-        </div>
-      </div>
+      <h2>T08 · Colaboradores (RH)</h2>
+      <figure class="figma"><a href="img/telas/t08-colaboradores.jpg" target="_blank" rel="noopener"><img src="img/telas/t08-colaboradores.jpg" alt="Colaboradores no Figma" loading="lazy"></a><figcaption>Tela do Fernando no Figma. Clique para ampliar. O que muda está em "Ajustes no Figma".</figcaption></figure>
       <dl class="ficha">
+        <dt>Núcleo</dt><dd>Lista com busca, o formulário "Novo colaborador" (com senha inicial) e o botão "Inativar" em cada linha.</dd>
+        <dt>Ajustes no Figma</dt><dd><ul><li>O nome da tela passa a ser "Colaboradores", como no Figma.</li><li><b>Trocar "convite por e-mail" pelo campo "Senha inicial"</b>: o RH define a senha e repassa à pessoa.</li><li>Cargo e time viram listas de escolha (vêm do banco); incluir unidade e padrinho. Tirar "Trilha inicial": o onboarding é atribuído sozinho.</li><li>Cada linha ganha as ações <b>Editar</b> e <b>Inativar</b>; na edição, "Definir nova senha".</li><li>Status só "Ativo" e "Inativo". A coluna de trilha mostra só o status do onboarding, sem % (o RH vê só o status, RN20).</li><li>Tirar "Importar planilha" e os números do topo.</li></ul></dd>
         <dt>Mostra</dt><dd>Lista com busca e o formulário em painel lateral (o mesmo para criar e editar).</dd>
         <dt>Ações</dt><dd>Criar, editar e inativar (nunca excluir, RN02). Ao salvar uma pessoa nova, a API atribui a trilha de onboarding com prazo (RF33). É aqui que nasce toda conta do Nexus: o RH preenche os dados e a <b>senha inicial</b> e repassa o acesso à pessoa.</dd>
         <dt>Redefinir senha</dt><dd>Na edição, o botão "Definir nova senha" atende quem esqueceu a senha. A senha nunca aparece na lista nem volta da API.</dd>
@@ -582,8 +556,9 @@
       </dl>
 
       <h2>T09 · Conclusão e atribuição (RH)</h2>
+      <p class="sem-figma"><b>Ainda sem tela no Figma.</b> Não precisa desenhar no Figma: o Carlos faz direto no código a partir deste esboço, com os componentes comuns.</p>
       <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span class="sep">RH</span><span>Pessoas</span><span class="on">Conclusão</span></div>
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span class="sep">RH</span><span>Colaboradores</span><span class="on">Conclusão</span></div>
         <div class="wf-main">
           <div class="wf-top"><span>Conclusão das trilhas</span><div class="btn cheio">Atribuir trilha</div></div>
           <div class="wf-c"><h5>Concluídas</h5><p class="grande">72%</p></div>
@@ -596,44 +571,41 @@
         </div>
       </div>
       <dl class="ficha">
+        <dt>Núcleo</dt><dd>A tabela pessoa × trilha com status e o painel "Atribuir trilha".</dd>
         <dt>Mostra</dt><dd>Concluídas e atrasadas no topo e a tabela pessoa × trilha com prazo e status. Atrasadas primeiro. Nunca mostra notas (RN20). Filtro por time (<code>GET /reports/completion?teamId=</code>).</dd>
         <dt>Atribuir trilha</dt><dd>O botão abre o painel: trilha + uma pessoa ou um time + prazo. Sempre obrigatória. <code>POST /assignments</code>; quem já tem a trilha é ignorado, e a resposta diz quantas pessoas receberam. A tabela recarrega.</dd>
         <dt>Cursos e trilhas</dt><dd>Vêm dos dados de exemplo. Não há tela para o RH criar cursos, trilhas, unidades, cargos ou times no MVP.</dd>
         <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/trilhas.md">docs/api/trilhas.md</a></dd>
       </dl>
 
-      <h2>T10 · Cultura e notícias</h2>
-      <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span class="on">Cultura e notícias</span><span>Sugestões</span></div>
-        <div class="wf-main">
-          <div class="wf-top"><span>Cultura e notícias</span><div class="btn cheio">Publicar notícia (RH)</div></div>
-          <div class="wf-c"><h5>Transparência</h5><p>Falamos abertamente sobre decisões e erros.</p></div>
-          <div class="wf-c"><h5>Aprender sempre</h5><p>Todo mundo ensina e todo mundo aprende.</p></div>
-          <div class="wf-c"><h5>Cliente no centro</h5><p>Cada entrega começa pelo problema do cliente.</p></div>
-          <div class="wf-c w2"><h5>Notícias</h5><h5>Novo programa de mentoria</h5><small>09/12/2026 · Carla Mendes · Empresa toda</small><p>A partir de janeiro, cada pessoa nova terá um mentor…</p>
-            <h5>Atualização da política de home office</h5><small>08/12/2026 · Carla Mendes · Empresa toda</small><p>Os dias presenciais passam a ser…</p></div>
-          <div class="wf-c"><h5>Políticas</h5><div class="row"><span>Código de conduta</span><span class="btn out">Baixar</span></div><div class="row"><span>Home office</span><span class="btn out">Baixar</span></div></div>
-        </div>
-      </div>
+      <h2>T10 · Cultura e onboarding</h2>
+      <figure class="figma"><a href="img/telas/t10-cultura.jpg" target="_blank" rel="noopener"><img src="img/telas/t10-cultura.jpg" alt="Cultura e onboarding no Figma" loading="lazy"></a><figcaption>Tela do Fernando no Figma. Clique para ampliar. O que muda está em "Ajustes no Figma".</figcaption></figure>
       <dl class="ficha">
-        <dt>Mostra</dt><dd>No topo, os valores (<code>VALUE</code>) em cartões. Embaixo, o feed de notícias que a pessoa pode ver (empresa toda ou um dos seus times), da mais nova para a mais antiga, e ao lado as políticas (<code>POLICY</code>) com o botão para baixar.</dd>
-        <dt>Ações</dt><dd>RH: "Publicar notícia" abre um diálogo com título, texto e público ("Empresa toda" = <code>teamId: null</code>, ou um time); confirma antes de enviar (<code>POST /news</code>). Sem rascunho, agendamento ou edição.</dd>
-        <dt>Cultura</dt><dd>Valores e políticas vêm dos dados de exemplo; não há formulário para editá-los no MVP. O documento é um link (sem upload).</dd>
+        <dt>Núcleo</dt><dd>A tela inteira como <b>texto fixo no app</b> (valores, políticas, guia, primeiros 90 dias, materiais e a quem recorrer), num arquivo de constantes. Não usa a API.</dd>
+        <dt>Ajustes no Figma</dt><dd><ul><li>Bate com o plano. Os cartões sem API viram texto fixo no app (ver "Texto fixo").</li></ul></dd>
+        <dt>Mostra</dt><dd>Valores (<code>VALUE</code>) em pílulas e políticas (<code>POLICY</code>) com o link para baixar, vindos do <code>GET /culture</code>. O cartão "Progresso do onboarding" usa a trilha de onboarding da pessoa (o bloco <code>onboarding</code> do <code>GET /home</code>), com o botão "Continuar" que abre a T06.</dd>
+        <dt>Texto fixo</dt><dd>"Missão e visão", "Guia de onboarding", "Primeiros 90 dias", "Materiais de apoio" e "A quem recorrer" são textos fixos no app, sem API. Ficam num arquivo de constantes para trocar fácil.</dd>
+        <dt>Regra</dt><dd>Valores e políticas vêm dos dados de exemplo; não há formulário para editá-los no MVP. O documento é um link (sem upload).</dd>
         <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/comunicacao.md">docs/api/comunicacao.md</a></dd>
       </dl>
 
-      <h2>T11 · Sugestões</h2>
-      <div class="wf">
-        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span>Cultura e notícias</span><span class="on">Sugestões</span></div>
-        <div class="wf-main">
-          <div class="wf-top"><span>Sugestões</span></div>
-          <div class="wf-tabs"><span class="on">Enviar</span><span>Acompanhar</span><span>Recebidas (RH)</span></div>
-          <div class="wf-c w2"><span class="lbl">Sua sugestão</span><div class="inp area">Poderíamos ter um café com a diretoria uma vez por mês…</div><p>☑ Enviar como anônimo: nem o RH saberá quem enviou</p><div class="btn cheio">Enviar</div></div>
-          <div class="wf-c"><h5>Enviada!</h5><p>Guarde o seu protocolo para ver a resposta:</p><p class="grande">NX-7K3P9Q</p><div class="btn out">Copiar</div></div>
-        </div>
-      </div>
+      <h2>T11 · Notícias</h2>
+      <figure class="figma"><a href="img/telas/t11-noticias.jpg" target="_blank" rel="noopener"><img src="img/telas/t11-noticias.jpg" alt="Notícias no Figma" loading="lazy"></a><figcaption>Tela do Fernando no Figma. Clique para ampliar. O que muda está em "Ajustes no Figma".</figcaption></figure>
       <dl class="ficha">
-        <dt>Enviar</dt><dd>Texto (10 a 2.000 caracteres) e a caixa "Enviar como anônimo". A resposta traz o protocolo, mostrado com o botão Copiar. <code>POST /suggestions</code>.</dd>
+        <dt>Núcleo</dt><dd>Tudo o que está na ficha: é simples.</dd>
+        <dt>Ajustes no Figma</dt><dd><ul><li>Tirar as abas Comunicados, Eventos e Reconhecimentos e as etiquetas de categoria: a notícia não tem categoria.</li><li>Tirar "Próximos eventos" e "Reconhecimentos" da lateral. A agenda já aparece na página inicial.</li><li>"+ Publicar notícia" só aparece para o RH.</li></ul></dd>
+        <dt>Mostra</dt><dd>O feed do <code>GET /news</code> (empresa toda ou um dos times da pessoa), da mais nova para a mais antiga. A mais nova aparece no cartão de destaque escuro; as outras, em lista. "Ler notícia" abre a notícia inteira num diálogo.</dd>
+        <dt>Ações</dt><dd>RH: "Publicar notícia" abre um diálogo com título, texto e público ("Empresa toda" = <code>teamId: null</code>, ou um time); confirma antes de enviar (<code>POST /news</code>). Sem rascunho, agendamento ou edição. Para os outros perfis, o botão não aparece.</dd>
+        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/comunicacao.md">docs/api/comunicacao.md</a></dd>
+      </dl>
+
+      <h2>T12 · Pesquisas e feedback</h2>
+      <figure class="figma"><a href="img/telas/t12-feedback.jpg" target="_blank" rel="noopener"><img src="img/telas/t12-feedback.jpg" alt="Pesquisas e feedback no Figma" loading="lazy"></a><figcaption>Tela do Fernando no Figma. Clique para ampliar. O que muda está em "Ajustes no Figma".</figcaption></figure>
+      <dl class="ficha">
+        <dt>Núcleo</dt><dd>Humor, enviar sugestão (mostra o protocolo depois de enviar) e a aba "Recebidas" para o RH responder.</dd>
+        <dt>Ajustes no Figma</dt><dd><ul><li>Humor com cinco opções. Tirar "Humor da semana (RH)": o humor médio só aparece para o gestor, na T07.</li><li>Tirar "Pesquisa de clima" e "Pesquisas abertas" (fora do MVP).</li><li>Sugestão: tirar o campo "Assunto" (a API só tem a mensagem). Depois de enviar, mostrar o <b>protocolo</b> com o botão Copiar.</li><li>"Minhas sugestões" vira "Acompanhar sugestão": campo para o protocolo e o resultado. Status só "Aberta" e "Respondida".</li><li>A aba "Recebidas" do RH não está no Figma: lista de cartões com a sugestão, um campo de resposta e o botão "Responder", no mesmo estilo.</li></ul></dd>
+        <dt>Humor</dt><dd>O cartão "Como você está hoje?" é o mesmo da T02: cinco botões, <code>POST /moods</code>, e 409 vira "Obrigado, até amanhã".</dd>
+        <dt>Enviar</dt><dd>Só o campo de mensagem (10 a 2.000 caracteres) e a caixa "Enviar como anônimo". A resposta traz o protocolo, mostrado com o botão Copiar. <code>POST /suggestions</code>.</dd>
         <dt>Acompanhar</dt><dd>Campo para o protocolo e botão "Consultar" (<code>GET /suggestions/protocol/{code}</code>): mostra o texto, o status e a resposta do RH.</dd>
         <dt>Recebidas (RH)</dt><dd>Lista com abertas primeiro; anônimas aparecem como "Anônimo". Cada item tem um campo de resposta e o botão "Responder" (<code>POST /suggestions/{id}/reply</code>).</dd>
         <dt>Regra</dt><dd>Anônima não grava o autor no banco (RN31). Consultar por protocolo inexistente dá 404.</dd>
@@ -666,32 +638,36 @@
       </div>
 
       <h2>Rotas</h2>
+      <p><b>Núcleo</b> é o que a demonstração precisa: 25 rotas, quase todas leituras simples ou cadastros. As 7 rotas extras e os blocos extras do <code>GET /home</code> são justamente as partes mais trabalhosas. <b>Extra</b> só entra depois do núcleo pronto e testado, na manhã de 11/12.</p>
       <p>Cada grupo de rotas tem o seu arquivo de contrato: <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/README.md">README.md</a> (padrões, erros e enums), <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/auth.md">auth.md</a> (login, usuário logado, senha), <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/home.md">home.md</a> (página inicial), <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/pessoas.md">pessoas.md</a> (pessoas, organograma e estrutura), <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/trilhas.md">trilhas.md</a> (cursos, quiz, trilhas, progresso, relatórios e carreira) e <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/comunicacao.md">comunicacao.md</a> (humor, cultura, notícias e sugestões).</p>
       <div class="tabela fichas">
         <table>
-          <thead><tr><th>Rota</th><th>Quem pode</th><th>Para quê</th><th>Prioridade</th></tr></thead>
+          <thead><tr><th>Rota</th><th>Quem pode</th><th>Para quê</th><th>Fase</th></tr></thead>
           <tbody>
-            <tr><td><code>POST /auth/login</code></td><td data-r="Quem pode">Aberta</td><td data-r="Para quê">Devolve o token e os dados do usuário</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>GET /auth/me</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Dados do usuário logado, ao reabrir o app</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>GET /home</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Todos os blocos da página inicial</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>GET /org-chart</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Árvore de pessoas pelo gestor direto</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>GET /people/{id}</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Perfil, filtrado conforme quem pede</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>PUT /people/{id}/responsibilities</code></td><td data-r="Quem pode">Gestor direto</td><td data-r="Para quê">Troca a lista de responsabilidades</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>GET /people</code> · <code>POST /people</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Lista com busca e cadastro com senha inicial (atribui o onboarding)</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>PUT /people/{id}</code> · <code>PATCH /people/{id}/status</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Edição (inclusive nova senha) e ativar ou inativar</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>GET /units</code>, <code>/positions</code>, <code>/teams</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Opções dos formulários e filtros (vêm dos dados de exemplo)</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>GET /paths</code> · <code>GET /paths/{id}</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Minhas trilhas e trilhas abertas, e detalhe com cursos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>POST /paths/{id}/enroll</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Inscrição numa trilha aberta, sem prazo (RN42)</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>GET /courses/{id}</code> · <code>POST /modules/{id}/complete</code></td><td data-r="Quem pode">Quem tem a trilha</td><td data-r="Para quê">Conteúdo do curso e marcar módulo visto</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>GET /courses/{id}/quiz</code> · <code>POST /courses/{id}/quiz/attempts</code></td><td data-r="Quem pode">Quem tem a trilha</td><td data-r="Para quê">Perguntas (sem a resposta certa) e correção com nota</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>POST /assignments</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Atribuir trilha a uma pessoa ou time, com prazo</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>GET /team/progress</code> · <code>GET /team/mood</code></td><td data-r="Quem pode">Gestor</td><td data-r="Para quê">Progresso dos diretos e humor médio (mínimo de 3)</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>GET /reports/completion</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Status por pessoa e trilha, sem notas</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>POST /moods</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Humor do dia, de 1 a 5 (409 se já registrou)</td><td data-r="Prioridade"><span class="tag p2">P2</span></td></tr>
-            <tr><td><code>GET /culture</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Valores e políticas (vêm dos dados de exemplo)</td><td data-r="Prioridade"><span class="tag p2">P2</span></td></tr>
-            <tr><td><code>GET /news</code> · <code>POST /news</code></td><td data-r="Quem pode">Todos leem, RH publica</td><td data-r="Para quê">Feed filtrado pelo público</td><td data-r="Prioridade"><span class="tag p2">P2</span></td></tr>
-            <tr><td><code>POST /suggestions</code> · <code>GET /suggestions/protocol/{code}</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Enviar e acompanhar pelo protocolo</td><td data-r="Prioridade"><span class="tag p2">P2</span></td></tr>
-            <tr><td><code>GET /suggestions</code> · <code>POST /suggestions/{id}/reply</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Ver as recebidas e responder</td><td data-r="Prioridade"><span class="tag p2">P2</span></td></tr>
+            <tr><td><code>POST /auth/login</code></td><td data-r="Quem pode">Aberta</td><td data-r="Para quê">Devolve o token e os dados do usuário</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /auth/me</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Dados do usuário logado, ao reabrir o app</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /home</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Núcleo: saudação, humor de hoje, onboarding, trilha atual e últimas notícias. Os outros blocos voltam vazios até a fase extra</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /org-chart</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Árvore de pessoas pelo gestor direto (o app mostra em colunas por time)</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /people</code> · <code>POST /people</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Lista com busca e cadastro com senha inicial (atribui o onboarding)</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>PATCH /people/{id}/status</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Inativar ou reativar</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /units</code>, <code>/positions</code>, <code>/teams</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Opções do formulário de cadastro e da atribuição (só leitura, vêm dos dados de exemplo)</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /paths</code> · <code>GET /paths/{id}</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Minhas trilhas e detalhe com os cursos</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /courses/{id}</code> · <code>POST /modules/{id}/complete</code></td><td data-r="Quem pode">Quem tem a trilha</td><td data-r="Para quê">Conteúdo do curso e marcar módulo visto</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /courses/{id}/quiz</code> · <code>POST /courses/{id}/quiz/attempts</code></td><td data-r="Quem pode">Quem tem a trilha</td><td data-r="Para quê">Perguntas (sem a resposta certa) e correção com nota</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>POST /assignments</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Atribuir trilha a uma pessoa ou time, com prazo</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /team/progress</code></td><td data-r="Quem pode">Gestor</td><td data-r="Para quê">Progresso dos subordinados diretos</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /reports/completion</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Status por pessoa e trilha, sem notas</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>POST /moods</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Humor do dia, de 1 a 5 (409 se já registrou)</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /news</code> · <code>POST /news</code></td><td data-r="Quem pode">Todos leem, RH publica</td><td data-r="Para quê">Feed filtrado pelo público</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>POST /suggestions</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Enviar sugestão, anônima ou não; devolve o protocolo</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /suggestions</code> · <code>POST /suggestions/{id}/reply</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Ver as recebidas e responder</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /home</code> completo</td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Pendências, agenda, contatos, destaques e os cartões do gestor e do RH</td><td data-r="Fase"><span class="tag p3">Extra</span></td></tr>
+            <tr><td><code>GET /people/{id}</code> · <code>PUT /people/{id}/responsibilities</code></td><td data-r="Quem pode">Todos · gestor direto</td><td data-r="Para quê">Perfil completo (T04) e edição das responsabilidades</td><td data-r="Fase"><span class="tag p3">Extra</span></td></tr>
+            <tr><td><code>PUT /people/{id}</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Editar pessoa e definir nova senha</td><td data-r="Fase"><span class="tag p3">Extra</span></td></tr>
+            <tr><td><code>POST /paths/{id}/enroll</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Inscrição numa trilha aberta, sem prazo (RN42)</td><td data-r="Fase"><span class="tag p3">Extra</span></td></tr>
+            <tr><td><code>GET /team/mood</code></td><td data-r="Quem pode">Gestor</td><td data-r="Para quê">Humor médio do time (mínimo de 3 respostas)</td><td data-r="Fase"><span class="tag p3">Extra</span></td></tr>
+            <tr><td><code>GET /culture</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Valores e políticas do banco (no núcleo, a T10 usa texto fixo)</td><td data-r="Fase"><span class="tag p3">Extra</span></td></tr>
+            <tr><td><code>GET /suggestions/protocol/{code}</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Acompanhar uma sugestão pelo protocolo</td><td data-r="Fase"><span class="tag p3">Extra</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -937,33 +913,33 @@ JWT_SECRET=uma-frase-longa-com-mais-de-32-caracteres</code></pre>
           <tbody>
             <tr><td>09/12 manhã</td>
               <td data-r="Gabriel">Projeto Spring Boot, <code>V1__schema.sql</code> copiado de <code>docs/banco/</code>, login com JWT, erros padrão e <code>GET /auth/me</code></td>
-              <td data-r="Fernando">Projeto Flutter, tema, esqueleto com menu, rotas, cliente HTTP e T01 Login com mock</td>
-              <td data-r="Carlos">Componentes comuns (cartão, etiqueta, barra, lista vazia) e a lista da T08 Pessoas com mock</td>
+              <td data-r="Fernando">Projeto Flutter, tema com as cores do Figma, menu por perfil, barra superior, rotas, cliente HTTP e T01 Login com mock</td>
+              <td data-r="Carlos">Componentes comuns no estilo do Figma: cartão, pílula, etiqueta de status, barra de progresso, banner escuro e os estados (carregando, vazio, erro)</td>
               <td data-r="Carimo"><code>docker-compose.yml</code> (MySQL, API, app), <code>.env.example</code> e CI de build</td>
-              <td data-r="Bernardo">Entregas do Dia 03, <code>V2__dados_exemplo.sql</code> com pessoas e organograma, revisar PRs</td></tr>
+              <td data-r="Bernardo">Entregas do Dia 03 e <code>V2__dados_exemplo.sql</code>: pessoas, times, cursos, trilhas, quizzes e notícias</td></tr>
             <tr><td>09/12 tarde</td>
-              <td data-r="Gabriel">Pessoas, listas de unidades, cargos e times, hierarquia sem ciclos (com teste), organograma, perfil e responsabilidades</td>
-              <td data-r="Fernando">T02 Página inicial com o mock do contrato e registro de humor</td>
-              <td data-r="Carlos">T03 Organograma, T04 Perfil e o formulário da T08 Pessoas com mock</td>
-              <td data-r="Carimo">Ambiente de demonstração no ar; ligar T01 à API real e testar login dos três perfis</td>
-              <td data-r="Bernardo">Contratos revisados; cursos, trilhas, cultura e estrutura nos dados de exemplo</td></tr>
+              <td data-r="Gabriel">Pessoas: listar, cadastrar (com onboarding automático) e inativar; hierarquia sem ciclos (com teste); unidades, cargos e times; <code>GET /org-chart</code></td>
+              <td data-r="Fernando">T02 Página inicial (núcleo) e T10 Cultura e onboarding (texto fixo), com mock</td>
+              <td data-r="Carlos">T08 Colaboradores e T03 Organograma em colunas, com mock</td>
+              <td data-r="Carimo">Ambiente de demonstração no ar; ligar T01 à API e testar o login dos três perfis</td>
+              <td data-r="Bernardo">Revisar PRs; testar o cadastro de pessoa</td></tr>
             <tr><td>10/12 manhã</td>
-              <td data-r="Gabriel">Leitura de trilhas e cursos, módulos, quiz, atribuições, onboarding automático e progresso (com testes)</td>
-              <td data-r="Fernando">T05 Catálogo e T06 Trilha, curso e quiz</td>
+              <td data-r="Gabriel">Trilhas, cursos, módulos, quiz, progresso, atribuições, <code>GET /team/progress</code> e <code>GET /reports/completion</code> (com testes)</td>
+              <td data-r="Fernando">T05 Trilhas e T06 Trilha, curso e quiz</td>
               <td data-r="Carlos">T07 Meu time e T09 Conclusão e atribuição</td>
-              <td data-r="Carimo">Ligar T03, T04 e T08 à API; testar permissões (403) com cada perfil</td>
-              <td data-r="Bernardo">Testar o fluxo de pessoas e organograma; revisar PRs</td></tr>
+              <td data-r="Carimo">Ligar T03 e T08 à API; testar permissões (403) com cada perfil</td>
+              <td data-r="Bernardo">Testar pessoas e organograma; revisar PRs</td></tr>
             <tr><td>10/12 tarde</td>
-              <td data-r="Gabriel"><code>GET /home</code> completo, cultura, notícias, humor e sugestões</td>
-              <td data-r="Fernando">T10 Cultura e notícias</td>
-              <td data-r="Carlos">T11 Sugestões</td>
+              <td data-r="Gabriel"><code>GET /home</code> (núcleo), humor, notícias e sugestões</td>
+              <td data-r="Fernando">T11 Notícias</td>
+              <td data-r="Carlos">T12 Pesquisas e feedback</td>
               <td data-r="Carimo">Ligar T02, T05, T06, T07 e T09 à API; backup do banco de demonstração</td>
-              <td data-r="Bernardo">Testar trilhas; primeira versão do roteiro da apresentação</td></tr>
+              <td data-r="Bernardo">Testar o roteiro da demo de ponta a ponta; primeira versão do roteiro da apresentação</td></tr>
             <tr><td>11/12 manhã</td>
-              <td data-r="Gabriel">Correções e Swagger revisado</td>
-              <td data-r="Fernando">Ajustes visuais e estados de carregando e erro</td>
-              <td data-r="Carlos">Ajustes visuais e listas vazias</td>
-              <td data-r="Carimo">Versão final congelada e publicada até o meio-dia</td>
+              <td data-r="Gabriel">Correções; extras só com o núcleo testado (perfil, editar pessoa, humor do time)</td>
+              <td data-r="Fernando">Ajustes visuais; extras só com o núcleo pronto</td>
+              <td data-r="Carlos">Ajustes; T04 Perfil se o núcleo estiver pronto</td>
+              <td data-r="Carimo">Ligar T11 e T12; versão final congelada e publicada até o meio-dia</td>
               <td data-r="Bernardo">Slides, roteiro final e README</td></tr>
             <tr><td>11/12 tarde</td><td colspan="5" data-r="Todos">Ensaio com a versão congelada e apresentação</td></tr>
           </tbody>
@@ -975,7 +951,7 @@ JWT_SECRET=uma-frase-longa-com-mais-de-32-caracteres</code></pre>
         <li><b>Contrato antes do código.</b> O Gabriel publica o contrato do módulo em <code>docs/api/</code> no começo do bloco; Fernando e Carlos usam os exemplos de resposta como mock.</li>
         <li><b>Mudou o contrato, avisa.</b> Mudança num contrato já usado pelas telas vai no grupo e no PR, marcando quem faz a tela.</li>
         <li><b>Bloqueado por mais de 30 minutos?</b> Fala no grupo. O Bernardo redistribui ou corta escopo seguindo as prioridades.</li>
-        <li><b>Corte de escopo:</b> primeiro P3, depois P2. P1 não sai da demonstração.</li>
+        <li><b>Corte de escopo:</b> extra só começa com o núcleo pronto e testado. Se atrasar, os extras simplesmente não entram; o núcleo não sai da demonstração.</li>
       </ul>
     </section>
 
@@ -1063,7 +1039,7 @@ docs: adiciona contrato da API de trilhas</code></pre>
 
       <h2>Equipe e processo</h2>
       <dl class="faq">
-        <dt>Terminei a minha parte antes. E agora?</dt><dd>Avise no grupo. A ordem é: ajudar a destravar quem está atrasado num P1, depois testes e ajustes visuais.</dd>
+        <dt>Terminei a minha parte antes. E agora?</dt><dd>Avise no grupo. A ordem é: ajudar a destravar quem está atrasado no núcleo, depois testes, e só então os extras (a tabela "Núcleo e extras" na aba Telas).</dd>
         <dt>Quem aprova o meu PR?</dt><dd>O Bernardo. PR pequeno e com descrição clara é revisado mais rápido.</dd>
         <dt>Encontrei um erro no código de outra pessoa.</dt><dd>Avise a pessoa. Se ela não puder corrigir, abra uma branch <code>fix/…</code> a partir da <code>develop</code>.</dd>
         <dt>Algo neste plano está errado ou faltando.</dt><dd>Fale com o Bernardo. A correção vem para cá num PR, para todo mundo continuar seguindo o mesmo documento.</dd>
