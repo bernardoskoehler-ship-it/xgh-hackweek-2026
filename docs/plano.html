@@ -227,7 +227,7 @@
 
       <h2>Abas deste plano</h2>
       <ul class="indice">
-        <li><a href="#telas"><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span><b>Telas</b><span>As 16 telas, o menu de cada perfil e os esboços das principais.</span></a></li>
+        <li><a href="#telas"><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span><b>Telas</b><span>As 17 telas, o menu de cada perfil e os esboços das principais.</span></a></li>
         <li><a href="#api"><span class="ico" style="--c:#d97706;--t:#fffbeb" aria-hidden="true"><svg><use href="#i-api"/></svg></span><b>API e dados</b><span>Padrões da API, todas as rotas e as tabelas do banco.</span></a></li>
         <li><a href="#codigo"><span class="ico" style="--c:#0d9488;--t:#f0fdfa" aria-hidden="true"><svg><use href="#i-codigo"/></svg></span><b>Organização do código</b><span>Pastas do repositório, do back-end e do Flutter, e como rodar.</span></a></li>
         <li><a href="#tarefas"><span class="ico" style="--c:#16a34a;--t:#f0fdf4" aria-hidden="true"><svg><use href="#i-cronograma"/></svg></span><b>Tarefas por pessoa</b><span>O que cada integrante entrega em cada bloco, até a apresentação.</span></a></li>
@@ -300,7 +300,7 @@
     <!-- Telas -->
     <section class="aba" id="aba-telas">
       <h1><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span>Telas</h1>
-      <p class="lead">São 16 telas. Todas usam o mesmo esqueleto: menu lateral à esquerda, barra superior com o nome da página e o avatar, e o conteúdo em cartões. Os esboços abaixo mostram o conteúdo e a posição; as cores e as medidas seguem a aba <a href="index.html#visual">Padrão visual</a> do site.</p>
+      <p class="lead">São 17 telas. Todas usam o mesmo esqueleto: menu lateral à esquerda, barra superior com o nome da página e o avatar, e o conteúdo em cartões. Os esboços abaixo mostram o conteúdo e a posição; as cores e as medidas seguem a aba <a href="index.html#visual">Padrão visual</a> do site.</p>
 
       <h2>Menu de cada perfil</h2>
       <div class="tabela fichas">
@@ -336,6 +336,7 @@
             <tr><td>T14 · Notícias</td><td data-r="Quem usa">Todos (RH publica)</td><td data-r="Prioridade"><span class="tag p2">P2</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>GET /news</code> · <code>POST /news</code></td></tr>
             <tr><td>T15 · Sugestões</td><td data-r="Quem usa">Todos (RH responde)</td><td data-r="Prioridade"><span class="tag p2">P2</span></td><td data-r="Quem faz">Carlos</td><td data-r="API"><code>POST /suggestions</code> · <code>GET /suggestions/protocol/{code}</code> · <code>GET /suggestions</code> · <code>POST /suggestions/{id}/reply</code></td></tr>
             <tr><td>T16 · Carreira</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p3">P3</span></td><td data-r="Quem faz">Quem terminar antes</td><td data-r="API"><code>GET /people/me/career</code></td></tr>
+            <tr><td>T17 · Minha conta</td><td data-r="Quem usa">Todos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td><td data-r="Quem faz">Fernando</td><td data-r="API"><code>PUT /auth/password</code></td></tr>
           </tbody>
         </table>
       </div>
@@ -351,11 +352,13 @@
             <span class="lbl">Senha</span><div class="inp">••••••••</div>
             <p class="erro">E-mail ou senha incorretos.</p>
             <div class="btn cheio">Entrar</div>
+            <p>Esqueceu a senha? Fale com o RH.</p>
           </div>
         </div>
       </div>
       <dl class="ficha">
-        <dt>Mostra</dt><dd>Nome do Nexus, campos de e-mail e senha e o botão Entrar. Não tem "criar conta": quem cadastra é o RH.</dd>
+        <dt>Mostra</dt><dd>Nome do Nexus, campos de e-mail e senha e o botão Entrar. <b>Não existe "criar conta" nem cadastro público:</b> a conta é criada pelo RH (T09), que informa o e-mail e a senha inicial à pessoa. A pessoa só acessa.</dd>
+        <dt>Esqueci a senha</dt><dd>Texto embaixo do botão: "Esqueceu a senha? Fale com o RH." O RH define uma senha nova na T09. Recuperação por e-mail fica para depois do hackathon.</dd>
         <dt>Ações</dt><dd>Entrar. Com sucesso, guarda o <code>accessToken</code> e vai para a página inicial.</dd>
         <dt>Erros</dt><dd>401: mensagem acima do botão. 422: mensagem embaixo de cada campo, usando <code>fields</code>.</dd>
         <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/login-home.md">docs/api/login-home.md</a></dd>
@@ -474,12 +477,13 @@
             <div class="row tab"><span>Diego Rocha</span><span>Dev Pleno</span><span>Produto</span><span class="st ok">Ativo</span></div>
             <div class="row tab"><span>Lucas Neri</span><span>Vendedor</span><span>Comercial</span><span class="st">Inativo</span></div>
           </div>
-          <div class="wf-c"><h5>Nova pessoa</h5><span class="lbl">Nome</span><div class="inp">Júlia Alves</div><span class="lbl">E-mail</span><div class="inp">julia.alves@empresa.com</div><span class="lbl">Cargo · Unidade · Time</span><div class="inp">Designer ▾</div><span class="lbl">Gestor direto</span><div class="inp">Bruno Lima ▾</div><div class="btn cheio">Salvar</div></div>
+          <div class="wf-c"><h5>Nova pessoa</h5><span class="lbl">Nome</span><div class="inp">Júlia Alves</div><span class="lbl">E-mail</span><div class="inp">julia.alves@empresa.com</div><span class="lbl">Cargo · Unidade · Time</span><div class="inp">Designer ▾</div><span class="lbl">Gestor direto</span><div class="inp">Bruno Lima ▾</div><span class="lbl">Senha inicial</span><div class="inp">••••••••</div><div class="btn cheio">Salvar</div></div>
         </div>
       </div>
       <dl class="ficha">
         <dt>Mostra</dt><dd>Lista com busca e o formulário em painel lateral (o mesmo para criar e editar).</dd>
-        <dt>Ações</dt><dd>Criar, editar e inativar (nunca excluir, RN02). Ao salvar uma pessoa nova, a API atribui a trilha de onboarding com prazo (RF33).</dd>
+        <dt>Ações</dt><dd>Criar, editar e inativar (nunca excluir, RN02). Ao salvar uma pessoa nova, a API atribui a trilha de onboarding com prazo (RF33). É aqui que nasce toda conta do Nexus: o RH preenche os dados e a <b>senha inicial</b> e repassa o acesso à pessoa.</dd>
+        <dt>Redefinir senha</dt><dd>Na edição, o botão "Definir nova senha" atende quem esqueceu a senha. A senha nunca aparece na lista nem volta da API.</dd>
         <dt>Erros</dt><dd>409 se o e-mail já existe (RN01) ou se o gestor escolhido criaria um ciclo (RN04). 422 para campo inválido.</dd>
       </dl>
 
@@ -495,6 +499,7 @@
             <tr><td>T14 · Notícias</td><td data-r="O que tem">Feed com título, data e texto. O RH tem o botão "Publicar", com título, texto e público (empresa toda ou um time).</td></tr>
             <tr><td>T15 · Sugestões</td><td data-r="O que tem">Formulário com texto e a caixa "Enviar como anônimo". Se anônima, mostra o código de protocolo para acompanhar a resposta. O RH tem a aba "Recebidas" para responder.</td></tr>
             <tr><td>T16 · Carreira</td><td data-r="O que tem">Cargo atual → próximo cargo → trilhas exigidas, com as concluídas marcadas. Só se sobrar tempo.</td></tr>
+            <tr><td>T17 · Minha conta</td><td data-r="O que tem">Abre pelo avatar na barra superior: nome, e-mail e cargo (só leitura), "Trocar senha" (senha atual, nova e confirmação) e "Sair".</td></tr>
           </tbody>
         </table>
       </div>
@@ -512,7 +517,7 @@
           <tbody>
             <tr><td>Endereço</td><td data-r="Padrão"><code>http://localhost:8080/api/v1</code> (Spring Boot usa a 8080; o exemplo do contrato com a 3000 deve ser trocado)</td></tr>
             <tr><td>Formato</td><td data-r="Padrão">JSON com nomes em camelCase, datas em ISO 8601 (<code>2026-12-09</code>, <code>2026-12-09T14:00:00-03:00</code>)</td></tr>
-            <tr><td>Login</td><td data-r="Padrão">JWT com 1 hora de validade, enviado como <code>Authorization: Bearer &lt;token&gt;</code>. Só <code>/auth/login</code> é aberta</td></tr>
+            <tr><td>Login</td><td data-r="Padrão">JWT com 1 hora de validade, enviado como <code>Authorization: Bearer &lt;token&gt;</code>. Só <code>/auth/login</code> é aberta. Não existe rota de cadastro público: contas só nascem pelo <code>POST /people</code> do RH</td></tr>
             <tr><td>Perfis</td><td data-r="Padrão"><code>COLABORADOR</code>, <code>GESTOR</code> e <code>RH</code>. A permissão é conferida no back-end (RNF11)</td></tr>
             <tr><td>Erros</td><td data-r="Padrão">Sempre <code>{ "code", "message", "fields"? }</code>. 401 sem login, 403 sem permissão, 404 não encontrado, 409 conflito (e-mail repetido, ciclo na hierarquia, humor já registrado), 422 validação</td></tr>
             <tr><td>Listas</td><td data-r="Padrão">Lista vazia volta como <code>[]</code>, nunca omitida. Sem paginação no MVP</td></tr>
@@ -529,12 +534,13 @@
           <tbody>
             <tr><td><code>POST /auth/login</code></td><td data-r="Quem pode">Aberta</td><td data-r="Para quê">Devolve o token e os dados do usuário</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>GET /auth/me</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Dados do usuário logado, ao reabrir o app</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>PUT /auth/password</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Trocar a própria senha, informando a atual</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>GET /home</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Todos os blocos da página inicial</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>GET /org-chart</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Árvore de pessoas pelo gestor direto</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>GET /people/{id}</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Perfil, filtrado conforme quem pede</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>PUT /people/{id}/responsibilities</code></td><td data-r="Quem pode">Gestor direto</td><td data-r="Para quê">Troca a lista de responsabilidades</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>GET /people</code> · <code>POST /people</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Lista com busca e cadastro (atribui o onboarding)</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
-            <tr><td><code>PUT /people/{id}</code> · <code>PATCH /people/{id}/status</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Edição e ativar ou inativar</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>GET /people</code> · <code>POST /people</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Lista com busca e cadastro com senha inicial (atribui o onboarding)</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
+            <tr><td><code>PUT /people/{id}</code> · <code>PATCH /people/{id}/status</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Edição (inclusive nova senha) e ativar ou inativar</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>GET/POST /units</code>, <code>/positions</code>, <code>/teams</code></td><td data-r="Quem pode">Todos leem, RH cria</td><td data-r="Para quê">Estrutura da empresa e opções dos formulários</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>GET /paths</code> · <code>GET /paths/{id}</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Minhas trilhas e trilhas abertas, e detalhe com cursos</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
             <tr><td><code>POST /paths/{id}/enroll</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Inscrição numa trilha aberta, sem prazo (RN42)</td><td data-r="Prioridade"><span class="tag p1">P1</span></td></tr>
@@ -661,7 +667,7 @@ frontend/assets/mock/        respostas de exemplo copiadas dos contratos</code><
           <thead><tr><th>Bloco</th><th>Gabriel · back-end</th><th>Fernando · telas</th><th>Carlos · telas</th><th>Carimo · integração e testes</th><th>Bernardo · produto</th></tr></thead>
           <tbody>
             <tr><td>09/12 manhã</td>
-              <td data-r="Gabriel">Projeto Spring Boot, <code>V1__schema.sql</code>, login com JWT, erros padrão e <code>GET /auth/me</code></td>
+              <td data-r="Gabriel">Projeto Spring Boot, <code>V1__schema.sql</code>, login com JWT, erros padrão, <code>GET /auth/me</code> e <code>PUT /auth/password</code></td>
               <td data-r="Fernando">Projeto Flutter, tema, esqueleto com menu, rotas, cliente HTTP e T01 Login com mock</td>
               <td data-r="Carlos">Componentes comuns (cartão, etiqueta, barra, lista vazia) e T10 Estrutura com mock</td>
               <td data-r="Carimo"><code>docker-compose.yml</code> (banco, API, app), <code>.env.example</code> e CI de build</td>

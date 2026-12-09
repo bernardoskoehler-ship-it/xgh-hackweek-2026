@@ -1,7 +1,9 @@
 # Nexus MVP – Login (POST) e Home (GET)
 
 Base URL de exemplo: `https://api.nexus.exemplo.com/api/v1`
-Troque pelo endereço real (ex.: `http://localhost:3000/api/v1`).
+Troque pelo endereço real (ex.: `http://localhost:8080/api/v1`).
+
+> **Não existe cadastro público.** Toda conta é criada pelo RH (`POST /people`, com senha inicial). A pessoa recebe o e-mail e a senha do RH e só faz o login abaixo.
 
 ---
 
