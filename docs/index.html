@@ -118,6 +118,15 @@
   .tag.p1 { border-color: #16a34a; color: #16a34a; }
   .tag.p2 { border-color: #d97706; color: #d97706; }
   .tag.p3 { border-color: var(--quiet); color: var(--quiet); }
+  .paleta { list-style: none; padding: 0; display: grid; gap: 10px;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+  .paleta li { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: center; padding: 10px 12px;
+               border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .paleta i { grid-row: span 2; width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--line); }
+  .paleta span { color: var(--quiet); font-size: 13px; line-height: 1.35; }
+  pre { overflow-x: auto; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-size: 13px; line-height: 1.5; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+  .passos { padding-left: 22px; } .passos li { margin-bottom: 6px; }
   .nota { padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
 
   @media print {
@@ -159,7 +168,7 @@
     <section class="aba" id="aba-inicio">
       <h1><span class="ico" style="--c:#2563eb;--t:#eff6ff" aria-hidden="true"><svg><use href="#i-inicio"/></svg></span>X.G.H Solutions — Planejamento do Projeto (Desafio #12)</h1>
       <p class="meta">Atualizado em 08/12/2026 · Bernardo Schmidt Koehler</p>
-      <p class="lead">Este é o planejamento da X.G.H Solutions para o Desafio #12 da Hack Week +Devs2Blu 2026 (07 a 11/12/2026): uma plataforma interna que reúne cultura, comunicação, gestão de pessoas e capacitação para a Premiersoft.</p>
+      <p class="lead">Este é o planejamento da X.G.H Solutions para o Desafio #12 da Hack Week +Devs2Blu 2026 (07 a 11/12/2026): o <b>Nexus</b>, uma plataforma interna que reúne cultura, comunicação, gestão de pessoas e capacitação para a Premiersoft.</p>
 
       <h2>Abas deste documento</h2>
       <ul class="indice">
@@ -353,24 +362,101 @@
 
     <section class="aba" id="aba-visual">
       <h1><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span>Padrão visual</h1>
-      <p class="vazio">Em construção, será preenchida no Dia 03.</p>
+      <p class="meta">Proposta inicial · o Fernando valida e ajusta antes das primeiras telas</p>
+      <p class="lead">O Nexus é uma ferramenta de trabalho: visual limpo, fundo claro, uma cor principal para ações e cores de status sempre com o mesmo significado. As telas são feitas para o computador, com o menu lateral fixo.</p>
+
+      <h2>Cores</h2>
+      <ul class="paleta">
+        <li><i style="background:#4f46e5"></i><b>Primária</b><span>#4F46E5 · botões, links, item ativo do menu</span></li>
+        <li><i style="background:#eef2ff"></i><b>Primária suave</b><span>#EEF2FF · fundo de destaque e chips</span></li>
+        <li><i style="background:#0d9488"></i><b>Secundária</b><span>#0D9488 · progresso das trilhas</span></li>
+        <li><i style="background:#f8fafc"></i><b>Fundo</b><span>#F8FAFC · fundo das páginas</span></li>
+        <li><i style="background:#ffffff"></i><b>Superfície</b><span>#FFFFFF · cartões, menu e diálogos</span></li>
+        <li><i style="background:#e2e8f0"></i><b>Borda</b><span>#E2E8F0 · divisórias e contornos</span></li>
+        <li><i style="background:#0f172a"></i><b>Texto</b><span>#0F172A · títulos e texto principal</span></li>
+        <li><i style="background:#64748b"></i><b>Texto secundário</b><span>#64748B · legendas e datas</span></li>
+        <li><i style="background:#16a34a"></i><b>Sucesso</b><span>#16A34A · concluído</span></li>
+        <li><i style="background:#2563eb"></i><b>Informação</b><span>#2563EB · em andamento</span></li>
+        <li><i style="background:#d97706"></i><b>Alerta</b><span>#D97706 · prazo próximo</span></li>
+        <li><i style="background:#dc2626"></i><b>Erro</b><span>#DC2626 · atrasado e mensagens de erro</span></li>
+      </ul>
+
+      <h2>Tipografia</h2>
+      <p>Fonte <b>Inter</b> (pacote <code>google_fonts</code> do Flutter), em quatro tamanhos:</p>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Uso</th><th>Tamanho e peso</th><th>Exemplo</th></tr></thead>
+          <tbody>
+            <tr><td>Título da página</td><td data-r="Tamanho">24 px · semibold (600)</td><td data-r="Exemplo">Olá, Ana</td></tr>
+            <tr><td>Título de cartão</td><td data-r="Tamanho">18 px · semibold (600)</td><td data-r="Exemplo">Primeiros passos</td></tr>
+            <tr><td>Texto</td><td data-r="Tamanho">14 px · regular (400)</td><td data-r="Exemplo">Ler o código de conduta</td></tr>
+            <tr><td>Legenda</td><td data-r="Tamanho">12 px · medium (500), texto secundário</td><td data-r="Exemplo">Hoje · Seg 9h</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Layout e componentes</h2>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Elemento</th><th>Padrão</th></tr></thead>
+          <tbody>
+            <tr><td>Estrutura</td><td data-r="Padrão">Menu lateral fixo de 240 px à esquerda, barra superior de 64 px com o nome da página e o avatar, conteúdo com largura máxima de 1200 px</td></tr>
+            <tr><td>Espaçamento</td><td data-r="Padrão">Múltiplos de 8 px: 8, 16, 24 e 32. Cartões com 24 px de espaço interno e 16 px entre si</td></tr>
+            <tr><td>Cartões</td><td data-r="Padrão">Superfície branca, borda de 1 px, cantos de 12 px e sem sombra forte</td></tr>
+            <tr><td>Botões</td><td data-r="Padrão">40 px de altura e cantos de 8 px. Principal: fundo primário e texto branco. Secundário: contorno. Só um botão principal por tela</td></tr>
+            <tr><td>Campos</td><td data-r="Padrão">Rótulo acima do campo, borda cinza e borda primária quando o campo está selecionado. Erro em vermelho, logo abaixo do campo</td></tr>
+            <tr><td>Status</td><td data-r="Padrão">Etiqueta arredondada: Concluído (verde), Em andamento (azul), Prazo próximo (laranja), Atrasado (vermelho)</td></tr>
+            <tr><td>Progresso</td><td data-r="Padrão">Barra de 8 px na cor secundária, com o percentual escrito ao lado</td></tr>
+            <tr><td>Humor</td><td data-r="Padrão">Cinco botões com emoji, do 😞 ao 😄, na página inicial</td></tr>
+            <tr><td>Ícones</td><td data-r="Padrão">Material Symbols, versão Rounded, que já vem no Flutter</td></tr>
+            <tr><td>Listas vazias</td><td data-r="Padrão">Texto curto em cinza explicando que ainda não há itens, nunca um espaço em branco</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Exemplo no Flutter</h2>
+      <pre><code>final nexusTheme = ThemeData(
+  useMaterial3: true,
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: const Color(0xFF4F46E5),
+    primary: const Color(0xFF4F46E5),
+    secondary: const Color(0xFF0D9488),
+    error: const Color(0xFFDC2626),
+    surface: Colors.white,
+  ),
+  scaffoldBackgroundColor: const Color(0xFFF8FAFC),
+  textTheme: GoogleFonts.interTextTheme(),
+);</code></pre>
     </section>
 
     <section class="aba" id="aba-cronograma">
       <h1><span class="ico" style="--c:#16a34a;--t:#f0fdf4" aria-hidden="true"><svg><use href="#i-cronograma"/></svg></span>Cronograma da implementação</h1>
-      <p class="meta">Rascunho para validação da equipe · os responsáveis de cada coluna ainda serão confirmados com base na aba de cargos</p>
       <p class="lead">Do planejamento à apresentação, em blocos de meio dia. O objetivo de cada dia é terminar com algo funcionando de ponta a ponta, publicado no ambiente de demonstração.</p>
 
+      <h2>Responsável por cada coluna</h2>
       <div class="tabela fichas">
         <table>
-          <thead><tr><th>Quando</th><th>Back-end</th><th>Telas</th><th>DevOps</th><th>Produto e documentação</th></tr></thead>
+          <thead><tr><th>Coluna</th><th>Responsável</th></tr></thead>
           <tbody>
-            <tr><td>07 e 08/12 · Planejamento</td><td data-r="Back-end">Modelo de dados e contratos da API</td><td data-r="Telas">Padrão visual e esboço das telas principais</td><td data-r="DevOps">Repositório, containers e pipeline de CI</td><td data-r="Produto">Requisitos, regras de negócio e priorização dos módulos</td></tr>
-            <tr><td>09/12 · manhã</td><td data-r="Back-end">Login, perfis de acesso, pessoas, times e cargos</td><td data-r="Telas">Estrutura do app, login e navegação por perfil</td><td data-r="DevOps">Ambiente de demonstração no ar com deploy automático</td><td data-r="Produto">Dados de exemplo da empresa (pessoas, times, organograma)</td></tr>
-            <tr><td>09/12 · tarde</td><td data-r="Back-end">Hierarquia (gestor direto, sem ciclos) e perfil</td><td data-r="Telas">Cadastro de pessoas, organograma e perfil</td><td data-r="DevOps">Banco com dados de exemplo carregados no deploy</td><td data-r="Produto">Conteúdo das trilhas de exemplo, incluindo o onboarding</td></tr>
-            <tr><td>10/12 · manhã</td><td data-r="Back-end">Trilhas, cursos, avaliação e progresso</td><td data-r="Telas">Catálogo, tela do curso e progresso</td><td data-r="DevOps">Apoio à integração e correção do pipeline</td><td data-r="Produto">Testes dos fluxos de pessoas e organograma</td></tr>
-            <tr><td>10/12 · tarde</td><td data-r="Back-end">Notícias, humor e sugestões</td><td data-r="Telas">Página inicial, notícias, humor, sugestões e cultura</td><td data-r="DevOps">Monitorar o ambiente e fazer backup do banco de demonstração</td><td data-r="Produto">Testes das trilhas e primeira versão do roteiro da apresentação</td></tr>
-            <tr><td>11/12 · manhã</td><td data-r="Back-end">Carreira, se der tempo, e correções</td><td data-r="Telas">Painéis de gestor e RH e ajustes visuais</td><td data-r="DevOps">Versão final congelada e publicada até o meio-dia</td><td data-r="Produto">Slides, roteiro final e README do repositório</td></tr>
+            <tr><td>Back-end</td><td data-r="Responsável">Gabriel (API em Java, banco de dados e regras)</td></tr>
+            <tr><td>Telas</td><td data-r="Responsável">Fernando, com apoio do Carlos (Flutter)</td></tr>
+            <tr><td>Integração e testes</td><td data-r="Responsável">Carimo (containers, deploy, ligação das telas com a API e testes)</td></tr>
+            <tr><td>Produto e documentação</td><td data-r="Responsável">Bernardo (prioridades, revisão dos PRs, dados de exemplo, entregas e apresentação)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Blocos</h2>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Quando</th><th>Back-end · Gabriel</th><th>Telas · Fernando e Carlos</th><th>Integração e testes · Carimo</th><th>Produto e documentação · Bernardo</th></tr></thead>
+          <tbody>
+            <tr><td>07 e 08/12 · Planejamento</td><td data-r="Back-end">Modelo de dados e contratos da API</td><td data-r="Telas">Padrão visual e esboço das telas principais</td><td data-r="Integração e testes">Repositório, containers e pipeline de CI</td><td data-r="Produto">Requisitos, regras de negócio e priorização dos módulos</td></tr>
+            <tr><td>09/12 · manhã</td><td data-r="Back-end">Login, perfis de acesso, pessoas, times e cargos</td><td data-r="Telas">Estrutura do app, login e navegação por perfil</td><td data-r="Integração e testes">Ambiente de demonstração no ar com deploy automático</td><td data-r="Produto">Dados de exemplo da empresa (pessoas, times, organograma)</td></tr>
+            <tr><td>09/12 · tarde</td><td data-r="Back-end">Hierarquia (gestor direto, sem ciclos) e perfil</td><td data-r="Telas">Cadastro de pessoas, organograma e perfil</td><td data-r="Integração e testes">Banco com dados de exemplo carregados no deploy</td><td data-r="Produto">Conteúdo das trilhas de exemplo, incluindo o onboarding</td></tr>
+            <tr><td>10/12 · manhã</td><td data-r="Back-end">Trilhas, cursos, avaliação e progresso</td><td data-r="Telas">Catálogo, tela do curso e progresso</td><td data-r="Integração e testes">Apoio à integração e correção do pipeline</td><td data-r="Produto">Testes dos fluxos de pessoas e organograma</td></tr>
+            <tr><td>10/12 · tarde</td><td data-r="Back-end">Notícias, humor e sugestões</td><td data-r="Telas">Página inicial, notícias, humor, sugestões e cultura</td><td data-r="Integração e testes">Monitorar o ambiente e fazer backup do banco de demonstração</td><td data-r="Produto">Testes das trilhas e primeira versão do roteiro da apresentação</td></tr>
+            <tr><td>11/12 · manhã</td><td data-r="Back-end">Carreira, se der tempo, e correções</td><td data-r="Telas">Painéis de gestor e RH e ajustes visuais</td><td data-r="Integração e testes">Versão final congelada e publicada até o meio-dia</td><td data-r="Produto">Slides, roteiro final e README do repositório</td></tr>
             <tr><td>11/12 · tarde</td><td colspan="4" data-r="Todos">Ensaio da demonstração com a versão congelada e apresentação</td></tr>
           </tbody>
         </table>
@@ -388,7 +474,107 @@
 
     <section class="aba" id="aba-fluxograma">
       <h1><span class="ico" style="--c:#4f46e5;--t:#eef2ff" aria-hidden="true"><svg><use href="#i-fluxo"/></svg></span>Fluxograma da implementação</h1>
-      <p class="vazio">Em construção, será preenchida no Dia 03.</p>
+      <p class="lead">Dois fluxos guiam o projeto: como o Nexus funciona para quem usa, e o caminho que cada funcionalidade percorre até chegar ao ambiente de demonstração.</p>
+
+      <h2>Como o Nexus funciona</h2>
+      <figure>
+        <svg viewBox="0 0 760 596" role="img" aria-label="Fluxo do usuário: login, página inicial e módulos de cada perfil" font-size="13" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+          <defs><marker id="seta2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--quiet)"/></marker></defs>
+          <text x="24" y="28" font-size="15" font-weight="600" fill="var(--ink)">Do login à página inicial de cada perfil</text>
+          <g stroke-width="1.5">
+            <rect x="290" y="48" width="180" height="40" rx="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <rect x="290" y="114" width="180" height="44" rx="8" fill="var(--panel)" stroke="var(--quiet)"/>
+            <polygon points="380,184 490,228 380,272 270,228" fill="var(--panel)" stroke="var(--quiet)"/>
+            <rect x="40" y="206" width="190" height="44" rx="8" fill="var(--panel)" stroke="#dc2626"/>
+            <rect x="270" y="300" width="220" height="44" rx="8" fill="var(--panel)" stroke="var(--quiet)"/>
+            <rect x="270" y="370" width="220" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <rect x="560" y="370" width="176" height="44" rx="8" fill="var(--panel)" stroke="#dc2626"/>
+          </g>
+          <g fill="var(--ink)" text-anchor="middle">
+            <text x="380" y="73" font-weight="600">Abrir o Nexus</text>
+            <text x="380" y="141">Tela de login</text>
+            <text x="380" y="224">E-mail e senha</text><text x="380" y="240">corretos?</text>
+            <text x="135" y="233">Mostra o erro na tela</text>
+            <text x="380" y="327">API devolve o token e o perfil</text>
+            <text x="380" y="397" font-weight="600">Página inicial (GET /home)</text>
+            <text x="648" y="397">Sessão expirada (401)</text>
+          </g>
+          <g fill="none" stroke="var(--quiet)" stroke-width="1.25">
+            <path d="M380 88V112" marker-end="url(#seta2)"/>
+            <path d="M380 158V182" marker-end="url(#seta2)"/>
+            <path d="M270 228H232" marker-end="url(#seta2)"/>
+            <path d="M135 206V136H288" marker-end="url(#seta2)"/>
+            <path d="M380 272V298" marker-end="url(#seta2)"/>
+            <path d="M380 344V368" marker-end="url(#seta2)"/>
+            <path d="M490 392H558" marker-end="url(#seta2)"/>
+            <path d="M648 370V136H472" marker-end="url(#seta2)"/>
+            <path d="M380 414V440M136 440H624"/>
+            <path d="M136 440V464" marker-end="url(#seta2)"/>
+            <path d="M380 440V464" marker-end="url(#seta2)"/>
+            <path d="M624 440V464" marker-end="url(#seta2)"/>
+          </g>
+          <g fill="var(--quiet)" font-size="11.5">
+            <text x="251" y="220" text-anchor="middle">Não</text>
+            <text x="212" y="128" text-anchor="middle">tenta de novo</text>
+            <text x="390" y="290">Sim</text>
+            <text x="560" y="128" text-anchor="middle">volta para o login</text>
+            <text x="392" y="434">conforme o perfil</text>
+          </g>
+          <g fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5">
+            <rect x="24" y="466" width="224" height="112" rx="8"/><rect x="268" y="466" width="224" height="112" rx="8"/><rect x="512" y="466" width="224" height="112" rx="8"/>
+          </g>
+          <g fill="var(--ink)" font-weight="600"><text x="38" y="490">Colaborador</text><text x="282" y="490">Gestor</text><text x="526" y="490">RH (administrador)</text></g>
+          <g fill="var(--ink)" font-size="11.5">
+            <text x="38" y="512">Humor do dia e notícias</text><text x="38" y="530">Trilhas e cursos</text><text x="38" y="548">Organograma e perfis</text><text x="38" y="566">Cultura e sugestões</text>
+            <text x="282" y="512">Tudo o que o colaborador vê</text><text x="282" y="530">Progresso das trilhas do time</text><text x="282" y="548">Humor médio do time</text><text x="282" y="566">Responsabilidades da equipe</text>
+            <text x="526" y="512">Cadastro de pessoas e times</text><text x="526" y="530">Cursos, trilhas e atribuições</text><text x="526" y="548">Notícias e respostas às sugestões</text><text x="526" y="566">Status de conclusão</text>
+          </g>
+        </svg>
+      </figure>
+      <p>O token do login vai em todas as chamadas seguintes. Se a API responder 401, o app apaga o token e volta para a tela de login. Quem decide o que cada perfil pode fazer é a API, não só a tela.</p>
+
+      <h2>Caminho de cada funcionalidade</h2>
+      <figure>
+        <svg viewBox="0 0 760 330" role="img" aria-label="Seis passos de uma funcionalidade, do requisito ao deploy" font-size="13" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+          <defs><marker id="seta3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--quiet)"/></marker></defs>
+          <text x="24" y="28" font-size="15" font-weight="600" fill="var(--ink)">Do requisito ao ambiente de demonstração</text>
+          <g fill="var(--panel)" stroke="var(--quiet)" stroke-width="1.5">
+            <rect x="24" y="56" width="200" height="68" rx="8"/><rect x="280" y="56" width="200" height="68" rx="8"/>
+            <rect x="536" y="44" width="200" height="52" rx="8"/><rect x="536" y="112" width="200" height="52" rx="8"/>
+            <rect x="536" y="220" width="200" height="68" rx="8"/><rect x="280" y="220" width="200" height="68" rx="8"/>
+            <rect x="24" y="220" width="200" height="68" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+          </g>
+          <g fill="var(--ink)" font-weight="600">
+            <text x="38" y="84">1. Escolher o requisito</text><text x="294" y="84">2. Contrato da API</text>
+            <text x="550" y="66">3a. Endpoint e testes</text><text x="550" y="134">3b. Tela com mock</text>
+            <text x="550" y="248">4. Integração</text><text x="294" y="248">5. PR e revisão</text><text x="38" y="248">6. Merge e deploy</text>
+          </g>
+          <g fill="var(--quiet)" font-size="11.5">
+            <text x="38" y="104">P1 primeiro · Bernardo</text><text x="294" y="104">docs/api · Gabriel e Fernando</text>
+            <text x="550" y="84">Back-end · Gabriel</text><text x="550" y="152">Telas · Fernando e Carlos</text>
+            <text x="550" y="268">liga tela e API e testa · Carimo</text><text x="294" y="268">na develop · Bernardo aprova</text><text x="38" y="268">ambiente de demo · Carimo</text>
+          </g>
+          <g fill="none" stroke="var(--quiet)" stroke-width="1.25">
+            <path d="M224 90H278" marker-end="url(#seta3)"/>
+            <path d="M480 90H508V70H534" marker-end="url(#seta3)"/>
+            <path d="M508 90V138H534" marker-end="url(#seta3)"/>
+            <path d="M736 70H752V254H738" marker-end="url(#seta3)"/>
+            <path d="M636 164V218" marker-end="url(#seta3)"/>
+            <path d="M536 254H482" marker-end="url(#seta3)"/>
+            <path d="M280 254H226" marker-end="url(#seta3)"/>
+          </g>
+          <text x="24" y="316" font-size="12" fill="var(--quiet)">Os passos 3a e 3b andam juntos. Se a revisão pedir ajuste, a correção vai na mesma branch.</text>
+        </svg>
+      </figure>
+
+      <h2>Quando uma funcionalidade está pronta</h2>
+      <ol class="passos">
+        <li>O endpoint responde como está no contrato da API, com os erros previstos.</li>
+        <li>A tela usa a API real, não mais os dados fixos, e segue o padrão visual.</li>
+        <li>A permissão é conferida na API: outro perfil recebe 403.</li>
+        <li>O Carimo testou o fluxo no ambiente de demonstração com os usuários de exemplo.</li>
+        <li>O PR foi aprovado pelo Bernardo e está na <code>develop</code>.</li>
+      </ol>
     </section>
   </main>
 </div>
