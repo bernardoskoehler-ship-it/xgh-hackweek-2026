@@ -8,11 +8,12 @@ services:
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: America/Sao_Paulo   # NOW()/CURDATE() e DEFAULT CURRENT_TIMESTAMP no horário de Brasília
     ports:
       - "3307:3306"
     volumes:
+      # As tabelas são criadas pelo Flyway quando o back-end sobe (backend/src/main/resources/db/migration).
       - mysql_data:/var/lib/mysql
-      - ./docs/banco/V1__schema.sql:/docker-entrypoint-initdb.d/V1__schema.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]
       interval: 10s
