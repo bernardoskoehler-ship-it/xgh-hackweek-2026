@@ -6,7 +6,7 @@ Se algo precisar mudar, a mudança vem primeiro para cá, num PR. Avise no grupo
 
 | Arquivo | O que tem |
 |---|---|
-| [auth.md](auth.md) | Login, usuário logado e troca de senha |
+| [auth.md](auth.md) | Login e usuário logado |
 | [home.md](home.md) | Página inicial |
 | [pessoas.md](pessoas.md) | Organograma, perfil, cadastro de pessoas, unidades, cargos e times |
 | [trilhas.md](trilhas.md) | Trilhas, cursos, módulos, quiz, atribuições, progresso do time, relatório de conclusão e carreira |
@@ -153,7 +153,8 @@ Senhas são guardadas com bcrypt (RNF10).
 
 Com o prazo curto, o back-end implementa primeiro o **núcleo** (o que a demonstração usa) e só depois os **extras**, na manhã de 11/12, se o núcleo estiver testado.
 
-- **Extras:** `GET /people/{id}`, `PUT /people/{id}/responsibilities`, `PUT /people/{id}`, `POST /paths/{id}/enroll`, `GET /team/mood`, `GET /culture` e `GET /suggestions/protocol/{code}`.
+- **Extras:** `PUT /people/{id}/responsibilities` (P2), `GET /team/mood` e `GET /culture`.
+- **Voltaram para o núcleo em 09/12 à noite** (cobrem requisitos P1 e o anonimato): `GET /people/{id}`, `PUT /people/{id}`, `POST /paths/{id}/enroll` e `GET /suggestions/protocol/{code}`.
 - **`GET /home` no núcleo:** preenche só `greeting`, `moodToday`, `onboarding`, `currentPath` e `latestNews`. Os outros campos voltam com o valor de vazio da tabela em [home.md](home.md) (`[]` ou `null`), e o app não mostra esses cartões.
 - Todas as outras rotas da tabela acima são núcleo.
 

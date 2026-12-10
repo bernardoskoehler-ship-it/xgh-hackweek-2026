@@ -1,4 +1,4 @@
-# Autenticação: login, usuário logado e troca de senha
+# Autenticação: login e usuário logado
 
 Endereço: `http://localhost:8080/api/v1` · Convenções e erros: [README.md](README.md)
 
