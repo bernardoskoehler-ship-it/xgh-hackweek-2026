@@ -19,6 +19,32 @@ Na raiz do repositório, na primeira vez: `cp .env.example .env` e troque o `JWT
 
 Banco zerado: `docker compose down -v` e subir de novo. O Flyway recria tudo.
 
+## O que está pronto
+
+Todas as rotas da tabela de [`docs/api/README.md`](../docs/api/README.md), núcleo e extras:
+
+| Pacote | Rotas | Contrato |
+|---|---|---|
+| `auth` | `POST /auth/login`, `GET /auth/me` | auth.md |
+| `home` | `GET /home` (todos os blocos, inclusive os cartões de gestor e RH) | home.md |
+| `people` e `org` | organograma, perfil, responsabilidades, cadastro, edição, status, unidades, cargos e times | pessoas.md |
+| `paths` | catálogo, trilha, inscrição, curso, módulos, quiz, atribuição, "Meu time" e relatório | trilhas.md |
+| `comms` | humor, humor do time, cultura, notícias e sugestões | comunicacao.md |
+
+As regras de negócio ficam nos services, cada uma com teste automático:
+
+| Regra | Onde | Teste |
+|---|---|---|
+| Hierarquia sem ciclos (RN04) | `PeopleService.checkNoCycle` | `PeopleApiTest.managerThatWouldCreateACycleIs409` |
+| Só o gestor direto edita responsabilidades (RN08) | `PeopleService.replaceResponsibilities` | `PeopleApiTest.onlyTheDirectManagerCanEditResponsibilities` |
+| Onboarding atribuído no cadastro (RF33) | `PeopleService.create` | `PeopleApiTest.createdPersonGetsOnboardingAndCanLogIn` |
+| Curso concluído = módulos + quiz aprovado (RN33) | `ProgressService.completeCourseIfDone` | `PathsApiTest.finishingACourseNeedsAllModulesAndAPassingQuiz` |
+| Gestor vê progresso, nunca notas (RN18, RN20) | `PathsService.teamProgress` e `completion` | `PathsApiTest.managerSeesDirectReportsProgressWithoutScores` |
+| Sugestão anônima sem autor no banco (RN31) | `CommsService.suggest` | `CommsApiTest.anonymousSuggestionStoresNoAuthor` |
+| Média do humor só com 3 respostas ou mais (RN28) | `CommsService.teamMood` | `CommsApiTest.teamMoodNeedsThreeAnswers` |
+
+Status e progresso das trilhas nunca são gravados: o `ProgressService` calcula a cada leitura. "Hoje" vem de um `Clock` no fuso de Brasília; nos testes ele fica fixo em 10/12/2026 (`nexus.clock.fixed`).
+
 ## Login
 
 O Flyway carrega os dados de exemplo (`V2__dados_exemplo.sql`): os mesmos usuários e IDs dos contratos, todos com a senha `Senha@123`. O Lucas Neri está inativo, de propósito.
@@ -46,4 +72,5 @@ Os testes sobem um MySQL 8.4 próprio pelo Testcontainers, então **o Docker pre
   - mudou o banco? Crie um arquivo novo, `V3__descricao.sql`;
   - **nunca edite uma migração que já rodou**;
   - `ddl-auto=validate`: a entidade tem que bater com a tabela.
+- **Consultas:** as entidades JPA servem ao login; os módulos usam `JdbcClient` com SQL direto, que é mais curto para as leituras com junções.
 - **Permissão por perfil:** use `@PreAuthorize("hasRole('RH')")` no controller. Regras que dependem de quem é quem (por exemplo, o gestor direto) ficam no service.
