@@ -31,7 +31,6 @@ Uma única instalação, com dados de exemplo da empresa carregados automaticame
 - **RF06** *(simplificado)* — Unidades, cargos e times vêm dos dados de exemplo; o RH os escolhe no cadastro de pessoas, sem tela para criá-los.
 - **RF07** — O RH define o gestor direto de cada colaborador.
 - **RF08** — Todos visualizam o organograma e abrem o perfil de qualquer pessoa.
-- **RF09** — O gestor cadastra as responsabilidades das pessoas da sua equipe.
 - **RF15** — Todos visualizam o perfil de outros colaboradores.
 - **RN03** — No máximo um gestor direto por pessoa.
 - **RN04** — A hierarquia não pode ter ciclos.
@@ -58,6 +57,7 @@ Uma única instalação, com dados de exemplo da empresa carregados automaticame
 
 ## P2 — Simplificado
 
+- **RF09** — O gestor cadastra as responsabilidades das pessoas da sua equipe. No núcleo, o perfil mostra as responsabilidades dos dados de exemplo só para leitura; a edição entra se sobrar tempo.
 - **RF18** *(simplificado)* — Valores e políticas, com documentos para baixar, na tela "Cultura e onboarding", junto com o progresso do onboarding. Conteúdo vindo dos dados de exemplo.
 - **RF21 / RF22** *(simplificado)* — O RH publica notícias para a empresa toda ou para um time. Sem agendamento nem rascunho.
 - **RF25** — Registro diário de humor.
