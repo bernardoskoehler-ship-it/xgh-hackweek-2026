@@ -4,17 +4,31 @@ API em Java 21 + Spring Boot 4. Os contratos estão em [`docs/api/`](../docs/api
 
 ## Rodar localmente
 
-1. Subir o MySQL, na raiz do repositório: `cp .env.example .env` (só na primeira vez) e depois `docker compose up -d`.
-2. Rodar a API, dentro de `backend/`:
+Na raiz do repositório, na primeira vez: `cp .env.example .env` e troque o `JWT_SECRET` por uma frase sua com 32 caracteres ou mais.
+
+1. **Tudo junto (banco + API):** `docker compose up -d --build`.
+2. **Programando a API:** suba só o banco com `docker compose up -d mysql` e rode a API pela IDE ou, dentro de `backend/`, com:
    ```bash
-   DB_PASSWORD=senha_local ./mvnw spring-boot:run
+   DB_PASSWORD=senha_local JWT_SECRET=uma-frase-longa-com-mais-de-32-caracteres ./mvnw spring-boot:run
    ```
-   Isso usa a senha do `.env.example`. Se você trocou a senha no seu `.env`, use a sua.
+   - `DB_PASSWORD` é a senha do `.env.example`. Se você trocou a senha no seu `.env`, use a sua.
+   - `JWT_SECRET` precisa ter **32 caracteres ou mais**. Sem ele, a API não sobe, de propósito: não existe chave padrão.
 3. Acessar:
    - **API:** http://localhost:8080/api/v1
    - **Swagger:** http://localhost:8080/swagger-ui.html
 
 Banco zerado: `docker compose down -v` e subir de novo. O Flyway recria tudo.
+
+## Login
+
+O Flyway carrega os dados de exemplo (`V2__dados_exemplo.sql`): os mesmos usuários e IDs dos contratos, todos com a senha `Senha@123`. O Lucas Neri está inativo, de propósito.
+
+```bash
+curl -X POST http://localhost:8080/api/v1/auth/login -H "Content-Type: application/json" \
+  -d '{"email": "ana.souza@empresa.com", "password": "Senha@123"}'
+```
+
+No Swagger, cole o `accessToken` no botão **Authorize**. Nos controllers, quem está logado chega com `@AuthenticationPrincipal CurrentUser me`.
 
 ## Testes
 
