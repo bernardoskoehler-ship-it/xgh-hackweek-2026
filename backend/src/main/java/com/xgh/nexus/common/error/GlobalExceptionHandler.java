@@ -28,13 +28,24 @@ public class GlobalExceptionHandler {
 	/** {@code @Valid} no corpo: 422 com a mensagem de cada campo. */
 	@ExceptionHandler(MethodArgumentNotValidException.class)
 	ResponseEntity<ErrorResponse> handleInvalidBody(MethodArgumentNotValidException ex) {
+		// Um campo pode quebrar mais de uma regra (título vazio: @NotBlank e @Size). O validador não garante a
+		// ordem, então "obrigatório" vence, para a mensagem ser sempre a mesma.
 		Map<String, String> fields = new LinkedHashMap<>();
+		for (FieldError error : ex.getBindingResult().getFieldErrors()) {
+			if (isRequiredRule(error)) {
+				fields.put(error.getField(), error.getDefaultMessage());
+			}
+		}
 		for (FieldError error : ex.getBindingResult().getFieldErrors()) {
 			fields.putIfAbsent(error.getField(), error.getDefaultMessage());
 		}
 		ErrorCode code = ErrorCode.VALIDATION_ERROR;
 		return ResponseEntity.status(code.status())
 				.body(new ErrorResponse(code.name(), code.defaultMessage(), fields));
+	}
+
+	private static boolean isRequiredRule(FieldError error) {
+		return "NotBlank".equals(error.getCode()) || "NotNull".equals(error.getCode());
 	}
 
 	/** JSON malformado ou tipo errado (ex.: texto onde vai número). */
