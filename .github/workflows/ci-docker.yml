@@ -1,0 +1,41 @@
+name: CI Docker e Backend
+
+on:
+  pull_request:
+    branches:
+      - develop
+  push:
+    branches:
+      - develop
+
+jobs:
+  validate-compose:
+    name: Validar Docker Compose
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Obter código do repositório
+        uses: actions/checkout@v4
+
+      - name: Validar configuração Docker Compose
+        run: docker compose config --quiet
+
+  backend-tests:
+    name: Testar Backend Spring Boot
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Obter código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+
+      - name: Executar testes do Backend
+        working-directory: backend
+        run: ./mvnw -B verify

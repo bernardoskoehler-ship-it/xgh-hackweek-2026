@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus — Plano do Programa</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #1f2937; --quiet: #6b7280; --line: #e5e7eb;
+    --accent: #2563eb; --accent-soft: #eff6ff; --tint: #f3f4f6;
+    --side: 280px;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1115; --panel: #171a21; --ink: #e6e8ec; --quiet: #9aa1ad; --line: #2a2f3a;
+    --accent: #60a5fa; --accent-soft: #1b2a44; --tint: #20242d;
+    color-scheme: dark;
+  }
+  :root[data-theme="dark"] .ico { background: color-mix(in srgb, var(--c) 20%, transparent); color: color-mix(in srgb, var(--c) 65%, white); }
+  :root[data-theme="dark"] .indice .ico { color: color-mix(in srgb, var(--c) 65%, white); }
+  /* Botão de tema */
+  .tema { display: flex; align-items: center; gap: 8px; width: calc(100% - 16px); margin: 0 8px 20px; padding: 8px 10px;
+          font: inherit; font-size: 14px; color: var(--ink); background: var(--tint); border: 1px solid var(--line);
+          border-radius: 8px; cursor: pointer; }
+  .tema:hover { border-color: var(--quiet); }
+  .tema svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tema .sol { display: none; }
+  :root[data-theme="dark"] .tema .lua { display: none; }
+  :root[data-theme="dark"] .tema .sol { display: inline; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Navegação: lateral no computador, barra rolável no celular */
+  .layout { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: 100vh; }
+  nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 16px;
+        background: var(--panel); border-right: 1px solid var(--line); }
+  .brand { font-weight: 700; font-size: 17px; margin: 0 8px 4px; }
+  .brand-sub { color: var(--quiet); font-size: 13px; margin: 0 8px 20px; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  nav a { display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; border-radius: 8px;
+          color: var(--ink); text-decoration: none; font-size: 15px; line-height: 1.35; }
+  nav a:hover { background: var(--tint); }
+  nav a[aria-current="page"] { background: var(--tint); color: var(--ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--c, var(--accent)); }
+  .ico { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px;
+         background: var(--t); color: var(--c); }
+  .ico svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  nav a { align-items: center; }
+  h1 .ico { width: 40px; height: 40px; border-radius: 10px; vertical-align: -6px; margin-right: 10px; }
+  h1 .ico svg { width: 22px; height: 22px; }
+  .indice .ico { color: var(--c); width: 36px; height: 36px; border-radius: 10px; margin-bottom: 10px; }
+  .indice .ico svg { width: 20px; height: 20px; }
+
+  main { padding: 40px clamp(16px, 5vw, 56px) 80px; max-width: 1000px; width: 100%; }
+  .aba { display: none; }
+  .aba.ativa { display: block; }
+  h1 { font-size: clamp(26px, 4vw, 32px); line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 21px; margin: 36px 0 12px; }
+  .meta { color: var(--quiet); font-size: 14px; margin: 0 0 24px; }
+  .lead { font-size: 18px; max-width: 70ch; }
+  .vazio { color: var(--quiet); font-style: italic; padding: 20px; border: 1px dashed var(--line);
+           border-radius: 12px; background: var(--panel); }
+
+  .tabela { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  th { background: var(--tint); font-size: 14px; color: var(--quiet); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+
+  .indice { list-style: none; padding: 0; display: grid; gap: 10px;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .indice a { display: block; height: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px;
+              background: var(--panel); text-decoration: none; color: var(--ink); }
+  .indice a:hover { border-color: var(--accent); }
+  .indice b { display: block; margin-bottom: 2px; }
+  .indice a { display: flex; flex-direction: column; }
+  .indice span { color: var(--quiet); font-size: 14px; }
+
+  figure { margin: 16px 0 24px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  figure svg { display: block; width: 100%; height: auto; }
+
+  /* Celular e tablet: a navegação vira uma barra no topo */
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { position: sticky; top: 0; z-index: 10; height: auto; padding: 10px 12px; border-right: 0;
+          border-bottom: 1px solid var(--line); }
+    .brand, .brand-sub { display: none; }
+    nav { display: flex; align-items: center; gap: 8px; }
+    nav ul { flex: 1; min-width: 0; }
+    .tema { order: 2; flex: none; width: auto; margin: 0; padding: 7px; border-radius: 999px; }
+    .tema .txt { display: none; }
+    nav ul { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    nav ul::-webkit-scrollbar { display: none; }
+    nav a { white-space: nowrap; padding: 5px 12px 5px 5px; font-size: 14px; border: 1px solid var(--line); border-radius: 999px; }
+    nav a[aria-current="page"] { box-shadow: none; border-color: var(--c); }
+    nav .ico { width: 24px; height: 24px; border-radius: 999px; }
+    nav .ico svg { width: 14px; height: 14px; }
+    main { padding-top: 24px; }
+    th, td { padding: 10px; font-size: 14px; }
+  }
+  /* Celular pequeno: tabelas viram fichas, uma por linha */
+  @media (max-width: 560px) {
+    .fichas table, .fichas thead, .fichas tbody, .fichas tr, .fichas td { display: block; }
+    .fichas thead { display: none; }
+    .fichas tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .fichas tr:last-child { border-bottom: 0; }
+    .fichas td { border: 0; padding: 3px 0; }
+    .fichas td::before { content: attr(data-r) ": "; color: var(--quiet); font-size: 13px; }
+    .fichas td:first-child { font-weight: 600; font-size: 15px; }
+    .fichas td:first-child::before { content: none; }
+  }
+  /* Etiquetas de prioridade e marcos do cronograma */
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap;
+         border: 1px solid var(--line); background: var(--tint); }
+  .tag.p1 { border-color: #16a34a; color: #16a34a; }
+  .tag.p2 { border-color: #d97706; color: #d97706; }
+  .tag.p3 { border-color: var(--quiet); color: var(--quiet); }
+  .nota { padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+
+  @media print {
+    /* Impressão sempre com as cores claras, mesmo se a tela estiver no modo escuro */
+    :root, :root[data-theme="dark"] {
+      --bg: #ffffff; --panel: #ffffff; --ink: #1f2937; --quiet: #6b7280; --line: #e5e7eb;
+      --accent: #2563eb; --accent-soft: #eff6ff; --tint: #f3f4f6;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] .ico, :root[data-theme="dark"] .indice .ico { background: var(--t); color: var(--c); }
+    nav { display: none; } .layout { display: block; } .aba { display: block !important; break-before: page; }
+  }
+
+  pre { overflow-x: auto; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-size: 13px; line-height: 1.5; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+  td code { white-space: nowrap; }
+  .passos { padding-left: 22px; } .passos li { margin-bottom: 6px; }
+  .voltar { color: var(--quiet); }
+  h1 small { font-size: 14px; }
+  .tarefas td { font-size: 14px; }
+  /* Ficha de cada tela */
+  .ficha { display: grid; grid-template-columns: 130px 1fr; gap: 6px 16px; margin: 0 0 12px; font-size: 15px; }
+  .ficha dt { color: var(--quiet); font-weight: 600; } .ficha dd { margin: 0; }
+  @media (max-width: 560px) { .ficha { grid-template-columns: 1fr; } .ficha dd { margin-bottom: 8px; } }
+  /* Esboços das telas: sempre nas cores do padrão visual do Nexus */
+  .figma { margin: 12px 0 16px; }
+  .figma img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .figma figcaption { margin-top: 6px; color: var(--muted, #64748b); font-size: 12.5px; }
+  .sem-figma { padding: 10px 14px; border-left: 4px solid #f4b840; background: rgba(244, 184, 64, .14); border-radius: 8px; }
+  .aviso { padding: 12px 16px; border: 1px solid rgba(67, 97, 217, .45); background: rgba(67, 97, 217, .1); border-radius: 10px; margin: 14px 0; }
+  .aviso ul { margin: 6px 0 0; padding-left: 20px; }
+  .ficha ul { margin: 0; padding-left: 18px; }
+  .wf { display: grid; grid-template-columns: 150px 1fr; margin: 12px 0 16px; border: 1px solid var(--line); border-radius: 12px;
+        overflow: hidden; background: #f8fafc; color: #0f172a; font-size: 12px; line-height: 1.4; }
+  .wf.sem-menu { grid-template-columns: 1fr; }
+  .wf-tabs { grid-column: 1 / -1; display: flex; gap: 6px; }
+  .wf-tabs span { padding: 4px 12px; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; color: #475569; }
+  .wf-tabs span.on { background: #eef2ff; border-color: #c7d2fe; color: #4361d9; font-weight: 600; }
+  .inp.area { min-height: 64px; }
+  .wf-centro.escuro { background: rgba(15, 23, 42, .45); }
+  .wf-c.carreira { flex-direction: row; align-items: center; gap: 12px; font-size: 13px; }
+  .faq dt { font-weight: 600; margin-top: 14px; } .faq dd { margin: 4px 0 0; color: var(--ink); }
+  .wf-side { display: flex; flex-direction: column; gap: 2px; padding: 14px 10px; background: #4361d9; }
+  .wf-side b { color: #fff; font-size: 15px; margin: 0 8px 10px; }
+  .wf-side span { padding: 5px 8px; border-radius: 6px; color: #e0e7ff; }
+  .wf-side span.on { background: #fff; color: #1e2a5a; font-weight: 600; }
+  .wf-side span.sep { color: #c7d2fe; font-size: 10px; font-weight: 700; letter-spacing: .06em; margin-top: 6px; }
+  .wf-main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-content: start; padding: 14px; min-width: 0; background: #f0f2fe; }
+  .wf-top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; }
+  .wf-top small { color: #64748b; font-size: 12px; font-weight: 500; margin-left: 6px; }
+  .wf-c { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 10px 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; }
+  .wf-c h5 { margin: 0 0 2px; font-size: 12.5px; }
+  .wf-c p { margin: 0; color: #64748b; font-size: 11.5px; }
+  .wf small { color: #64748b; font-size: 11px; }
+  .w2 { grid-column: span 2; } .w3 { grid-column: 1 / -1; }
+  .bar { display: block; height: 6px; background: #e2e8f0; border-radius: 3px; } .bar i { display: block; height: 100%; background: #0d9488; border-radius: 3px; }
+  .bar.curta { width: 90px; flex: none; }
+  .btn { align-self: flex-start; padding: 5px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 600; border: 1px solid #4361d9; }
+  .btn.cheio { background: #4361d9; color: #fff; } .btn.out { background: #fff; color: #4361d9; }
+  .inp { padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #94a3b8; font-size: 11.5px; }
+  .inp.curto { width: 180px; font-size: 12px; font-weight: 400; }
+  .lbl { font-size: 11px; font-weight: 600; color: #334155; margin-top: 2px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; }
+  .row.cab { color: #64748b; font-weight: 600; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+  .row > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row.tab { display: grid; grid-template-columns: 1.3fr 1fr 1fr 64px; } .row.tab > span:last-child { justify-self: end; }
+  .row.prog { display: grid; grid-template-columns: 1fr 90px 92px; } .row.prog > span:last-child { justify-self: end; }
+  .st { flex: none; padding: 0 7px; border-radius: 999px; border: 1px solid #cbd5e1; color: #475569; font-size: 10.5px; white-space: nowrap; }
+  .st.ok { border-color: #16a34a; color: #16a34a; } .st.and { border-color: #2563eb; color: #2563eb; }
+  .st.prox { border-color: #d97706; color: #d97706; } .st.atr { border-color: #dc2626; color: #dc2626; }
+  .av { display: inline-block; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #c7d2fe; }
+  .av.p { width: 16px; height: 16px; vertical-align: -4px; margin-right: 6px; } .av.g { width: 52px; height: 52px; }
+  .humor .emojis { display: flex; gap: 8px; } .humor .emojis span { padding: 4px 12px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 16px; }
+  .wf-centro { display: grid; place-items: center; padding: 36px 16px; min-height: 300px; background: linear-gradient(135deg, #eef2ff, #f8fafc); }
+  .wf-login { width: min(100%, 300px); padding: 22px; gap: 6px; }
+  .wf-logo { color: #4361d9; font-size: 22px; }
+  .erro { color: #dc2626 !important; }
+  .perfil { flex-direction: row; align-items: center; gap: 14px; }
+  .org .arvore { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 8px 0; }
+  .org .nivel { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-top: 14px; border-top: 1px solid #cbd5e1; }
+  .org .no { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 110px; padding: 8px 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; }
+  .org .no .av.p { margin: 0 0 2px; width: 24px; height: 24px; }
+  .modulos .feito { color: #16a34a; } .modulos .atual { color: #4f46e5; font-weight: 600; }
+  .conteudo .video { display: grid; place-items: center; height: 110px; background: #0f172a; color: #e2e8f0; border-radius: 6px; font-size: 12px; }
+  .grande { font-size: 24px !important; color: #0f172a !important; font-weight: 600; }
+  @media (max-width: 700px) {
+    .wf { grid-template-columns: 1fr; } .wf-side { display: none; }
+    .wf-main { grid-template-columns: 1fr; } .w2, .w3 { grid-column: auto; }
+    .row { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></symbol><symbol id="i-equipe" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol><symbol id="i-cargos" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></symbol><symbol id="i-analise" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/><path d="M11 8v3l2 2"/></symbol><symbol id="i-visual" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 21 9.8C21 6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol><symbol id="i-cronograma" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3M8 17h6"/></symbol><symbol id="i-fluxo" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="16" width="7" height="5" rx="1.5"/><path d="M6.5 8v4.5a2 2 0 0 0 2 2h7.5"/><path d="m13.5 12 2.5 2.5-2.5 2.5"/></symbol><symbol id="i-api" viewBox="0 0 24 24"><path d="M8 7 3 12l5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></symbol><symbol id="i-codigo" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-duvida" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></symbol><symbol id="i-voltar" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></symbol></svg>
+<div class="layout">
+  <nav aria-label="Abas do plano">
+    <p class="brand">Nexus · Plano do Programa</p>
+    <p class="brand-sub">X.G.H Solutions · Desafio #12</p>
+    <button type="button" class="tema" id="tema" aria-label="Trocar entre modo claro e escuro">
+      <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span class="txt"></span>
+    </button>
+    <ul>
+      <li><a href="#visao" style="--c:#4f46e5"><span class="ico" style="--c:#4f46e5;--t:#eef2ff" aria-hidden="true"><svg><use href="#i-inicio"/></svg></span><span>Visão geral</span></a></li>
+      <li><a href="#telas" style="--c:#db2777"><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span><span>Telas</span></a></li>
+      <li><a href="#api" style="--c:#d97706"><span class="ico" style="--c:#d97706;--t:#fffbeb" aria-hidden="true"><svg><use href="#i-api"/></svg></span><span>API e dados</span></a></li>
+      <li><a href="#codigo" style="--c:#0d9488"><span class="ico" style="--c:#0d9488;--t:#f0fdfa" aria-hidden="true"><svg><use href="#i-codigo"/></svg></span><span>Organização do código</span></a></li>
+      <li><a href="#tarefas" style="--c:#16a34a"><span class="ico" style="--c:#16a34a;--t:#f0fdf4" aria-hidden="true"><svg><use href="#i-cronograma"/></svg></span><span>Tarefas por pessoa</span></a></li>
+      <li><a href="#regras" style="--c:#7c3aed"><span class="ico" style="--c:#7c3aed;--t:#f5f3ff" aria-hidden="true"><svg><use href="#i-cargos"/></svg></span><span>Como trabalhamos</span></a></li>
+      <li><a href="#duvidas" style="--c:#2563eb"><span class="ico" style="--c:#2563eb;--t:#eff6ff" aria-hidden="true"><svg><use href="#i-duvida"/></svg></span><span>Dúvidas frequentes</span></a></li>
+      <li><a href="index.html" class="voltar" style="--c:#6b7280"><span class="ico" style="--c:#6b7280;--t:#f3f4f6" aria-hidden="true"><svg><use href="#i-voltar"/></svg></span><span>Site de planejamento</span></a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Visão geral -->
+    <section class="aba" id="aba-visao">
+      <h1><span class="ico" style="--c:#4f46e5;--t:#eef2ff" aria-hidden="true"><svg><use href="#i-inicio"/></svg></span>Plano do programa Nexus</h1>
+      <p class="meta">Atualizado em 08/12/2026 · Bernardo Schmidt Koehler · vale para toda a equipe</p>
+      <p class="lead">Este é o guia de construção do Nexus: o que vamos construir, quais telas existem, quais rotas da API cada tela usa, como o código fica organizado e o que cada pessoa faz em cada bloco do cronograma. Na dúvida, o que está aqui vale. Se algo precisar mudar, a mudança vem para cá num PR.</p>
+
+      <h2>Abas deste plano</h2>
+      <ul class="indice">
+        <li><a href="#telas"><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span><b>Telas</b><span>As 12 telas com o Figma, rotas do app e o comportamento padrão de cada uma.</span></a></li>
+        <li><a href="#api"><span class="ico" style="--c:#d97706;--t:#fffbeb" aria-hidden="true"><svg><use href="#i-api"/></svg></span><b>API e dados</b><span>Padrões da API, todas as rotas, onde está cada contrato e o banco MySQL.</span></a></li>
+        <li><a href="#codigo"><span class="ico" style="--c:#0d9488;--t:#f0fdfa" aria-hidden="true"><svg><use href="#i-codigo"/></svg></span><b>Organização do código</b><span>Pastas, camadas, dependências, Docker, CI e como rodar.</span></a></li>
+        <li><a href="#tarefas"><span class="ico" style="--c:#16a34a;--t:#f0fdf4" aria-hidden="true"><svg><use href="#i-cronograma"/></svg></span><b>Tarefas por pessoa</b><span>O que cada integrante entrega em cada bloco, até a apresentação.</span></a></li>
+        <li><a href="#regras"><span class="ico" style="--c:#7c3aed;--t:#f5f3ff" aria-hidden="true"><svg><use href="#i-cargos"/></svg></span><b>Como trabalhamos</b><span>Branches, PRs, commits e quando algo está pronto.</span></a></li>
+        <li><a href="#duvidas"><span class="ico" style="--c:#2563eb;--t:#eff6ff" aria-hidden="true"><svg><use href="#i-duvida"/></svg></span><b>Dúvidas frequentes</b><span>Respostas rápidas sobre regras, API, banco, telas e processo.</span></a></li>
+      </ul>
+
+      <h2>Arquitetura</h2>
+      <figure>
+        <svg viewBox="0 0 760 250" role="img" aria-label="Arquitetura: app Flutter web chama a API Java, que usa o MySQL; tudo sobe com Docker Compose" font-size="13" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+          <defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--quiet)"/></marker></defs>
+          <rect x="16" y="16" width="728" height="218" rx="10" fill="none" stroke="var(--quiet)" stroke-dasharray="5 5" stroke-width="1.25"/>
+          <text x="32" y="40" font-weight="600" fill="var(--ink)">docker compose up · ambiente local e de demonstração (Carimo)</text>
+          <g fill="var(--panel)" stroke="var(--accent)" stroke-width="1.75">
+            <rect x="40" y="70" width="200" height="130" rx="8"/><rect x="290" y="70" width="200" height="130" rx="8"/><rect x="540" y="70" width="180" height="130" rx="8"/>
+          </g>
+          <g fill="var(--ink)" font-weight="600"><text x="56" y="96">App web</text><text x="306" y="96">API</text><text x="556" y="96">Banco de dados</text></g>
+          <g fill="var(--quiet)" font-size="12">
+            <text x="56" y="118">Flutter 3 (web)</text><text x="56" y="136">go_router · http · provider</text><text x="56" y="154">porta 8081</text><text x="56" y="182">Fernando e Carlos</text>
+            <text x="306" y="118">Java 21 · Spring Boot 3</text><text x="306" y="136">Security + JWT · JPA · Flyway</text><text x="306" y="154">porta 8080 · Swagger</text><text x="306" y="182">Gabriel</text>
+            <text x="556" y="118">MySQL 8.4</text><text x="556" y="136">migrações + dados</text><text x="556" y="154">de exemplo (Flyway)</text><text x="556" y="182">porta 3306</text>
+          </g>
+          <g fill="none" stroke="var(--quiet)" stroke-width="1.25">
+            <path d="M240 128H288" marker-end="url(#seta)"/><path d="M490 128H538" marker-end="url(#seta)"/>
+          </g>
+          <g fill="var(--quiet)" font-size="11" text-anchor="middle"><text x="264" y="120">JSON</text><text x="264" y="146">JWT</text><text x="514" y="120">SQL</text></g>
+        </svg>
+      </figure>
+
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Parte</th><th>Tecnologias</th><th>Por quê</th></tr></thead>
+          <tbody>
+            <tr><td>Back-end</td><td data-r="Tecnologias">Java 21, Spring Boot 4 (Web, Security, Data JPA, Validation), JWT, Flyway, springdoc-openapi, JUnit 5</td><td data-r="Por quê">Padrão de mercado em Java, com login, banco e documentação da API prontos para usar</td></tr>
+            <tr><td>Front-end</td><td data-r="Tecnologias">Flutter 3 para web, go_router (rotas), http (chamadas), provider (estado), google_fonts (Inter)</td><td data-r="Por quê">Pacotes simples e conhecidos; nada de arquitetura pesada para três dias</td></tr>
+            <tr><td>Banco</td><td data-r="Tecnologias">MySQL 8.4 (driver <code>mysql-connector-j</code>)</td><td data-r="Por quê">Roda em container e o Flyway cria as tabelas e os dados de exemplo sozinho. Esquema pronto em <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/banco/V1__schema.sql"><code>docs/banco/V1__schema.sql</code></a></td></tr>
+            <tr><td>Infra</td><td data-r="Tecnologias">Docker Compose e GitHub Actions</td><td data-r="Por quê">Um comando sobe tudo; cada PR roda build e testes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Roteiro da demonstração</h2>
+      <p>Tudo o que construímos serve a esta história de cinco minutos. Se uma funcionalidade não aparece nela, ela espera.</p>
+      <ol class="passos">
+        <li><b>Carla (RH)</b> entra e cadastra a Júlia, nova no time de Produto, com cargo, time e gestor. A trilha de onboarding é atribuída sozinha.</li>
+        <li><b>Ana (colaboradora)</b> entra, registra o humor do dia e vê na página inicial o onboarding, a trilha atual, as notícias e as pendências.</li>
+        <li>Ana abre o <b>organograma</b>, chega ao perfil do Bruno, seu gestor, e vê as responsabilidades dele.</li>
+        <li>Ana faz o último módulo de um curso, passa no <b>quiz</b> e o curso fica concluído.</li>
+        <li><b>Bruno (gestor)</b> entra, vê em <b>Meu time</b> o progresso da Ana, a trilha atrasada de outra pessoa e o humor médio do time.</li>
+        <li><b>Carla (RH)</b> publica uma notícia, vê o status de conclusão de todos e responde uma sugestão anônima.</li>
+      </ol>
+
+      <h2>Usuários de exemplo</h2>
+      <p>Carregados no banco pelo Flyway. Todos usam a senha <code>Senha@123</code>, que só existe no ambiente de demonstração.</p>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Pessoa</th><th>E-mail</th><th>Perfil</th><th>Cargo e time</th><th>Papel na demo</th></tr></thead>
+          <tbody>
+            <tr><td>Ana Souza</td><td data-r="E-mail">ana.souza@empresa.com</td><td data-r="Perfil">COLABORADOR</td><td data-r="Cargo">Dev Júnior · Produto</td><td data-r="Demo">Colaboradora em onboarding</td></tr>
+            <tr><td>Bruno Lima</td><td data-r="E-mail">bruno.lima@empresa.com</td><td data-r="Perfil">GESTOR</td><td data-r="Cargo">Tech Lead · Produto</td><td data-r="Demo">Gestor da Ana, do Diego e da Júlia</td></tr>
+            <tr><td>Carla Mendes</td><td data-r="E-mail">carla.mendes@empresa.com</td><td data-r="Perfil">RH</td><td data-r="Cargo">Analista de RH · Pessoas</td><td data-r="Demo">Administra a plataforma</td></tr>
+            <tr><td>Diego Rocha</td><td data-r="E-mail">diego.rocha@empresa.com</td><td data-r="Perfil">COLABORADOR</td><td data-r="Cargo">Dev Pleno · Produto</td><td data-r="Demo">Padrinho da Ana, com uma trilha atrasada</td></tr>
+            <tr><td>Júlia Alves</td><td data-r="E-mail">julia.alves@empresa.com</td><td data-r="Perfil">COLABORADOR</td><td data-r="Cargo">Designer · Produto</td><td data-r="Demo">Cadastrada ao vivo pela Carla</td></tr>
+            <tr><td>Rafael Costa</td><td data-r="E-mail">rafael.costa@empresa.com</td><td data-r="Perfil">COLABORADOR</td><td data-r="Cargo">QA · Produto</td><td data-r="Demo">Completa 1 ano de casa nesta semana</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>O Bernardo completa o banco com mais algumas pessoas de outros times (Jurídico, Comercial) para o organograma não ficar vazio.</p>
+    </section>
+
+    <!-- Telas -->
+    <section class="aba" id="aba-telas">
+      <h1><span class="ico" style="--c:#db2777;--t:#fdf2f8" aria-hidden="true"><svg><use href="#i-visual"/></svg></span>Telas</h1>
+      <p class="lead">São 12 telas no visual do Figma do Fernando. Como temos só dois dias de desenvolvimento, cada tela tem um <b>núcleo</b> (o que a demonstração precisa) e <b>extras</b> (só se sobrar tempo). Todas usam o mesmo esqueleto: menu lateral à esquerda, barra superior com o nome da página e o avatar, e o conteúdo em cartões. As telas do Figma e os esboços abaixo mostram o conteúdo e a posição; as cores e as medidas seguem a aba <a href="index.html#visual">Padrão visual</a> do site.</p>
+
+      <h2>Menu de cada perfil</h2>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Perfil</th><th>Itens do menu lateral</th></tr></thead>
+          <tbody>
+            <tr><td>Colaborador</td><td data-r="Menu">Início · Cultura e onboarding · Notícias · Pesquisas e feedback · Organograma · Trilhas · Meu perfil</td></tr>
+            <tr><td>Gestor</td><td data-r="Menu">Os do colaborador + <b>Meu time</b></td></tr>
+            <tr><td>RH</td><td data-r="Menu">Os do colaborador + <b>Colaboradores · Conclusão</b> (as sugestões recebidas ficam numa aba da tela Pesquisas e feedback)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>O avatar na barra superior abre um menu pequeno com o nome da pessoa e o botão <b>Sair</b>, que apaga o token e volta ao login. Não há tela de conta nem troca de senha: quem esquece a senha fala com o RH.</p>
+      <p>O menu esconde o que o perfil não pode ver, mas a API também bloqueia (403). Uma tela escondida não é uma tela protegida.</p>
+
+      <h2>Lista das telas</h2>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Tela</th><th>Quem usa</th><th>Fase</th><th>Quem faz</th><th>O que entra no núcleo</th></tr></thead>
+          <tbody>
+            <tr><td>T01 · Login</td><td data-r="Quem usa">Todos</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Fernando</td><td data-r="No núcleo">E-mail, senha, Entrar e a mensagem de erro</td></tr>
+            <tr><td>T02 · Página inicial</td><td data-r="Quem usa">Todos</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Fernando</td><td data-r="No núcleo">Saudação, humor, onboarding ou trilha atual e últimas notícias (4 cartões)</td></tr>
+            <tr><td>T03 · Organograma</td><td data-r="Quem usa">Todos</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Carlos</td><td data-r="No núcleo">Diretor no topo e uma coluna por time, sem linhas; painel lateral com os dados da pessoa e "Ver perfil"</td></tr>
+            <tr><td>T04 · Perfil da pessoa</td><td data-r="Quem usa">Todos</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Carlos</td><td data-r="No núcleo">Dados da pessoa, responsabilidades (só leitura), equipe direta e selos de trilhas concluídas</td></tr>
+            <tr><td>T05 · Trilhas</td><td data-r="Quem usa">Todos</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Fernando</td><td data-r="No núcleo">"Continue de onde parou", os cartões das minhas trilhas com status e prazo, e as trilhas abertas com "Inscrever-se"</td></tr>
+            <tr><td>T06 · Trilha, curso e quiz</td><td data-r="Quem usa">Todos</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Fernando</td><td data-r="No núcleo">Lista de cursos, módulos, marcar visto, quiz e nota</td></tr>
+            <tr><td>T07 · Meu time</td><td data-r="Quem usa">Gestor</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Carlos</td><td data-r="No núcleo">Lista dos subordinados com progresso e status, atrasadas primeiro</td></tr>
+            <tr><td>T08 · Colaboradores</td><td data-r="Quem usa">RH</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Carlos</td><td data-r="No núcleo">Lista com busca, cadastrar com senha inicial, editar (inclusive gestor e nova senha) e inativar</td></tr>
+            <tr><td>T09 · Conclusão e atribuição</td><td data-r="Quem usa">RH</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Carlos</td><td data-r="No núcleo">Tabela de status e o painel "Atribuir trilha"</td></tr>
+            <tr><td>T10 · Cultura e onboarding</td><td data-r="Quem usa">Todos</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Fernando</td><td data-r="No núcleo">Tela de texto fixo no app, sem API</td></tr>
+            <tr><td>T11 · Notícias</td><td data-r="Quem usa">Todos (RH publica)</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Fernando</td><td data-r="No núcleo">Destaque, lista, ler notícia e "Publicar notícia" (RH)</td></tr>
+            <tr><td>T12 · Pesquisas e feedback</td><td data-r="Quem usa">Todos (RH responde)</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td><td data-r="Quem faz">Carlos</td><td data-r="No núcleo">Humor, enviar sugestão com protocolo, acompanhar pelo protocolo e a aba Recebidas (RH responde)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="aviso"><b>Ajustes que valem para todas as telas do Figma</b><ul>
+        <li>Menu igual em todas as telas, no estilo das telas Colaboradores, Organograma, Trilhas e Perfil (com ícones), e com os itens de cada perfil.</li>
+        <li>Barra superior com nome, cargo e avatar de quem está logado, e o "Sair" no menu do avatar. Na apresentação vamos trocar de perfil, e a banca precisa ver quem está usando.</li>
+        <li>Pessoas e trilhas dos dados de exemplo (Ana Souza, Bruno Lima, Carla Mendes, Marcos Prado; Primeiros passos, Segurança da informação, Comunicação, Liderança 1), para o Figma bater com o que o app mostra.</li>
+        <li>Na dúvida entre fazer igual ao Figma ou mais simples, faça o núcleo da tabela "Núcleo e extras".</li>
+        <li>Estados em todas as telas: carregando, lista vazia, erro e confirmação (ver "Comportamento padrão").</li>
+        <li>Fora do MVP, mesmo que apareça no Figma: cadastro pelo próprio usuário, recuperar senha, carreira, PDI, competências, certificados, horas de estudo, pesquisa de clima, importar planilha e vagas abertas.</li>
+      </ul></div>
+      <p>Antes das telas, o Fernando monta a base do app: tema, esqueleto com o menu, rotas, cliente HTTP com o token e os componentes comuns (cartão, etiqueta de status, barra de progresso, lista vazia). O Carlos começa pelas telas mais simples de lista e formulário, usando esses componentes.</p>
+
+      <h2>Núcleo e extras</h2>
+      <p>Mantemos 100% do visual do Figma (tema, menu, cartões e banner custam pouco) e cortamos conteúdo. O núcleo cobre o roteiro inteiro da apresentação: o RH cadastra a pessoa, ela recebe o onboarding, faz o curso e o quiz, o gestor vê o progresso, e o RH vê a conclusão, publica uma notícia e responde uma sugestão.</p>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Tela</th><th>Só se sobrar tempo (extra)</th></tr></thead>
+          <tbody>
+            <tr><td>T02 Página inicial</td><td data-r="Extra">Pendências, agenda, a quem recorrer, aniversários e os cartões do gestor e do RH</td></tr>
+            <tr><td>T03 Organograma</td><td data-r="Extra">Árvore com linhas e busca</td></tr>
+            <tr><td>T04 Perfil</td><td data-r="Extra">Botão "Editar responsabilidades" para o gestor direto (P2)</td></tr>
+            <tr><td>T05 Trilhas</td><td data-r="Extra">Abas de filtro e "Próximos prazos"</td></tr>
+            <tr><td>T06 Curso e quiz</td><td data-r="Extra">Vídeo incorporado (no núcleo, o botão "Assistir" abre o link)</td></tr>
+            <tr><td>T07 Meu time</td><td data-r="Extra">Humor médio do time</td></tr>
+            <tr><td>T08 Colaboradores</td><td data-r="Extra">Filtros por time e status</td></tr>
+            <tr><td>T09 Conclusão</td><td data-r="Extra">Filtro por time e os números do topo</td></tr>
+            <tr><td>T10 Cultura</td><td data-r="Extra">Valores e políticas vindos do banco (<code>GET /culture</code>) e o progresso do onboarding</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>Ordem de trabalho:</b> primeiro o núcleo de todas as telas, ligado à API e testado. Só depois os extras.</p>
+      <p><b>Revisão de 09/12 à noite:</b> ver perfil, editar pessoa, inscrição em trilha e acompanhar sugestão pelo protocolo voltaram para o núcleo, porque cobrem requisitos P1 (RF01, RF07, RF08, RF15, RF34, RN04) e o anonimato completo (RF27). A edição de responsabilidades (RF09) passou para P2.</p>
+
+      <h2>Rotas do app (Flutter)</h2>
+      <p>Cada tela tem um endereço próprio no <code>go_router</code>. Se a pessoa abrir uma rota que o perfil dela não pode ver, o app volta para <code>/inicio</code>. Sem token, qualquer rota volta para <code>/login</code>.</p>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Rota do app</th><th>Tela</th><th>Perfis</th></tr></thead>
+          <tbody>
+                        <tr><td><code>/login</code></td><td data-r="Tela">T01 · Login</td><td data-r="Perfis">Sem login</td></tr>
+            <tr><td><code>/inicio</code></td><td data-r="Tela">T02 · Página inicial</td><td data-r="Perfis">Todos</td></tr>
+            <tr><td><code>/organograma</code></td><td data-r="Tela">T03 · Organograma</td><td data-r="Perfis">Todos</td></tr>
+            <tr><td><code>/pessoas/:id</code></td><td data-r="Tela">T04 · Perfil da pessoa ("Meu perfil" abre o próprio id)</td><td data-r="Perfis">Todos</td></tr>
+            <tr><td><code>/trilhas</code></td><td data-r="Tela">T05 · Catálogo de trilhas</td><td data-r="Perfis">Todos</td></tr>
+            <tr><td><code>/trilhas/:id</code>, <code>/cursos/:id</code> e <code>/cursos/:id/quiz</code></td><td data-r="Tela">T06 · Trilha, curso e quiz</td><td data-r="Perfis">Todos</td></tr>
+            <tr><td><code>/meu-time</code></td><td data-r="Tela">T07 · Meu time</td><td data-r="Perfis">Gestor</td></tr>
+            <tr><td><code>/rh/colaboradores</code></td><td data-r="Tela">T08 · Colaboradores</td><td data-r="Perfis">RH</td></tr>
+            <tr><td><code>/rh/conclusao</code></td><td data-r="Tela">T09 · Conclusão e atribuição</td><td data-r="Perfis">RH</td></tr>
+            <tr><td><code>/cultura</code></td><td data-r="Tela">T10 · Cultura e onboarding</td><td data-r="Perfis">Todos</td></tr>
+            <tr><td><code>/noticias</code></td><td data-r="Tela">T11 · Notícias</td><td data-r="Perfis">Todos</td></tr>
+            <tr><td><code>/feedback</code></td><td data-r="Tela">T12 · Pesquisas e feedback</td><td data-r="Perfis">Todos (aba Recebidas só para o RH)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Comportamento de todas as telas</h2>
+      <p>Para não decidir isso 12 vezes, toda tela segue estas regras:</p>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Situação</th><th>O que a tela faz</th></tr></thead>
+          <tbody>
+            <tr><td>Carregando</td><td data-r="Faz">Indicador de progresso no lugar do conteúdo (no cartão, se só um bloco carrega). Botões de envio ficam desativados e mostram um indicador enquanto esperam a resposta.</td></tr>
+            <tr><td>Lista vazia</td><td data-r="Faz">Texto curto em cinza dizendo o que aparecerá ali, por exemplo "Nenhuma notícia por enquanto". Nunca um espaço em branco.</td></tr>
+            <tr><td>Erro de rede ou 500</td><td data-r="Faz">Mensagem "Não foi possível carregar. Tente de novo." com o botão "Tentar de novo".</td></tr>
+            <tr><td>401</td><td data-r="Faz">O <code>ApiClient</code> apaga o token e leva para <code>/login</code> com o aviso "Sessão expirada. Entre novamente." A tela não trata.</td></tr>
+            <tr><td>403</td><td data-r="Faz">Aviso "Você não tem acesso a esta ação." e a tela continua como estava.</td></tr>
+            <tr><td>404</td><td data-r="Faz">"Não encontrado" com o botão "Voltar".</td></tr>
+            <tr><td>409</td><td data-r="Faz">Mostra a <code>message</code> que veio da API (ela já vem pronta para o usuário).</td></tr>
+            <tr><td>422</td><td data-r="Faz">Cada mensagem de <code>fields</code> aparece embaixo do campo correspondente. A tela também valida antes de enviar (campo obrigatório, e-mail, tamanho), com as mesmas mensagens.</td></tr>
+            <tr><td>Sucesso ao salvar</td><td data-r="Faz">Aviso curto na parte de baixo (SnackBar), por exemplo "Pessoa cadastrada", e a lista recarrega.</td></tr>
+            <tr><td>Ação que não se desfaz</td><td data-r="Faz">Diálogo de confirmação antes (inativar pessoa, enviar quiz, publicar notícia).</td></tr>
+            <tr><td>Datas</td><td data-r="Faz">A API manda ISO; a tela mostra <code>09/12/2026</code> e <code>09/12/2026 14:00</code> (pacote <code>intl</code>, <code>pt_BR</code>). Os <code>label</code> da página inicial já vêm prontos.</td></tr>
+            <tr><td>Fotos</td><td data-r="Faz">Não há upload de foto no MVP. O avatar é um círculo com as iniciais do nome.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+
+      <h2>T01 · Login</h2>
+      <figure class="figma"><a href="img/telas/t01-login.jpg" target="_blank" rel="noopener"><img src="img/telas/t01-login.jpg" alt="Tela de login no Figma" loading="lazy"></a><figcaption>Tela do Fernando no Figma. Clique para ampliar. O que muda está em "Ajustes no Figma".</figcaption></figure>
+      <dl class="ficha">
+        <dt>Ajustes no Figma</dt><dd><ul><li>Tirar o link "Não tem conta? Cadastre-se": <b>quem cria a conta é o RH</b>, a pessoa só entra (decisão da reunião de 08/12).</li><li>"Esqueceu a senha?" deixa de ser link e vira o texto "Esqueceu a senha? Fale com o RH". A tela "Recuperar senha" do Figma sai.</li><li>Desenhar a mensagem de erro (e-mail ou senha inválidos) acima do botão.</li></ul></dd>
+        <dt>Mostra</dt><dd>Nome do Nexus, campos de e-mail e senha e o botão Entrar. <b>Não existe "criar conta" nem cadastro público:</b> a conta é criada pelo RH (T08 Colaboradores), que informa o e-mail e a senha inicial à pessoa. A pessoa só acessa.</dd>
+        <dt>Esqueci a senha</dt><dd>Texto embaixo do botão: "Esqueceu a senha? Fale com o RH." O RH define uma senha nova na T08. Recuperação por e-mail fica para depois do hackathon.</dd>
+        <dt>Ações</dt><dd>Entrar. Com sucesso, guarda o <code>accessToken</code> e vai para a página inicial.</dd>
+        <dt>Erros</dt><dd>401: mensagem acima do botão. 422: mensagem embaixo de cada campo, usando <code>fields</code>.</dd>
+        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/auth.md">docs/api/auth.md</a></dd>
+      </dl>
+
+      <h2>T02 · Página inicial</h2>
+      <figure class="figma"><a href="img/telas/t02-inicio.jpg" target="_blank" rel="noopener"><img src="img/telas/t02-inicio.jpg" alt="Página inicial no Figma" loading="lazy"></a><figcaption>Tela do Fernando no Figma. Clique para ampliar. O que muda está em "Ajustes no Figma".</figcaption></figure>
+      <dl class="ficha">
+        <dt>Núcleo</dt><dd>Só 4 cartões: saudação, "Como você está hoje?", onboarding (ou a trilha atual, se o onboarding acabou) e as 3 últimas notícias. O resto do <code>GET /home</code> fica para a fase extra.</dd>
+        <dt>Ajustes no Figma</dt><dd><ul><li>Bate com o <code>GET /home</code>: saudação, humor, onboarding, minha trilha, notícias, a quem recorrer, agenda, pendências e aniversários e chegadas.</li><li>Humor com <b>cinco</b> opções (a API vai de 1 a 5): Ótimo, Bem, Neutro, Difícil e Muito difícil.</li><li>Barra superior com nome, cargo e avatar de quem está logado; o menu muda por perfil (ver "Menu de cada perfil").</li><li>"Pendências" mostra só módulos de trilhas obrigatórias e políticas (tirar "Pesquisa de clima").</li><li>Gestor ganha o cartão "Meu time"; RH ganha "Conclusão geral" e "Sugestões sem resposta".</li></ul></dd>
+        <dt>Mostra</dt><dd>Os blocos que vêm do <code>GET /home</code>, nesta ordem: saudação, humor, onboarding, trilha atual, pendências, notícias, agenda, contatos e destaques. Bloco sem dados mostra o texto de lista vazia.</dd>
+        <dt>Ações</dt><dd>Registrar o humor (um clique, <code>POST /moods</code>; depois do registro os botões viram "Obrigado, até amanhã"). Clicar em um item leva à tela dele.</dd>
+        <dt>Por perfil</dt><dd>Gestor vê também um cartão "Meu time" com trilhas atrasadas. RH vê também "Conclusão geral" e "Sugestões sem resposta".</dd>
+        <dt>Regra</dt><dd>Um registro de humor por dia (RN30). Se já registrou, a API responde 409 e a tela mostra o agradecimento.</dd>
+        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/home.md">docs/api/home.md</a> · <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/comunicacao.md">docs/api/comunicacao.md</a></dd>
+      </dl>
+
+      <h2>T03 · Organograma</h2>
+      <figure class="figma"><a href="img/telas/t03-organograma.jpg" target="_blank" rel="noopener"><img src="img/telas/t03-organograma.jpg" alt="Organograma no Figma" loading="lazy"></a><figcaption>Tela do Fernando no Figma. Clique para ampliar. O que muda está em "Ajustes no Figma".</figcaption></figure>
+      <dl class="ficha">
+        <dt>Núcleo</dt><dd>Diretor no topo e, embaixo, uma coluna por pessoa que responde a ele, com a equipe dela em cartões (nome, cargo, iniciais), sem linhas ligando. Clicar num cartão abre o painel lateral com cargo, time, gestor, liderados e e-mail, tudo vindo do próprio <code>GET /org-chart</code>.</dd>
+        <dt>Ajustes no Figma</dt><dd><ul><li><b>Tirar a % de trilha das pessoas</b>: colegas não veem o progresso de ninguém (RN17 a RN20).</li><li>Tirar caminho de carreira, vagas abertas, "Editar estrutura", "Exportar PDF" e os números do topo.</li><li>Só a aba "Árvore". A aba "Lista" fica como reserva se a árvore atrasar.</li><li>O painel lateral fica: nome, cargo, time, a quem reporta, liderados diretos, e-mail e "Ver perfil completo" (abre a T04).</li><li>Usar as pessoas dos dados de exemplo (Marcos Prado no topo, Bruno Lima gestor da Ana, Carla Mendes no RH).</li></ul></dd>
+        <dt>Mostra</dt><dd>A árvore montada pelo gestor direto de cada pessoa, a partir do topo. Cada nó tem foto (ou iniciais), nome e cargo. No MVP, a árvore abre toda de uma vez.</dd>
+        <dt>Ações</dt><dd>Clicar numa pessoa abre o perfil (T04). Buscar por nome destaca a pessoa na árvore.</dd>
+        <dt>Simplificação</dt><dd>As colunas por time saem com <code>Row</code> e <code>Column</code> do Flutter, sem desenhar linhas. A árvore com linhas é extra.</dd>
+        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/pessoas.md">docs/api/pessoas.md</a></dd>
+      </dl>
+
+      <h2>T04 · Perfil da pessoa</h2>
+      <figure class="figma"><a href="img/telas/t04-perfil.jpg" target="_blank" rel="noopener"><img src="img/telas/t04-perfil.jpg" alt="Perfil no Figma" loading="lazy"></a><figcaption>Tela do Fernando no Figma. Clique para ampliar. O que muda está em "Ajustes no Figma".</figcaption></figure>
+      <dl class="ficha">
+        <dt>Núcleo</dt><dd>Cabeçalho, dados corporativos, responsabilidades só para leitura, equipe direta e selos de trilhas concluídas. Abre pelo "Ver perfil" do organograma e pelo menu "Meu perfil". Editar responsabilidades é extra (P2).</dd>
+        <dt>Ajustes no Figma</dt><dd><ul><li>Mantém o cabeçalho, "Minha posição na organização" e "Trilhas em andamento" (só no próprio perfil ou para o gestor direto).</li><li><b>Incluir "Responsabilidades"</b>, com o botão "Editar" só para o gestor direto, e os selos de trilhas concluídas.</li><li>Tirar caminho de carreira, PDI, competências, feedbacks recebidos, certificados e "Editar perfil".</li><li>A mesma tela serve para o próprio perfil (menu "Meu perfil") e para o de outra pessoa (vindo do organograma); no de outra pessoa, sem progresso.</li><li>O gestor da Ana é o Bruno Lima, como na página inicial.</li></ul></dd>
+        <dt>Mostra</dt><dd>Dados corporativos (visíveis a todos), responsabilidades, equipe direta, selos de trilhas concluídas e, se a pessoa permitir, formação.</dd>
+        <dt>Ações</dt><dd>O gestor direto edita as responsabilidades (RN08). Para os outros, o botão não aparece e a API responde 403.</dd>
+        <dt>Regra</dt><dd>Colegas não veem o progresso nem as notas de ninguém (RN17 a RN20), só os selos de concluído.</dd>
+        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/pessoas.md">docs/api/pessoas.md</a></dd>
+      </dl>
+
+      <h2>T05 · Catálogo de trilhas</h2>
+      <figure class="figma"><a href="img/telas/t05-trilhas.jpg" target="_blank" rel="noopener"><img src="img/telas/t05-trilhas.jpg" alt="Trilhas no Figma" loading="lazy"></a><figcaption>Tela do Fernando no Figma. Clique para ampliar. O que muda está em "Ajustes no Figma".</figcaption></figure>
+      <dl class="ficha">
+        <dt>Núcleo</dt><dd>O banner "Continue de onde parou" (a trilha em andamento mais recente) e a grade com as trilhas da pessoa, cada uma com etiqueta, barra de progresso, prazo e o botão "Continuar". Embaixo, as trilhas abertas com "Inscrever-se".</dd>
+        <dt>Ajustes no Figma</dt><dd><ul><li>Mantém "Continue de onde parou", os cartões com progresso e "Próximos prazos" (tudo sai do <code>GET /paths</code>).</li><li>Etiquetas: "Obrigatória" (atribuída, com prazo) e "Livre" (trilha aberta). Incluir o status <b>"Atrasada"</b> em vermelho.</li><li>Abas: Todas, Em andamento, Obrigatórias e Concluídas (filtro no próprio app). Tirar a aba e a etiqueta "Carreira".</li><li>Tirar horas de estudo, certificados, competências e a meta do ano. "Minha evolução" pode ficar como a média do progresso.</li><li>Os cartões das trilhas abertas em que a pessoa não está têm o botão "Inscrever-se".</li></ul></dd>
+        <dt>Mostra</dt><dd>"Minhas trilhas": as atribuídas (obrigatórias primeiro, por prazo) e as que a pessoa escolheu, com barra de progresso e status. "Trilhas abertas": as do catálogo em que ela ainda não está.</dd>
+        <dt>Ações</dt><dd>Clicar numa trilha abre a T06. "Inscrever-se" chama <code>POST /paths/{id}/enroll</code> e a trilha passa para "Minhas trilhas", sem prazo (RN42).</dd>
+        <dt>Erros</dt><dd>409 <code>ALREADY_ENROLLED</code> se já estiver inscrita: só recarrega a lista.</dd>
+        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/trilhas.md">docs/api/trilhas.md</a></dd>
+      </dl>
+
+      <h2>T06 · Trilha, curso e quiz</h2>
+      <p class="sem-figma"><b>Ainda sem tela no Figma.</b> Não precisa desenhar no Figma: o Fernando faz direto no código a partir deste esboço, com os componentes comuns.</p>
+      <div class="wf">
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span class="on">Trilhas</span><span>Cultura</span><span>Notícias</span><span>Feedback</span></div>
+        <div class="wf-main curso">
+          <div class="wf-top"><span>Comunicação › Escuta ativa</span><span class="st and">Em andamento</span></div>
+          <div class="wf-c modulos"><h5>Módulos</h5><p class="feito">✓ 1. Por que ouvir</p><p class="feito">✓ 2. Perguntas abertas</p><p class="atual">● 3. Escuta ativa</p><p>○ Quiz final (nota mínima 70)</p></div>
+          <div class="wf-c w2 conteudo"><h5>3. Escuta ativa</h5><div class="video">▶ vídeo incorporado, texto ou link</div><p>Texto do módulo…</p><div class="btn cheio">Marcar como visto e continuar</div></div>
+        </div>
+      </div>
+      <dl class="ficha">
+        <dt>Núcleo</dt><dd>A tela inteira: é o centro da demonstração. Vídeo vira o botão "Assistir", que abre o link.</dd>
+        <dt>Trilha</dt><dd><code>/trilhas/:id</code> mostra título, descrição, prazo (se obrigatória) e a lista de cursos em ordem, cada um com status. Clicar num curso abre <code>/cursos/:id</code>.</dd>
+        <dt>Curso</dt><dd>Lista de módulos à esquerda e o módulo atual à direita. <b>TEXT</b>: texto. <b>LINK</b>: botão "Abrir link" (nova aba). <b>VIDEO</b>: vídeo do YouTube incorporado (no Flutter web, um <code>HtmlElementView</code> com iframe; se der trabalho, um botão "Assistir" que abre o link).</dd>
+        <dt>Ações</dt><dd>"Marcar como visto e continuar" chama <code>POST /modules/{id}/complete</code> e vai para o próximo módulo. Depois do último módulo, aparece "Fazer o quiz", na mesma tela (<code>/cursos/:id/quiz</code>).</dd>
+        <dt>Regra</dt><dd>Os módulos podem ser vistos em qualquer ordem; o quiz só libera com todos vistos. Curso concluído = todos os módulos vistos + nota mínima (RN33). Quem calcula é a API.</dd>
+        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/trilhas.md">docs/api/trilhas.md</a></dd>
+      </dl>
+
+      <h3>Quiz, dentro da T06</h3>
+      <div class="wf">
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span class="on">Trilhas</span><span>Cultura</span><span>Notícias</span><span>Feedback</span></div>
+        <div class="wf-main">
+          <div class="wf-top"><span>Escuta ativa › Quiz final</span><small>nota mínima 70</small></div>
+          <div class="wf-c w2"><h5>1. O que é escuta ativa?</h5><p>◉ Ouvir com atenção e confirmar o que entendeu</p><p>○ Responder rápido</p><p>○ Anotar tudo</p>
+            <h5>2. Qual é uma pergunta aberta?</h5><p>○ Você gostou?</p><p>◉ Como foi a sua semana?</p><p>○ Terminou?</p>
+            <div class="btn cheio">Enviar respostas</div></div>
+          <div class="wf-c"><h5>Resultado</h5><p class="grande">80</p><span class="st ok">Aprovado · curso concluído</span><div class="btn out">Voltar para a trilha</div><p>Se reprovar: nota, "Você precisa de 70" e o botão "Tentar de novo".</p></div>
+        </div>
+      </div>
+      <dl class="ficha">
+        <dt>Mostra</dt><dd>Todas as perguntas numa página, cada uma com as opções. A resposta certa nunca vem da API.</dd>
+        <dt>Ações</dt><dd>"Enviar respostas" pede confirmação e chama <code>POST /courses/{id}/quiz/attempts</code>. A resposta traz nota, aprovado e se o curso foi concluído.</dd>
+        <dt>Validação</dt><dd>O botão só ativa com todas as perguntas respondidas. Tentativas ilimitadas.</dd>
+        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/trilhas.md">docs/api/trilhas.md</a></dd>
+      </dl>
+
+      <h2>T07 · Meu time (gestor)</h2>
+      <p class="sem-figma"><b>Ainda sem tela no Figma.</b> Não precisa desenhar no Figma: o Carlos faz direto no código a partir deste esboço, com os componentes comuns.</p>
+      <div class="wf">
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span>Cultura</span><span>Notícias</span><span>Feedback</span><span class="on">Meu time</span></div>
+        <div class="wf-main">
+          <div class="wf-top"><span>Meu time · Produto</span></div>
+          <div class="wf-c"><h5>Humor médio (7 dias)</h5><p class="grande">🙂 3,9</p><p>com 4 respostas</p></div>
+          <div class="wf-c w2"><h5>Atenção</h5><div class="row"><span>Diego Rocha · Segurança da informação</span><span class="st atr">Atrasado 2 dias</span></div></div>
+          <div class="wf-c w3"><h5>Progresso das trilhas</h5>
+            <div class="row prog"><span>Ana Souza · Onboarding</span><span class="bar curta"><i style="width:60%"></i></span><span class="st and">Em andamento</span></div>
+            <div class="row prog"><span>Diego Rocha · Segurança da informação</span><span class="bar curta"><i style="width:30%"></i></span><span class="st atr">Atrasado</span></div>
+            <div class="row prog"><span>Rafael Costa · Comunicação</span><span class="bar curta"><i style="width:100%"></i></span><span class="st ok">Concluído</span></div>
+          </div>
+        </div>
+      </div>
+      <dl class="ficha">
+        <dt>Núcleo</dt><dd>Só a lista dos subordinados diretos com trilha, prazo, barra de progresso e status, atrasadas primeiro (<code>GET /team/progress</code>).</dd>
+        <dt>Mostra</dt><dd>Humor médio do time, trilhas obrigatórias atrasadas em destaque e o progresso de cada subordinado direto, sem as notas dos quizzes.</dd>
+        <dt>Regra</dt><dd>Com menos de 3 respostas de humor no período, mostra "Poucas respostas para exibir" (RN28). O gestor só vê os subordinados diretos (RF39).</dd>
+        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/trilhas.md">docs/api/trilhas.md</a> · <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/comunicacao.md">docs/api/comunicacao.md</a></dd>
+      </dl>
+
+      <h2>T08 · Colaboradores (RH)</h2>
+      <figure class="figma"><a href="img/telas/t08-colaboradores.jpg" target="_blank" rel="noopener"><img src="img/telas/t08-colaboradores.jpg" alt="Colaboradores no Figma" loading="lazy"></a><figcaption>Tela do Fernando no Figma. Clique para ampliar. O que muda está em "Ajustes no Figma".</figcaption></figure>
+      <dl class="ficha">
+        <dt>Núcleo</dt><dd>Lista com busca, o formulário (o mesmo para criar e editar, com senha inicial e "Definir nova senha" na edição) e os botões "Editar" e "Inativar" em cada linha.</dd>
+        <dt>Ajustes no Figma</dt><dd><ul><li>O nome da tela passa a ser "Colaboradores", como no Figma.</li><li><b>Trocar "convite por e-mail" pelo campo "Senha inicial"</b>: o RH define a senha e repassa à pessoa.</li><li>Cargo e time viram listas de escolha (vêm do banco); incluir unidade e padrinho. Tirar "Trilha inicial": o onboarding é atribuído sozinho.</li><li>Cada linha ganha as ações <b>Editar</b> e <b>Inativar</b>; na edição, "Definir nova senha".</li><li>Status só "Ativo" e "Inativo". A coluna de trilha mostra só o status do onboarding, sem % (o RH vê só o status, RN20).</li><li>Tirar "Importar planilha" e os números do topo.</li></ul></dd>
+        <dt>Mostra</dt><dd>Lista com busca e o formulário em painel lateral (o mesmo para criar e editar).</dd>
+        <dt>Ações</dt><dd>Criar, editar e inativar (nunca excluir, RN02). Ao salvar uma pessoa nova, a API atribui a trilha de onboarding com prazo (RF33). É aqui que nasce toda conta do Nexus: o RH preenche os dados e a <b>senha inicial</b> e repassa o acesso à pessoa.</dd>
+        <dt>Redefinir senha</dt><dd>Na edição, o botão "Definir nova senha" atende quem esqueceu a senha. A senha nunca aparece na lista nem volta da API.</dd>
+        <dt>Erros</dt><dd>409 se o e-mail já existe (RN01) ou se o gestor escolhido criaria um ciclo (RN04). 422 para campo inválido.</dd>
+        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/pessoas.md">docs/api/pessoas.md</a></dd>
+      </dl>
+
+      <h2>T09 · Conclusão e atribuição (RH)</h2>
+      <p class="sem-figma"><b>Ainda sem tela no Figma.</b> Não precisa desenhar no Figma: o Carlos faz direto no código a partir deste esboço, com os componentes comuns.</p>
+      <div class="wf">
+        <div class="wf-side"><b>Nexus</b><span>Início</span><span>Organograma</span><span>Trilhas</span><span class="sep">RH</span><span>Colaboradores</span><span class="on">Conclusão</span></div>
+        <div class="wf-main">
+          <div class="wf-top"><span>Conclusão das trilhas</span><div class="btn cheio">Atribuir trilha</div></div>
+          <div class="wf-c"><h5>Concluídas</h5><p class="grande">72%</p></div>
+          <div class="wf-c"><h5>Atrasadas</h5><p class="grande">3</p></div>
+          <div class="wf-c"><h5>Atribuir trilha</h5><span class="lbl">Trilha</span><div class="inp">Segurança da informação ▾</div><span class="lbl">Para</span><div class="inp">Time Produto ▾</div><span class="lbl">Prazo</span><div class="inp">20/12/2026</div><div class="btn cheio">Atribuir</div></div>
+          <div class="wf-c w3"><div class="row tab cab"><span>Pessoa</span><span>Trilha</span><span>Prazo</span><span>Status</span></div>
+            <div class="row tab"><span>Ana Souza</span><span>Primeiros passos</span><span>31/12</span><span class="st and">Em andamento</span></div>
+            <div class="row tab"><span>Diego Rocha</span><span>Segurança</span><span>05/12</span><span class="st atr">Atrasada</span></div>
+            <div class="row tab"><span>Rafael Costa</span><span>Comunicação</span><span>—</span><span class="st ok">Concluída</span></div></div>
+        </div>
+      </div>
+      <dl class="ficha">
+        <dt>Núcleo</dt><dd>A tabela pessoa × trilha com status e o painel "Atribuir trilha".</dd>
+        <dt>Mostra</dt><dd>Concluídas e atrasadas no topo e a tabela pessoa × trilha com prazo e status. Atrasadas primeiro. Nunca mostra notas (RN20). Filtro por time (<code>GET /reports/completion?teamId=</code>).</dd>
+        <dt>Atribuir trilha</dt><dd>O botão abre o painel: trilha + uma pessoa ou um time + prazo. Sempre obrigatória. <code>POST /assignments</code>; quem já tem a trilha é ignorado, e a resposta diz quantas pessoas receberam. A tabela recarrega.</dd>
+        <dt>Cursos e trilhas</dt><dd>Vêm dos dados de exemplo. Não há tela para o RH criar cursos, trilhas, unidades, cargos ou times no MVP.</dd>
+        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/trilhas.md">docs/api/trilhas.md</a></dd>
+      </dl>
+
+      <h2>T10 · Cultura e onboarding</h2>
+      <figure class="figma"><a href="img/telas/t10-cultura.jpg" target="_blank" rel="noopener"><img src="img/telas/t10-cultura.jpg" alt="Cultura e onboarding no Figma" loading="lazy"></a><figcaption>Tela do Fernando no Figma. Clique para ampliar. O que muda está em "Ajustes no Figma".</figcaption></figure>
+      <dl class="ficha">
+        <dt>Núcleo</dt><dd>A tela inteira como <b>texto fixo no app</b> (valores, políticas, guia, primeiros 90 dias, materiais e a quem recorrer), num arquivo de constantes. Não usa a API.</dd>
+        <dt>Ajustes no Figma</dt><dd><ul><li>Bate com o plano. Os cartões sem API viram texto fixo no app (ver "Texto fixo").</li></ul></dd>
+        <dt>Mostra</dt><dd>Valores (<code>VALUE</code>) em pílulas e políticas (<code>POLICY</code>) com o link para baixar, vindos do <code>GET /culture</code>. O cartão "Progresso do onboarding" usa a trilha de onboarding da pessoa (o bloco <code>onboarding</code> do <code>GET /home</code>), com o botão "Continuar" que abre a T06.</dd>
+        <dt>Texto fixo</dt><dd>"Missão e visão", "Guia de onboarding", "Primeiros 90 dias", "Materiais de apoio" e "A quem recorrer" são textos fixos no app, sem API. Ficam num arquivo de constantes para trocar fácil.</dd>
+        <dt>Regra</dt><dd>Valores e políticas vêm dos dados de exemplo; não há formulário para editá-los no MVP. O documento é um link (sem upload).</dd>
+        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/comunicacao.md">docs/api/comunicacao.md</a></dd>
+      </dl>
+
+      <h2>T11 · Notícias</h2>
+      <figure class="figma"><a href="img/telas/t11-noticias.jpg" target="_blank" rel="noopener"><img src="img/telas/t11-noticias.jpg" alt="Notícias no Figma" loading="lazy"></a><figcaption>Tela do Fernando no Figma. Clique para ampliar. O que muda está em "Ajustes no Figma".</figcaption></figure>
+      <dl class="ficha">
+        <dt>Núcleo</dt><dd>Tudo o que está na ficha: é simples.</dd>
+        <dt>Ajustes no Figma</dt><dd><ul><li>Tirar as abas Comunicados, Eventos e Reconhecimentos e as etiquetas de categoria: a notícia não tem categoria.</li><li>Tirar "Próximos eventos" e "Reconhecimentos" da lateral. A agenda já aparece na página inicial.</li><li>"+ Publicar notícia" só aparece para o RH.</li></ul></dd>
+        <dt>Mostra</dt><dd>O feed do <code>GET /news</code> (empresa toda ou um dos times da pessoa), da mais nova para a mais antiga. A mais nova aparece no cartão de destaque escuro; as outras, em lista. "Ler notícia" abre a notícia inteira num diálogo.</dd>
+        <dt>Ações</dt><dd>RH: "Publicar notícia" abre um diálogo com título, texto e público ("Empresa toda" = <code>teamId: null</code>, ou um time); confirma antes de enviar (<code>POST /news</code>). Sem rascunho, agendamento ou edição. Para os outros perfis, o botão não aparece.</dd>
+        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/comunicacao.md">docs/api/comunicacao.md</a></dd>
+      </dl>
+
+      <h2>T12 · Pesquisas e feedback</h2>
+      <figure class="figma"><a href="img/telas/t12-feedback.jpg" target="_blank" rel="noopener"><img src="img/telas/t12-feedback.jpg" alt="Pesquisas e feedback no Figma" loading="lazy"></a><figcaption>Tela do Fernando no Figma. Clique para ampliar. O que muda está em "Ajustes no Figma".</figcaption></figure>
+      <dl class="ficha">
+        <dt>Núcleo</dt><dd>Humor, enviar sugestão (mostra o protocolo depois de enviar), "Acompanhar sugestão" pelo protocolo e a aba "Recebidas" para o RH responder.</dd>
+        <dt>Ajustes no Figma</dt><dd><ul><li>Humor com cinco opções. Tirar "Humor da semana (RH)": o humor médio só aparece para o gestor, na T07.</li><li>Tirar "Pesquisa de clima" e "Pesquisas abertas" (fora do MVP).</li><li>Sugestão: tirar o campo "Assunto" (a API só tem a mensagem). Depois de enviar, mostrar o <b>protocolo</b> com o botão Copiar.</li><li>"Minhas sugestões" vira "Acompanhar sugestão": campo para o protocolo e o resultado. Status só "Aberta" e "Respondida".</li><li>A aba "Recebidas" do RH não está no Figma: lista de cartões com a sugestão, um campo de resposta e o botão "Responder", no mesmo estilo.</li></ul></dd>
+        <dt>Humor</dt><dd>O cartão "Como você está hoje?" é o mesmo da T02: cinco botões, <code>POST /moods</code>, e 409 vira "Obrigado, até amanhã".</dd>
+        <dt>Enviar</dt><dd>Só o campo de mensagem (10 a 2.000 caracteres) e a caixa "Enviar como anônimo". A resposta traz o protocolo, mostrado com o botão Copiar. <code>POST /suggestions</code>.</dd>
+        <dt>Acompanhar</dt><dd>Campo para o protocolo e botão "Consultar" (<code>GET /suggestions/protocol/{code}</code>): mostra o texto, o status e a resposta do RH.</dd>
+        <dt>Recebidas (RH)</dt><dd>Lista com abertas primeiro; anônimas aparecem como "Anônimo". Cada item tem um campo de resposta e o botão "Responder" (<code>POST /suggestions/{id}/reply</code>).</dd>
+        <dt>Regra</dt><dd>Anônima não grava o autor no banco (RN31). Consultar por protocolo inexistente dá 404.</dd>
+        <dt>Contrato</dt><dd><a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/comunicacao.md">docs/api/comunicacao.md</a></dd>
+      </dl>
+
+    </section>
+
+    <!-- API e dados -->
+    <section class="aba" id="aba-api">
+      <h1><span class="ico" style="--c:#d97706;--t:#fffbeb" aria-hidden="true"><svg><use href="#i-api"/></svg></span>API e dados</h1>
+      <p class="lead">O contrato da API é o acordo entre o back-end e as telas. O Gabriel escreve o contrato de cada módulo em <code>docs/api/</code> antes de programar, em <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/tree/develop/docs/api">docs/api/</a>, com exemplos em cURL e JSON de cada resposta. Assim o Fernando e o Carlos já montam as telas com os exemplos de resposta.</p>
+
+      <h2>Padrões de todas as rotas</h2>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Item</th><th>Padrão</th></tr></thead>
+          <tbody>
+            <tr><td>Endereço</td><td data-r="Padrão"><code>http://localhost:8080/api/v1</code></td></tr>
+            <tr><td>IDs</td><td data-r="Padrão">Números (<code>Long</code> no Java, <code>int</code> no Dart)</td></tr>
+            <tr><td>Formato</td><td data-r="Padrão">JSON com nomes em camelCase, datas em ISO 8601 (<code>2026-12-09</code>, <code>2026-12-09T14:00:00-03:00</code>)</td></tr>
+            <tr><td>Login</td><td data-r="Padrão">JWT com 1 hora de validade, enviado como <code>Authorization: Bearer &lt;token&gt;</code>. Só <code>/auth/login</code> é aberta. Não existe rota de cadastro público: contas só nascem pelo <code>POST /people</code> do RH</td></tr>
+            <tr><td>Perfis</td><td data-r="Padrão"><code>COLABORADOR</code>, <code>GESTOR</code> e <code>RH</code>. A permissão é conferida no back-end (RNF11)</td></tr>
+            <tr><td>Erros</td><td data-r="Padrão">Sempre <code>{ "code", "message", "fields"? }</code>. 401 sem login, 403 sem permissão, 404 não encontrado, 409 conflito (e-mail repetido, ciclo na hierarquia, humor já registrado), 422 validação</td></tr>
+            <tr><td>Listas</td><td data-r="Padrão">Lista vazia volta como <code>[]</code>, nunca omitida. Sem paginação no MVP</td></tr>
+            <tr><td>Documentação</td><td data-r="Padrão">Swagger em <code>http://localhost:8080/swagger-ui.html</code> (RNF26)</td></tr>
+            <tr><td>CORS</td><td data-r="Padrão">Liberado para o endereço do app web (porta 8081 no local e o endereço de demonstração)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Rotas</h2>
+      <p><b>Núcleo</b> é o que a demonstração e os requisitos P1 precisam: 29 rotas, quase todas leituras simples ou cadastros. Os extras (3 rotas e os blocos extras do <code>GET /home</code>) são P2 ou as partes mais trabalhosas. <b>Extra</b> só entra depois do núcleo pronto e testado, na manhã de 11/12.</p>
+      <p>Cada grupo de rotas tem o seu arquivo de contrato: <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/README.md">README.md</a> (padrões, erros e enums), <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/auth.md">auth.md</a> (login, usuário logado, senha), <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/home.md">home.md</a> (página inicial), <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/pessoas.md">pessoas.md</a> (pessoas, organograma e estrutura), <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/trilhas.md">trilhas.md</a> (cursos, quiz, trilhas, progresso, relatórios e carreira) e <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/api/comunicacao.md">comunicacao.md</a> (humor, cultura, notícias e sugestões).</p>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Rota</th><th>Quem pode</th><th>Para quê</th><th>Fase</th></tr></thead>
+          <tbody>
+            <tr><td><code>POST /auth/login</code></td><td data-r="Quem pode">Aberta</td><td data-r="Para quê">Devolve o token e os dados do usuário</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /auth/me</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Dados do usuário logado, ao reabrir o app</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /home</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Núcleo: saudação, humor de hoje, onboarding, trilha atual e últimas notícias. Os outros blocos voltam vazios até a fase extra</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /org-chart</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Árvore de pessoas pelo gestor direto (o app mostra em colunas por time)</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /people</code> · <code>POST /people</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Lista com busca e cadastro com senha inicial (atribui o onboarding)</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>PATCH /people/{id}/status</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Inativar ou reativar</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /units</code>, <code>/positions</code>, <code>/teams</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Opções do formulário de cadastro e da atribuição (só leitura, vêm dos dados de exemplo)</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /paths</code> · <code>GET /paths/{id}</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Minhas trilhas e detalhe com os cursos</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /courses/{id}</code> · <code>POST /modules/{id}/complete</code></td><td data-r="Quem pode">Quem tem a trilha</td><td data-r="Para quê">Conteúdo do curso e marcar módulo visto</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /courses/{id}/quiz</code> · <code>POST /courses/{id}/quiz/attempts</code></td><td data-r="Quem pode">Quem tem a trilha</td><td data-r="Para quê">Perguntas (sem a resposta certa) e correção com nota</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>POST /assignments</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Atribuir trilha a uma pessoa ou time, com prazo</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /team/progress</code></td><td data-r="Quem pode">Gestor</td><td data-r="Para quê">Progresso dos subordinados diretos</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /reports/completion</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Status por pessoa e trilha, sem notas</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>POST /moods</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Humor do dia, de 1 a 5 (409 se já registrou)</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /news</code> · <code>POST /news</code></td><td data-r="Quem pode">Todos leem, RH publica</td><td data-r="Para quê">Feed filtrado pelo público</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>POST /suggestions</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Enviar sugestão, anônima ou não; devolve o protocolo</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /suggestions</code> · <code>POST /suggestions/{id}/reply</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Ver as recebidas e responder</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /people/{id}</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Perfil (T04), filtrado conforme quem pede</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>PUT /people/{id}</code></td><td data-r="Quem pode">RH</td><td data-r="Para quê">Editar pessoa: dados, gestor (sem ciclos, com teste) e nova senha</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>POST /paths/{id}/enroll</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Inscrição numa trilha aberta, sem prazo (RN42)</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /suggestions/protocol/{code}</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Acompanhar uma sugestão pelo protocolo (é assim que o anônimo vê a resposta)</td><td data-r="Fase"><span class="tag p1">Núcleo</span></td></tr>
+            <tr><td><code>GET /home</code> completo</td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Pendências, agenda, contatos, destaques e os cartões do gestor e do RH</td><td data-r="Fase"><span class="tag p3">Extra</span></td></tr>
+            <tr><td><code>PUT /people/{id}/responsibilities</code></td><td data-r="Quem pode">Gestor direto</td><td data-r="Para quê">Editar as responsabilidades da equipe (P2)</td><td data-r="Fase"><span class="tag p3">Extra</span></td></tr>
+            <tr><td><code>GET /team/mood</code></td><td data-r="Quem pode">Gestor</td><td data-r="Para quê">Humor médio do time (mínimo de 3 respostas)</td><td data-r="Fase"><span class="tag p3">Extra</span></td></tr>
+            <tr><td><code>GET /culture</code></td><td data-r="Quem pode">Todos</td><td data-r="Para quê">Valores e políticas do banco (no núcleo, a T10 usa texto fixo)</td><td data-r="Fase"><span class="tag p3">Extra</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>De onde vem cada bloco da página inicial</h2>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Bloco do <code>GET /home</code></th><th>Origem no banco</th></tr></thead>
+          <tbody>
+            <tr><td><code>greeting</code></td><td data-r="Origem">Usuário logado, com cargo e primeiro time</td></tr>
+            <tr><td><code>onboarding</code></td><td data-r="Origem">A atribuição da trilha de onboarding e o próximo módulo não visto</td></tr>
+            <tr><td><code>currentPath</code></td><td data-r="Origem">A trilha em andamento mais recente que não seja o onboarding</td></tr>
+            <tr><td><code>latestNews</code></td><td data-r="Origem">As 3 notícias mais novas para a empresa toda ou para um time da pessoa</td></tr>
+            <tr><td><code>contacts</code></td><td data-r="Origem">Uma pessoa do RH, o gestor direto e o padrinho (<code>buddy_id</code>)</td></tr>
+            <tr><td><code>weekAgenda</code></td><td data-r="Origem">Eventos da semana na tabela <code>events</code> (dados de exemplo no MVP)</td></tr>
+            <tr><td><code>pendingActions</code></td><td data-r="Origem">Módulos de trilhas obrigatórias não vistos, ordenados pelo prazo, e políticas novas</td></tr>
+            <tr><td><code>highlights</code></td><td data-r="Origem">Aniversários da semana, admitidos há menos de 30 dias e aniversários de empresa</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>O campo <code>label</code> já vem pronto do back-end ("Hoje", "Seg 9h", "Até sexta"), como está no contrato.</p>
+
+      <h2>Banco de dados (MySQL)</h2>
+      <p>O esquema completo, com tipos, chaves, restrições e comentários das regras, está em <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/banco/V1__schema.sql"><code>docs/banco/V1__schema.sql</code></a> e já foi testado num MySQL 8.4. Resumo das 21 tabelas: <b>Desde o PR #20, a cópia oficial é a migração do back-end</b>, em <code>backend/src/main/resources/db/migration/</code> (V1 = esquema, V2 = dados de exemplo). A de <code>docs/banco/</code> fica só como referência; mudança no banco é uma nova migração (V3, V4...), nunca edição de uma que já rodou.</p>
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Tabela</th><th>Campos principais</th></tr></thead>
+          <tbody>
+            <tr><td><code>users</code></td><td data-r="Campos">id, name, email (único), password_hash (bcrypt), role, position_id, unit_id, manager_id, buddy_id, admission_date, birth_date, show_education, education, active</td></tr>
+            <tr><td><code>units</code> · <code>positions</code> · <code>teams</code></td><td data-r="Campos">id, name; positions também tem next_position_id (carreira)</td></tr>
+            <tr><td><code>team_members</code></td><td data-r="Campos">team_id, user_id</td></tr>
+            <tr><td><code>responsibilities</code></td><td data-r="Campos">id, user_id, description, position</td></tr>
+            <tr><td><code>courses</code> · <code>course_modules</code></td><td data-r="Campos">courses: id, title, description, min_score · modules: id, course_id, position, type (TEXT, LINK ou VIDEO), title, content</td></tr>
+            <tr><td><code>quiz_questions</code></td><td data-r="Campos">id, course_id, statement, options (JSON), correct_option</td></tr>
+            <tr><td><code>paths</code> · <code>path_courses</code></td><td data-r="Campos">paths: id, title, description, open, onboarding, due_days · path_courses: path_id, course_id, position</td></tr>
+            <tr><td><code>assignments</code></td><td data-r="Campos">id, user_id, path_id, mandatory, due_date, origin (AUTO, RH ou SELF), assigned_at</td></tr>
+            <tr><td><code>module_progress</code> · <code>quiz_attempts</code></td><td data-r="Campos">progress: user_id, module_id, completed_at · attempts: id, user_id, course_id, score, passed, created_at</td></tr>
+            <tr><td><code>course_completions</code></td><td data-r="Campos">user_id, course_id, completed_at; gravada quando todos os módulos foram vistos e há tentativa aprovada (RN33)</td></tr>
+            <tr><td><code>position_paths</code></td><td data-r="Campos">position_id, path_id: trilhas exigidas por cargo (reservada para a carreira, fora do MVP)</td></tr>
+            <tr><td><code>news</code></td><td data-r="Campos">id, title, body, team_id (vazio = empresa toda), author_id, published_at</td></tr>
+            <tr><td><code>moods</code></td><td data-r="Campos">id, user_id, day, value (1 a 5); único por user_id + day</td></tr>
+            <tr><td><code>suggestions</code></td><td data-r="Campos">id, protocol, text, anonymous, author_id (vazio quando anônima, RN31), reply, replied_at, created_at</td></tr>
+            <tr><td><code>culture_items</code> · <code>events</code></td><td data-r="Campos">culture: id, kind (VALUE ou POLICY), title, body, file_url · events: id, title, starts_at, team_id</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">Regras que ganham teste automático (RNF27): hierarquia sem ciclos, visibilidade do progresso por perfil e conclusão de curso. O Gabriel escreve junto com o código; o Carimo roda no CI.</p>
+    </section>
+
+    <!-- Organização do código -->
+    <section class="aba" id="aba-codigo">
+      <h1><span class="ico" style="--c:#0d9488;--t:#f0fdfa" aria-hidden="true"><svg><use href="#i-codigo"/></svg></span>Organização do código</h1>
+      <p class="lead">Um repositório só, com uma pasta para cada parte. Cada módulo do sistema tem a sua pasta no back-end e no Flutter, com o mesmo nome, para ser fácil achar as coisas.</p>
+
+      <h2>Repositório</h2>
+      <pre><code>xgh-hackweek-2026/
+├── backend/                 API em Spring Boot (Gabriel)
+├── frontend/                App em Flutter web (Fernando e Carlos)
+├── docs/                    Site, plano, requisitos e contratos da API
+│   └── api/                 Um contrato por módulo
+├── docker-compose.yml       Banco + API + app (Carimo)
+├── .github/workflows/       Build e testes em cada PR (Carimo)
+└── README.md                Como rodar o projeto</code></pre>
+
+      <h2>Back-end · estrutura</h2>
+      <pre><code>backend/
+├── pom.xml
+├── Dockerfile
+└── src/
+    ├── main/java/com/xgh/nexus/
+    │   ├── NexusApplication.java
+    │   ├── auth/          AuthController, AuthService, JwtService, LoginRequest, LoginResponse
+    │   ├── people/        PersonController, PersonService, User, UserRepository, Responsibility…
+    │   ├── org/           UnitController, PositionController, TeamController, OrgChartService…
+    │   ├── paths/         PathController, CourseController, QuizService, ProgressService, Assignment…
+    │   ├── home/          HomeController, HomeService (monta o GET /home)
+    │   ├── news/  mood/  suggestions/  culture/
+    │   └── common/
+    │       ├── error/     ApiException, ErrorResponse, GlobalExceptionHandler
+    │       ├── security/  SecurityConfig, JwtFilter, CurrentUser
+    │       └── config/    CorsConfig, OpenApiConfig
+    ├── main/resources/
+    │   ├── application.yml
+    │   └── db/migration/  V1__schema.sql, V2__dados_exemplo.sql
+    └── test/java/com/xgh/nexus/   HierarchyRulesTest, ProgressVisibilityTest, CourseCompletionTest</code></pre>
+
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Camada</th><th>Regra</th></tr></thead>
+          <tbody>
+            <tr><td>Controller</td><td data-r="Regra">Só recebe e devolve: <code>@RestController</code>, <code>@Valid</code> no corpo e chamada ao service. Nada de regra de negócio nem repository aqui.</td></tr>
+            <tr><td>Service</td><td data-r="Regra">Todas as regras (RN01–RN42) e as conferências de permissão por dono ou hierarquia. Lança <code>ApiException(status, code, message)</code>.</td></tr>
+            <tr><td>Repository</td><td data-r="Regra"><code>JpaRepository</code>. Consultas mais complexas (organograma, conclusão) com <code>@Query</code>.</td></tr>
+            <tr><td>Entidade</td><td data-r="Regra">Espelha a tabela da migração em <code>backend/src/main/resources/db/migration/</code>. Nunca volta direto na resposta.</td></tr>
+            <tr><td>DTO</td><td data-r="Regra">Java <code>record</code>, nome terminando em <code>Request</code> ou <code>Response</code>, campos iguais aos do contrato.</td></tr>
+            <tr><td>Erros</td><td data-r="Regra"><code>GlobalExceptionHandler</code> (<code>@RestControllerAdvice</code>) transforma <code>ApiException</code> em <code>{code, message}</code> e <code>MethodArgumentNotValidException</code> em 422 <code>VALIDATION_ERROR</code> com <code>fields</code>. Ele também devolve 401 e 403 no mesmo formato.</td></tr>
+            <tr><td>Permissão por perfil</td><td data-r="Regra"><code>@PreAuthorize("hasRole('RH')")</code> nas rotas só do RH. Regras que dependem de quem é quem (ex.: gestor direto) ficam no service.</td></tr>
+            <tr><td>Banco</td><td data-r="Regra"><code>spring.jpa.hibernate.ddl-auto=validate</code>: quem cria e muda tabela é só o Flyway. Mudou o banco? Novo arquivo <code>V3__…sql</code>; nunca edite uma migração que já rodou.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Dependências do <code>pom.xml</code> (Spring Boot 4.2, Java 21, como está no PR #20):</p>
+      <pre><code>spring-boot-starter-web          spring-boot-starter-security
+spring-boot-starter-data-jpa     spring-boot-starter-validation
+flyway-core + flyway-mysql       mysql-connector-j (runtime)
+io.jsonwebtoken: jjwt-api, jjwt-impl, jjwt-jackson (0.13.x)
+springdoc-openapi-starter-webmvc-ui (3.x)
+lombok (opcional)                spring-boot-starter-test + spring-security-test</code></pre>
+
+      <p><code>application.yml</code> lendo tudo do ambiente:</p>
+      <pre><code>server:
+  port: 8080
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/nexus}
+    username: ${DB_USER:nexus}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate.ddl-auto: validate
+    open-in-view: false
+  jackson:
+    time-zone: America/Sao_Paulo
+nexus:
+  jwt-secret: ${JWT_SECRET}          # 32+ caracteres
+  jwt-expiration-minutes: 60
+  cors-origins: ${CORS_ORIGINS:http://localhost:8081}</code></pre>
+
+      <h2>Front-end · estrutura</h2>
+      <pre><code>frontend/
+├── pubspec.yaml
+├── Dockerfile                     flutter build web + nginx
+├── assets/mock/                   home.json, login.json, org_chart.json… (copiados dos contratos)
+└── lib/
+    ├── main.dart                  MultiProvider + MaterialApp.router
+    ├── core/
+    │   ├── config.dart            apiUrl e useMock (--dart-define)
+    │   ├── theme.dart             cores e fontes do padrão visual
+    │   ├── router.dart            rotas e bloqueio por perfil
+    │   ├── api_client.dart        get/post/put/patch com token, erros e 401
+    │   └── session.dart           ChangeNotifier com usuário e token
+    ├── shared/widgets/            app_shell, nexus_card, status_tag, progress_bar,
+    │                              empty_state, error_state, avatar_initials, confirm_dialog
+    └── features/
+        └── paths/                 (o mesmo modelo para cada módulo)
+            ├── paths_service.dart
+            ├── models/path_summary.dart
+            ├── screens/paths_catalog_screen.dart
+            └── widgets/path_card.dart</code></pre>
+
+      <p>Dependências do <code>pubspec.yaml</code>: <code>go_router</code>, <code>provider</code>, <code>http</code>, <code>shared_preferences</code> (guarda o token no navegador), <code>google_fonts</code>, <code>intl</code>.</p>
+
+      <div class="tabela fichas">
+        <table>
+          <thead><tr><th>Peça</th><th>Como funciona</th></tr></thead>
+          <tbody>
+            <tr><td><code>ApiClient</code></td><td data-r="Como funciona">Monta a URL com <code>apiUrl</code>, coloca <code>Authorization: Bearer</code>, converte o JSON e, se não for 2xx, lança <code>ApiError(status, code, message, fields)</code>. Em 401 chama <code>session.logout()</code>, que leva ao login.</td></tr>
+            <tr><td>Service</td><td data-r="Como funciona">Um por módulo. Se <code>useMock</code> for verdadeiro, lê o JSON de <code>assets/mock/</code>; senão, chama o <code>ApiClient</code>. A tela não sabe a diferença.</td></tr>
+            <tr><td>Model</td><td data-r="Como funciona">Classe com <code>fromJson</code> escrito à mão, com os mesmos nomes do contrato. Sem geração de código.</td></tr>
+            <tr><td>Tela</td><td data-r="Como funciona"><code>StatefulWidget</code> que chama o service no <code>initState</code> e mostra carregando, erro, vazio ou o conteúdo. Estado global só para a sessão.</td></tr>
+            <tr><td>Perfil</td><td data-r="Como funciona"><code>session.user.role</code> decide os itens do menu e o redirecionamento do <code>go_router</code>. A API confere de novo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Exemplo do modelo que todo service segue:</p>
+      <pre><code>class PathsService {
+  PathsService(this.api);
+  final ApiClient api;
+
+  Future&lt;PathsCatalog&gt; catalog() async {
+    final json = Config.useMock
+        ? await loadMock('paths.json')
+        : await api.get('/paths');
+    return PathsCatalog.fromJson(json);
+  }
+}</code></pre>
+
+      <h2>Docker e ambiente</h2>
+      <p><code>docker-compose.yml</code> na raiz (Carimo):</p>
+      <pre><code>services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: nexus
+      MYSQL_USER: nexus
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    ports: ["3306:3306"]
+    volumes: [nexus-db:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      retries: 20
+  api:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:mysql://db:3306/nexus
+      DB_USER: nexus
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      CORS_ORIGINS: http://localhost:8081
+    ports: ["8080:8080"]
+    depends_on:
+      db: { condition: service_healthy }
+  web:
+    build:
+      context: ./frontend
+      args: { API_URL: http://localhost:8080/api/v1 }
+    ports: ["8081:80"]
+    depends_on: [api]
+volumes:
+  nexus-db:</code></pre>
+
+      <p><code>.env.example</code> (copiar para <code>.env</code> e preencher; o <code>.env</code> nunca vai para o repositório):</p>
+      <pre><code>DB_PASSWORD=troque-aqui
+DB_ROOT_PASSWORD=troque-aqui
+JWT_SECRET=uma-frase-longa-com-mais-de-32-caracteres</code></pre>
+
+      <p>CI no GitHub Actions (<code>.github/workflows/ci.yml</code>), em todo PR para a <code>develop</code>: <code>mvn -B verify</code> no back-end e <code>flutter analyze</code> + <code>flutter build web</code> no front-end. PR com CI vermelho não é aprovado.</p>
+
+      <h2>Como rodar</h2>
+      <ol class="passos">
+        <li>Instalar Docker, Java 21 e Flutter 3 (canal stable).</li>
+        <li>Copiar <code>.env.example</code> para <code>.env</code> e preencher.</li>
+        <li>Tudo junto: <code>docker compose up --build</code>. App em <code>http://localhost:8081</code>, API em <code>http://localhost:8080/api/v1</code>, Swagger em <code>http://localhost:8080/swagger-ui.html</code>.</li>
+        <li>Programando a API: <code>docker compose up db</code> e rodar o Spring Boot pela IDE (com <code>DB_PASSWORD</code> e <code>JWT_SECRET</code> nas variáveis de ambiente).</li>
+        <li>Programando as telas com mock: <code>flutter run -d chrome --dart-define=USE_MOCK=true</code> dentro de <code>frontend/</code>.</li>
+        <li>Telas com a API real: <code>flutter run -d chrome --web-port 8081 --dart-define=API_URL=http://localhost:8080/api/v1</code>.</li>
+        <li>Banco zerado com os dados de exemplo: <code>docker compose down -v</code> e subir de novo.</li>
+        <li>Entrar com um dos usuários de exemplo da aba <a href="#visao">Visão geral</a>.</li>
+      </ol>
+    </section>
+
+    <!-- Tarefas por pessoa -->
+    <section class="aba" id="aba-tarefas">
+      <h1><span class="ico" style="--c:#16a34a;--t:#f0fdf4" aria-hidden="true"><svg><use href="#i-cronograma"/></svg></span>Tarefas por pessoa</h1>
+      <p class="lead">O <a href="index.html#cronograma">cronograma</a> transformado em tarefas. Cada linha é uma ou mais branches e PRs. No fim de cada bloco, o que foi feito precisa estar na <code>develop</code>.</p>
+
+      <div class="tabela fichas tarefas">
+        <table>
+          <thead><tr><th>Bloco</th><th>Gabriel · back-end</th><th>Fernando · telas</th><th>Carlos · telas</th><th>Carimo · integração e testes</th><th>Bernardo · produto</th></tr></thead>
+          <tbody>
+            <tr><td>09/12 manhã</td>
+              <td data-r="Gabriel">Projeto Spring Boot, <code>V1__schema.sql</code> copiado de <code>docs/banco/</code>, login com JWT, erros padrão e <code>GET /auth/me</code> (PRs #20 e #21)</td>
+              <td data-r="Fernando">Projeto Flutter, tema com as cores do Figma, menu por perfil, barra superior, rotas, cliente HTTP e T01 Login com mock</td>
+              <td data-r="Carlos">Componentes comuns no estilo do Figma: cartão, pílula, etiqueta de status, barra de progresso, banner escuro e os estados (carregando, vazio, erro)</td>
+              <td data-r="Carimo"><code>docker-compose.yml</code> (MySQL, API, app), <code>.env.example</code> e CI de build</td>
+              <td data-r="Bernardo">Entregas do Dia 03 e <code>V2__dados_exemplo.sql</code> (PR #22)</td></tr>
+            <tr><td>09/12 tarde</td>
+              <td data-r="Gabriel">Pessoas: listar, ver, cadastrar (com onboarding automático), editar e inativar; hierarquia sem ciclos (com teste); unidades, cargos e times; <code>GET /org-chart</code></td>
+              <td data-r="Fernando">T02 Página inicial (núcleo) e T10 Cultura e onboarding (texto fixo), com mock</td>
+              <td data-r="Carlos">T08 Colaboradores e T03 Organograma em colunas, com mock</td>
+              <td data-r="Carimo">Serviço <code>api</code> no <code>docker-compose.yml</code> (o Dockerfile já existe) e CI rodando <code>./mvnw verify</code>; testar o login dos três perfis</td>
+              <td data-r="Bernardo">Revisar PRs; testar o cadastro de pessoa</td></tr>
+            <tr><td>10/12 manhã</td>
+              <td data-r="Gabriel">Trilhas, inscrição, cursos, módulos, quiz, progresso, atribuições, <code>GET /team/progress</code> e <code>GET /reports/completion</code> (com testes)</td>
+              <td data-r="Fernando">T05 Trilhas e T06 Trilha, curso e quiz</td>
+              <td data-r="Carlos">T07 Meu time e T09 Conclusão e atribuição</td>
+              <td data-r="Carimo">Ligar T03 e T08 à API; testar permissões (403) com cada perfil</td>
+              <td data-r="Bernardo">Testar pessoas e organograma; revisar PRs</td></tr>
+            <tr><td>10/12 tarde</td>
+              <td data-r="Gabriel"><code>GET /home</code> (núcleo), humor, notícias e sugestões (com o protocolo)</td>
+              <td data-r="Fernando">T11 Notícias</td>
+              <td data-r="Carlos">T12 Pesquisas e feedback e T04 Perfil</td>
+              <td data-r="Carimo">Ligar T02, T05, T06, T07 e T09 à API; backup do banco de demonstração</td>
+              <td data-r="Bernardo">Testar o roteiro da demo de ponta a ponta; primeira versão do roteiro da apresentação</td></tr>
+            <tr><td>11/12 manhã</td>
+              <td data-r="Gabriel">Correções; extras só com o núcleo testado (responsabilidades, humor do time, <code>/home</code> completo)</td>
+              <td data-r="Fernando">Ajustes visuais; extras só com o núcleo pronto</td>
+              <td data-r="Carlos">Ajustes; edição de responsabilidades se o núcleo estiver pronto</td>
+              <td data-r="Carimo">Ligar T04, T11 e T12; às 11h, merge da <code>develop</code> na <code>main</code>; versão final congelada até o meio-dia</td>
+              <td data-r="Bernardo">Slides, roteiro final e README</td></tr>
+            <tr><td>11/12 tarde</td><td colspan="5" data-r="Todos">Ensaio com a versão congelada e apresentação</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Combinados entre as partes</h2>
+      <ul>
+        <li><b>Contrato antes do código.</b> O Gabriel publica o contrato do módulo em <code>docs/api/</code> no começo do bloco; Fernando e Carlos usam os exemplos de resposta como mock.</li>
+        <li><b>Mudou o contrato, avisa.</b> Mudança num contrato já usado pelas telas vai no grupo e no PR, marcando quem faz a tela.</li>
+        <li><b>Bloqueado por mais de 30 minutos?</b> Fala no grupo. O Bernardo redistribui ou corta escopo seguindo as prioridades.</li>
+        <li><b>Corte de escopo:</b> extra só começa com o núcleo pronto e testado. Se atrasar, os extras simplesmente não entram; o núcleo não sai da demonstração.</li>
+      </ul>
+    </section>
+
+    <!-- Como trabalhamos -->
+    <section class="aba" id="aba-regras">
+      <h1><span class="ico" style="--c:#7c3aed;--t:#f5f3ff" aria-hidden="true"><svg><use href="#i-cargos"/></svg></span>Como trabalhamos</h1>
+      <p class="lead">Regras simples para cinco pessoas mexerem no mesmo repositório sem se atrapalhar.</p>
+
+      <h2>Branches e PRs</h2>
+      <ol class="passos">
+        <li>Atualize a <code>develop</code> (<code>git pull</code>) e crie uma branch nova a partir dela.</li>
+        <li>Nome da branch: <code>tipo/parte-assunto</code>, por exemplo <code>feat/back-login</code>, <code>feat/front-home</code>, <code>fix/back-ciclo-hierarquia</code>, <code>chore/infra-compose</code>, <code>docs/api-trilhas</code>.</li>
+        <li>Abra o PR para a <code>develop</code>. Nunca para a <code>main</code> e nunca um PR em cima de outro.</li>
+        <li>O Bernardo revisa e aprova. Depois do merge, a branch é apagada.</li>
+        <li>PR pequeno: uma tela ou um grupo de rotas por vez. PR pequeno é revisado rápido.</li>
+      </ol>
+
+      <h2>Commits</h2>
+      <p>Mensagem em português, no formato <code>tipo: o que mudou</code>:</p>
+      <pre><code>feat: adiciona login com JWT
+feat: cria tela do organograma
+fix: impede ciclo ao trocar o gestor
+test: cobre a conclusão de curso
+chore: adiciona docker compose
+docs: adiciona contrato da API de trilhas</code></pre>
+
+      <h2>Quando algo está pronto</h2>
+      <ol class="passos">
+        <li>A rota responde como no contrato, com os erros previstos.</li>
+        <li>A tela usa a API real e segue o padrão visual.</li>
+        <li>A permissão é conferida na API: outro perfil recebe 403.</li>
+        <li>O Carimo testou no ambiente de demonstração com os usuários de exemplo.</li>
+        <li>O PR foi aprovado e está na <code>develop</code>.</li>
+      </ol>
+
+      <h2>Nunca vai para o repositório</h2>
+      <ul>
+        <li>Arquivos <code>.env</code>, senhas reais, chaves e tokens.</li>
+        <li>Pastas geradas: <code>build/</code>, <code>target/</code>, <code>.dart_tool/</code>, <code>node_modules/</code>.</li>
+        <li>Dados reais de pessoas. Só os dados de exemplo.</li>
+      </ul>
+    </section>
+
+    <!-- Dúvidas frequentes -->
+    <section class="aba" id="aba-duvidas">
+      <h1><span class="ico" style="--c:#2563eb;--t:#eff6ff" aria-hidden="true"><svg><use href="#i-duvida"/></svg></span>Dúvidas frequentes</h1>
+      <p class="lead">Respostas curtas para o que mais vai aparecer durante a construção. Se a sua dúvida não está aqui, pergunte no grupo; a resposta vem para esta lista.</p>
+
+      <h2>Produto e regras</h2>
+      <dl class="faq">
+        <dt>Uma pessoa pode criar a própria conta?</dt><dd>Não. Só o RH cadastra, já com a senha inicial. A pessoa só faz login. Quem esquece a senha fala com o RH, que define outra na T08. Não existe troca de senha pelo próprio usuário no MVP.</dd>
+        <dt>Qual é a diferença entre os perfis?</dt><dd>COLABORADOR vê o que é dele e da empresa. GESTOR vê tudo isso mais o time direto (progresso sem notas e humor médio). RH administra pessoas, estrutura, cursos, trilhas, notícias, cultura e sugestões, e vê o status de conclusão de todos (sem notas).</dd>
+        <dt>Uma pessoa pode ter dois perfis?</dt><dd>Não. Cada usuário tem um <code>role</code>. Quem é RH e gestor ao mesmo tempo fica como RH no MVP.</dd>
+        <dt>Quem conta como "time" do gestor?</dt><dd>Só os subordinados diretos, ou seja, quem tem <code>manager_id</code> igual ao id do gestor. Não inclui os subordinados dos subordinados.</dd>
+        <dt>Como o progresso e o status são calculados?</dt><dd>Progresso = itens concluídos ÷ total de itens, onde cada módulo e cada quiz contam como um item. Concluída: todos os cursos concluídos. Atrasada: obrigatória, não concluída e com prazo vencido. Em andamento: algum módulo visto. Não iniciada: nenhum módulo visto. O status não é gravado; a API calcula na hora.</dd>
+        <dt>Pode inativar alguém que é gestor de outras pessoas?</dt><dd>Ainda não: enquanto a pessoa tiver equipe direta ativa, a API responde 422. Primeiro o RH troca o gestor dessa equipe na T09, depois inativa. Ninguém inativa a si mesmo. O organograma mostra só pessoas ativas.</dd>
+        <dt>O que acontece com a trilha de onboarding?</dt><dd>Ao cadastrar uma pessoa, a API cria uma atribuição obrigatória da trilha marcada como onboarding, com prazo = admissão + <code>due_days</code>. Se não existir trilha de onboarding, o cadastro funciona do mesmo jeito.</dd>
+        <dt>O humor é anônimo?</dt><dd>É gravado com o usuário (para impedir dois registros no dia), mas ninguém vê o humor individual: o gestor só vê a média do time com 3 ou mais respostas nos últimos 7 dias.</dd>
+      </dl>
+
+      <h2>API</h2>
+      <dl class="faq">
+        <dt>Onde estão os exemplos de cada rota?</dt><dd>Em <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/tree/develop/docs/api"><code>docs/api/</code></a>: <code>README.md</code> (padrões), <code>auth.md</code>, <code>home.md</code>, <code>pessoas.md</code>, <code>trilhas.md</code> e <code>comunicacao.md</code>.</dd>
+        <dt>Os IDs são texto ou número?</dt><dd>Número (<code>Long</code> no Java, <code>int</code> no Dart). Os IDs dos dados de exemplo (Ana = 1, Bruno = 2, Carla = 3…) estão no <code>docs/api/README.md</code>; o <code>V2__dados_exemplo.sql</code> deve usar os mesmos, para os mocks baterem com a API.</dd>
+        <dt>Preciso de uma rota de logout?</dt><dd>Não. O token não fica guardado no servidor: sair é apagar o token no app.</dd>
+        <dt>E quando o token expira?</dt><dd>Depois de 1 hora qualquer rota responde 401 e o app volta ao login. Não há refresh token no MVP.</dd>
+        <dt>Preciso mudar uma rota que já está no contrato. Posso?</dt><dd>Pode, mas no mesmo PR você atualiza o contrato em <code>docs/api/</code> e avisa no grupo quem faz a tela. Mudança silenciosa de contrato quebra a integração.</dd>
+        <dt>Onde o Flutter web encontra a API sem erro de CORS?</dt><dd>A API libera as origens de <code>CORS_ORIGINS</code> (<code>http://localhost:8081</code> no local). Rode o Flutter com <code>--web-port 8081</code>, ou acrescente a sua porta na variável.</dd>
+      </dl>
+
+      <h2>Banco</h2>
+      <dl class="faq">
+        <dt>Qual banco e versão?</dt><dd>MySQL 8.4, em container. O esquema completo está em <a href="https://github.com/bernardoskoehler-ship-it/xgh-hackweek-2026/blob/develop/docs/banco/V1__schema.sql"><code>docs/banco/V1__schema.sql</code></a>, já testado.</dd>
+        <dt>Posso usar <code>ddl-auto=update</code>?</dt><dd>Não. Quem cria tabelas é o Flyway, para todos terem o mesmo banco. Precisa mudar? Novo arquivo <code>V3__descricao.sql</code>.</dd>
+        <dt>Como ponho dados para testar?</dt><dd>O <code>V2__dados_exemplo.sql</code> traz a empresa de exemplo. Para dados só seus, use o Swagger ou o app; para voltar ao começo, <code>docker compose down -v</code>.</dd>
+      </dl>
+
+      <h2>Telas</h2>
+      <dl class="faq">
+        <dt>A API ainda não está pronta. Como faço a tela?</dt><dd>Com <code>--dart-define=USE_MOCK=true</code> o service lê o JSON de <code>assets/mock/</code>, copiado do contrato. Quando a rota fica pronta, a mesma tela passa a usar a API.</dd>
+        <dt>Preciso seguir o esboço pixel a pixel?</dt><dd>Não. O esboço define o conteúdo e a posição; cores, fontes e medidas vêm do padrão visual. Se achar um jeito melhor, mostre ao Fernando antes de mudar.</dd>
+        <dt>A tela precisa funcionar no celular?</dt><dd>Não. O foco é computador (a partir de 1280 px de largura). Só não pode quebrar em telas menores de notebook.</dd>
+        <dt>Onde fica o botão de sair?</dt><dd>No menu do avatar, na barra superior.</dd>
+      </dl>
+
+      <h2>Equipe e processo</h2>
+      <dl class="faq">
+        <dt>Terminei a minha parte antes. E agora?</dt><dd>Avise no grupo. A ordem é: ajudar a destravar quem está atrasado no núcleo, depois testes, e só então os extras (a tabela "Núcleo e extras" na aba Telas).</dd>
+        <dt>Quem aprova o meu PR?</dt><dd>O Bernardo. PR pequeno e com descrição clara é revisado mais rápido.</dd>
+        <dt>Encontrei um erro no código de outra pessoa.</dt><dd>Avise a pessoa. Se ela não puder corrigir, abra uma branch <code>fix/…</code> a partir da <code>develop</code>.</dd>
+        <dt>Algo neste plano está errado ou faltando.</dt><dd>Fale com o Bernardo. A correção vem para cá num PR, para todo mundo continuar seguindo o mesmo documento.</dd>
+      </dl>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // Mostra só a aba escolhida; o endereço (#aba) permite mandar o link de uma aba específica.
+  const abas = [...document.querySelectorAll('.aba')];
+  const links = [...document.querySelectorAll('nav a')];
+  function mostrar() {
+    const id = (location.hash || '#visao').slice(1);
+    const alvo = abas.find(a => a.id === "aba-" + id) || abas[0];
+    abas.forEach(a => a.classList.toggle('ativa', a === alvo));
+    links.forEach(l => {
+      const atual = l.getAttribute('href') === "#" + alvo.id.slice(4);
+      if (atual) {
+        l.setAttribute('aria-current', 'page');
+        const lista = l.closest('ul');
+        if (lista.scrollWidth > lista.clientWidth) lista.scrollLeft = l.offsetLeft - (lista.clientWidth - l.offsetWidth) / 2;
+      }
+      else l.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', mostrar);
+  mostrar();
+
+  // Tema: escuro por padrão; a escolha fica salva neste navegador.
+  const raiz = document.documentElement, botao = document.getElementById('tema');
+  function aplicarTema(t) {
+    raiz.dataset.theme = t;
+    botao.querySelector('.txt').textContent = t === 'dark' ? 'Mudar para o modo claro' : 'Mudar para o modo escuro';
+    botao.setAttribute('aria-label', t === 'dark' ? 'Mudar para o modo claro' : 'Mudar para o modo escuro');
+  }
+  let salvo = null; try { salvo = localStorage.getItem('xgh-tema'); } catch (e) {}
+  aplicarTema(salvo === 'light' ? 'light' : 'dark');
+  botao.addEventListener('click', () => {
+    const novo = raiz.dataset.theme === 'dark' ? 'light' : 'dark';
+    aplicarTema(novo);
+    try { localStorage.setItem('xgh-tema', novo); } catch (e) {}
+  });
+</script>
+</body>
+</html>
